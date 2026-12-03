@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grand Prize winner preview</title></head>
+<body><div id="root"></div>
+<script type="module">
+import React, { useRef, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import '/src/styles/index.css'
+import { TakeItOutcomeSlide } from '/src/features/finale/components/TakeItOutcomeSlide.jsx'
+import { PrizeBackdrop } from '/src/components/PrizeBackdrop.jsx'
+import { grandPrize, prizes } from '/src/data/prizes.js'
+import { grandWinnerBackgroundUrl } from '/src/data/grandWinnerArtwork.js'
+import { useSlideLayout } from '/src/features/draw/hooks/useSlideLayout.js'
+import { usePrizeBorderMotion } from '/src/features/draw/hooks/usePrizeBorderMotion.js'
+function Preview() {
+  const [revision, setRevision] = useState(0)
+  const [holding, setHolding] = useState(false)
+  const [grand, setGrand] = useState(true)
+  const stageRef = useRef(null)
+  const prize = grand ? grandPrize : prizes[2]
+  const key = `${grand}-${revision}`
+  useSlideLayout(stageRef, {slideId:key,beat:3,holding:null,dialog:null})
+  usePrizeBorderMotion(stageRef, {slideId:key,holding})
+  return React.createElement(React.Fragment,null,
+    React.createElement('aside', {style:{position:'fixed',top:8,left:8,zIndex:100,display:'flex',gap:8,opacity:.65}},
+      React.createElement('button',{onClick:()=>{setHolding(false);setRevision(revision+1)}},'Replay entrance'),
+      React.createElement('button',{onClick:()=>setHolding(!holding)},holding?'Resume animation':'Pause animation'),
+      React.createElement('button',{onClick:()=>setGrand(!grand)},grand?'Ordinary winner':'Grand Prize winner')),
+    React.createElement('div',{className:`presentation-app summer-presentation ${grand?'grand-winner-background':'take-it-background'}`},
+      React.createElement(PrizeBackdrop,{visible:false,image:grand?grandWinnerBackgroundUrl:'/backgrounds/take-it-christmas-lounge.png'}),
+      React.createElement('main',{className:'stage',ref:stageRef,'aria-label':'Winner celebration preview'},
+        React.createElement('section',{id:prize.id,className:'view active summer-view summer-outcome','aria-labelledby':`${prize.id}-heading`},
+          React.createElement(TakeItOutcomeSlide,{key,slide:prize,prize,number:'01',holding})))))
+}
+createRoot(document.getElementById('root')).render(React.createElement(Preview))
+</script></body></html>
