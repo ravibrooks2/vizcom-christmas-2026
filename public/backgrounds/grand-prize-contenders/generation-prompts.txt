@@ -1,0 +1,47 @@
+Created with the built-in image_gen tool on 2026-12-03. Opaque backgrounds; original generated pixels preserved.
+
+1 · The Finalists’ Stage
+File: 01-finalists-stage.png
+
+Use case: stylized-concept.
+Asset type: a full-bleed landscape 16:9 background for a Christmas game-show GRAND PRIZE CONTENDERS presentation, composed for a 3840 × 2160 display.
+Style: sophisticated richly detailed photorealistic 3D event artwork, realistic velvet and brushed metallic gold, warm cinematic lighting, premium festive atmosphere matching an emerald-and-gold Christmas presentation. Never cartoon or flat vector.
+Layout constraint: this is BACKGROUND ONLY. Keep the central 70% of width and middle 65% of height quiet, dark, spacious and unobstructed, suitable for placing between one and seven separate portrait cards. Keep the upper central title area uncluttered. Confine detailed festive ornaments to the outer edges and corners, with no high contrast light crossing the central portrait area. Camera straight-on with balanced composition.
+Absolutely no people, faces, portraits, silhouettes, text, lettering, logos, numbers, watermarks, visible prizes, placeholder cards, title ribbons, UI elements or central focal object. Opaque background, no transparency.
+Scene: an elegant emerald velvet television game-show stage, broad softly folded emerald curtain back wall, warm gold theatrical spotlights entering from the two extreme upper corners and skimming the edges, a dark stage floor along the bottom. Restrained warm-white Christmas fairy lights and a little evergreen foliage with tiny gold ornaments along the far outside borders. Gentle theatrical haze at the edges, subtle pool of warm light low on the floor. The central velvet wall remains deep dark emerald and empty; an anticipatory grand-finale mood, no podium, no central beam, no vault. Luxurious but restrained.
+
+---
+
+2 · The Grand Prize Gallery
+File: 02-grand-prize-gallery.png
+
+Use case: stylized-concept.
+Asset type: a full-bleed landscape 16:9 background for a Christmas game-show GRAND PRIZE CONTENDERS presentation, composed for a 3840 × 2160 display.
+Style: sophisticated richly detailed photorealistic 3D event artwork, realistic velvet and brushed metallic gold, warm cinematic lighting, premium festive atmosphere matching an emerald-and-gold Christmas presentation. Never cartoon or flat vector.
+Layout constraint: this is BACKGROUND ONLY. Keep the central 70% of width and middle 65% of height quiet, dark, spacious and unobstructed, suitable for placing between one and seven separate portrait cards. Keep the upper central title area uncluttered. Confine detailed festive ornaments to the outer edges and corners, with no high contrast light crossing the central portrait area. Camera straight-on with balanced composition.
+Absolutely no people, faces, portraits, silhouettes, text, lettering, logos, numbers, watermarks, visible prizes, placeholder cards, title ribbons, UI elements or central focal object. Opaque background, no transparency.
+Scene: a luxurious empty emerald portrait-gallery room, symmetrical gently receding side walls, fine antique-gold architectural moulding, a few elegant empty ornate gold picture frames only on the extreme left and right side walls, softly illuminated by warm brass picture lights. A broad quiet dark-green velvet central wall is completely unbroken and clear for dynamically placed finalist portraits; absolutely no picture frames or paintings in the central 70%. Subtle dark parquet floor at the bottom. Understated evergreen swags with small gold baubles at the far top corners. Refined festive gala atmosphere, no throne, no fireplace, no vault, no central object.
+
+---
+
+3 · The All-In Table
+File: 03-all-in-table.png
+
+Use case: stylized-concept.
+Asset type: a full-bleed landscape 16:9 background for a Christmas game-show GRAND PRIZE CONTENDERS presentation, composed for a 3840 × 2160 display.
+Style: sophisticated richly detailed photorealistic 3D event artwork, realistic velvet and brushed metallic gold, warm cinematic lighting, premium festive atmosphere matching an emerald-and-gold Christmas presentation. Never cartoon or flat vector.
+Layout constraint: this is BACKGROUND ONLY. Keep the central 70% of width and middle 65% of height quiet, dark, spacious and unobstructed, suitable for placing between one and seven separate portrait cards. Keep the upper central title area uncluttered. Confine detailed festive ornaments to the outer edges and corners, with no high contrast light crossing the central portrait area. Camera straight-on with balanced composition.
+Absolutely no people, faces, portraits, silhouettes, text, lettering, logos, numbers, watermarks, visible prizes, placeholder cards, title ribbons, UI elements or central focal object. Opaque background, no transparency.
+Scene: a premium emerald-green gaming-table surface viewed almost straight down, rich fine felt texture filling the entire broad central area. An elegant curved dark-green leather rail with antique-gold piping runs along the outermost border, like a luxurious showpiece game table. At the extreme lower corners only, a few tasteful emerald, ivory and metallic-gold poker chips with subtle blank geometric inlay, no lettering or denominations. Tiny restrained evergreen and gold-ribbon accents tucked into the upper outside corners. Dramatic soft warm lighting along the gold rim; central felt stays uniformly deep green, quiet and empty. No playing cards, roulette, numbers, dice, cash, hands, chairs, portraits or central emblem.
+
+---
+
+4 · The Christmas Finale
+File: 04-christmas-finale.png
+
+Use case: stylized-concept.
+Asset type: a full-bleed landscape 16:9 background for a Christmas game-show GRAND PRIZE CONTENDERS presentation, composed for a 3840 × 2160 display.
+Style: sophisticated richly detailed photorealistic 3D event artwork, realistic velvet and brushed metallic gold, warm cinematic lighting, premium festive atmosphere matching an emerald-and-gold Christmas presentation. Never cartoon or flat vector.
+Layout constraint: this is BACKGROUND ONLY. Keep the central 70% of width and middle 65% of height quiet, dark, spacious and unobstructed, suitable for placing between one and seven separate portrait cards. Keep the upper central title area uncluttered. Confine detailed festive ornaments to the outer edges and corners, with no high contrast light crossing the central portrait area. Camera straight-on with balanced composition.
+Absolutely no people, faces, portraits, silhouettes, text, lettering, logos, numbers, watermarks, visible prizes, placeholder cards, title ribbons, UI elements or central focal object. Opaque background, no transparency.
+Scene: a grand Christmas theatre stage with sumptuous deep-burgundy velvet curtains pulled to the far left and far right and a restrained burgundy scalloped valance at the top, edged with antique gold trim. Curtains frame a broad almost-black emerald stage backdrop that remains quiet and completely empty for contender portraits. Warm golden theatre lighting glows softly at the extreme edges, polished dark stage floor along the bottom with subtle gold reflections. Small tasteful evergreen garlands with warm-white fairy lights at the outer curtain corners. Festive, elegant, suspenseful awards-night atmosphere; no giant gift, no crown, no centre spotlight, no podium, no confetti filling the middle.

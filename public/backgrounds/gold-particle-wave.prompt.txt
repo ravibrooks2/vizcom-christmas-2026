@@ -1,0 +1,15 @@
+Asset: gold-particle-wave.png
+Created with: built-in image_gen tool
+Reference: user-supplied gold particle wave on black
+Actual output dimensions: 1672 x 941 pixels (approximately 16:9)
+Intended slide canvas: 3840 x 2160 pixels
+
+Generation prompt (verbatim):
+Use case: productivity-visual.
+Asset type: high-quality full-bleed 16:9 widescreen presentation slide background, requested resolution 3840 x 2160 pixels.
+Input image 1 is the edit target and composition reference: a delicate flowing wave of tiny gold particles on pure black. Recreate it at high resolution while preserving its visual identity and overall composition.
+Primary request: make a premium, exceptionally clean and detailed version of the supplied gold particle wave background suitable for a large presentation display.
+Scene/backdrop: uniform deep pure black, smooth and clean with no visible banding or texture.
+Subject and composition: one elegant continuous sinuous stream of very fine gold dust enters from the left around mid-height, crests gently in the left quarter, slopes diagonally down through the lower middle, and broadens into a luminous flowing fan of gold particles toward the lower-right edge. Preserve the source's graceful curve and asymmetrical balance. The wave should feel airy, fluid and dimensional, composed of thousands of individually crisp pinpoints, with subtle wispy particle trails and restrained sparkling highlights. Adapt the source naturally to 16:9 without stretching it.
+Leave at least the upper 45 percent of the frame predominantly empty black and keep the upper center completely clear for overlaid slide headings; keep almost all bright detail in the lower half, with the densest area at the bottom right. Particle density should taper organically into the surrounding black. Fine rich metallic gold, warm champagne and occasional bright pale-gold flecks, controlled contrast, elegant festive luxury rather than excessive glitter.
+Constraints: preserve black and gold palette and source wave direction. No words, typography, lettering, numbers, logos, watermark, border, stars, snowflakes, ornaments, objects or extra waves. No large blurry bokeh circles, no smoky grey background, no lens flare, no blown-out white or neon-yellow blobs. This is a finished background image only, not a slide mockup. Opaque background.

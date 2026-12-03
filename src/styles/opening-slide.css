@@ -1,0 +1,33 @@
+/* The approved artwork includes the welcome heading, team, presents and ribbon. */
+#title .opening-content {
+  gap: 0;
+}
+
+.opening-artwork {
+  position: relative;
+  flex: 0 0 auto;
+  width: min(1680px, 73.6cqi);
+  aspect-ratio: 1152 / 1024;
+  margin: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Frame only the transparent side padding; preserve the entire painted artwork. */
+.opening-artwork img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: block;
+  width: calc(100% * 1536 / 1152);
+  max-width: none;
+  height: auto;
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+@media (max-width: 800px) {
+  .opening-artwork {
+    width: 80%;
+  }
+}

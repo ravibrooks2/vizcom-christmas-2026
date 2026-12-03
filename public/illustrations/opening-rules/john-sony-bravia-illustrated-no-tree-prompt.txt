@@ -1,0 +1,21 @@
+Generated with the built-in image_gen tool. Replaces the Christmas canopy concept on the live slide.
+
+Use case: style-transfer / identity-preserve / precise-object-edit.
+Asset type: revised transparent PNG central illustration for an existing Christmas prize slide.
+
+Inputs:
+Image 1 is the current scene to revise, including John in a Christmas jacket/hat, Sony television and presents.
+Image 2 is the original slide and the ART STYLE reference: richly painted evergreen and gift materials, warm highlights, a polished traditional Christmas illustration.
+Image 3 is John's original face identity reference. Keep him recognisable: his facial proportions, cheerful broad toothy smile, short wavy silver hair and thin rectangular glasses.
+
+Requested changes:
+1. REMOVE THE ENTIRE TREE. No tree, trunk, branches, canopy, dangling ornaments, replacement garland, or background foliage behind the characters. Open genuine transparent space around and between John, the Sony display and the gift group.
+2. Redraw John in the SAME illustrated style as the presents and display. This is a cohesive premium HAND-PAINTED DIGITAL CHRISTMAS ILLUSTRATION, with softly sculpted forms, subtly visible painterly brushwork, warm rich shading, smooth painted skin, painted hair, painted glasses and painted clothing. His face and hands must be clearly ILLUSTRATED rather than a photographic cutout. Apply this treatment consistently across the entire scene. Preserve John's actual likeness from Image 3 rather than substituting a generic Santa or generic older man. This is natural-proportioned illustration, not a caricature, oversized head, cartoon emoji or plastic 3D toy.
+3. Keep his RED VELVET SANTA JACKET with white trim and RED SANTA HAT OVER HIS NORMAL CLOTHES: pale blue shirt, orange lanyard, beige chinos, brown belt and tan boots. Keep his real clean-shaven face visible and no added beard.
+
+Composition:
+Create a balanced, generous landscape group approximately 16:9, highest practical native resolution. John stands fully visible on the left, head and hat entirely contained with comfortable space above. He smiles toward the audience and naturally presents the Sony display to his right using a welcoming hand gesture directed toward the television, not toward empty space above. Both hands anatomically plausible. The 55-inch television is a prominent prize on a LOW burgundy velvet plinth, surrounded by the same emerald, burgundy, navy and gold wrapped presents and lush metallic satin bows. John and TV are comparable in prominence, his likeness large enough to read well on a presentation slide. All boots, gift edges and bows fit inside the image with a small transparent margin. Soft minimal contact shadows only.
+Keep the Sony BRAVIA 55-inch display design and sensible scale from Image 1: thin dark rectangular bezel, 16:9 screen, two slim black support feet, small SONY bezel wordmark, clear BRAVIA screen lettering, vivid emerald/gold/ruby flowing abstract light on screen. Retain a beautiful red and gold gift bow at one upper corner of the frame, but the screen remains visible. It is still clearly the Sony television prize.
+Keep abundant festive gift wrapping around the base. A few small holly/berry flourishes at the floor-level gift edges are okay, but no evergreen/tree backdrop.
+Background genuinely transparent alpha. No coloured, white, orange or black rectangle; no studio or room background; no floor plane. No banner, title, subtitle, footer, extra wording, prices, model-number lettering, new characters or watermark.
+The final should feel like ONE beautiful painted festive illustration, including John's face, not a photo collage.

@@ -1,0 +1,399 @@
+/* Entry shares the winner frame, so typing never changes the slide geometry. */
+.winner-photo-frame {
+  container-type: inline-size;
+}
+
+.winner-number-entry {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: clamp(12px, 2cqi, 32px);
+  overflow: visible;
+  color: var(--ink);
+  font-family: var(--slide-font-body);
+  text-align: center;
+  scrollbar-width: thin;
+}
+
+.winner-entry-content {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 1cqi, 20px);
+  width: 100%;
+  margin-block: auto;
+}
+
+.winner-entry-number {
+  --winner-reel-size: clamp(64px, 22cqi, 400px);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: calc(var(--winner-reel-size) * 2.228);
+  padding-block: calc(var(--winner-reel-size) * 0.58) calc(var(--winner-reel-size) * 0.28);
+}
+
+/* Reserve the complete festive silhouette around the live cabinet. */
+.winner-entry-artwork {
+  position: relative;
+  grid-area: 1 / 1;
+  display: block;
+  width: calc(var(--winner-reel-size) * 1.603);
+  height: calc(var(--winner-reel-size) * 1.368);
+  overflow: visible;
+  pointer-events: none;
+  user-select: none;
+}
+
+.winner-entry-artwork img {
+  position: absolute;
+  display: block;
+  max-width: none;
+  height: auto;
+  filter: drop-shadow(0 calc(var(--winner-reel-size) * 0.018) calc(var(--winner-reel-size) * 0.025) #38200c33);
+}
+
+.winner-entry-garland {
+  z-index: 2;
+  left: calc(-30% - min(4px, var(--winner-reel-size) * 0.01));
+  top: calc(var(--winner-reel-size) * -0.58 + min(16px, var(--winner-reel-size) * 0.04));
+  width: 160%;
+}
+
+.winner-entry-gifts {
+  z-index: 2;
+  left: calc(89% - min(40px, var(--winner-reel-size) * 0.1));
+  bottom: -20%;
+  width: 54%;
+}
+
+.winner-entry-sparkle {
+  position: absolute;
+  z-index: 2;
+  width: calc(var(--winner-reel-size) * 0.045);
+  aspect-ratio: 1;
+  background: #fff5c7;
+  clip-path: polygon(50% 0, 60% 39%, 100% 50%, 60% 61%, 50% 100%, 40% 61%, 0 50%, 40% 39%);
+  opacity: 0.8;
+}
+
+.winner-entry-sparkle--left {
+  top: 36%;
+  left: -12%;
+  transform: rotate(12deg);
+}
+
+.winner-entry-sparkle--upper-right {
+  top: 8%;
+  right: -18%;
+  width: calc(var(--winner-reel-size) * 0.032);
+  transform: rotate(-8deg);
+}
+
+.winner-entry-sparkle--lower-right {
+  top: 51%;
+  right: -34%;
+  width: calc(var(--winner-reel-size) * 0.025);
+}
+
+.winner-entry-number[data-number-phase="inactive"] .winner-entry-artwork {
+  visibility: hidden;
+}
+
+/* Greg overlays the space above the bow without resizing or moving the reels. */
+.winner-entry-error-artwork {
+  position: absolute;
+  z-index: 0;
+  top: calc(var(--winner-reel-size) * -1.54);
+  left: calc(50% - var(--winner-reel-size) * 1.02);
+  display: block;
+  width: calc(var(--winner-reel-size) * 3.4);
+  aspect-ratio: 3 / 2;
+  clip-path: inset(0 0 35%);
+}
+
+.winner-entry-error-artwork img {
+  inset: 0;
+  width: 100%;
+  filter: none;
+}
+
+/* Defensive validation uses the same Greg with a blank bubble so its actual
+   message can be shown without substituting an unrelated error illustration. */
+.winner-entry-error-bubble {
+  position: absolute;
+  top: 10%;
+  left: 51%;
+  display: grid;
+  place-items: center;
+  width: 34%;
+  height: 34%;
+  color: #650d07;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: calc(var(--winner-reel-size) * 0.095);
+  font-weight: 700;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.winner-entry-digits {
+  grid-area: 1 / 1;
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 3ch;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  appearance: none;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  caret-color: transparent;
+  font-family: var(--slide-font-display);
+  font-size: var(--winner-reel-size);
+  font-weight: var(--slide-weight-emphasis);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-align: center;
+}
+
+.winner-entry-value {
+  z-index: 3;
+  align-self: stretch;
+  justify-self: stretch;
+  max-width: none;
+  height: 100%;
+  color: transparent;
+  cursor: text;
+}
+
+.winner-entry-value::selection {
+  background: transparent;
+  color: transparent;
+}
+
+.winner-entry-counter {
+  pointer-events: none;
+  user-select: none;
+}
+
+.winner-entry-resume {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65em;
+  padding: 0.7em 1.1em;
+  border: 1.5px solid #d4b173;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #403425, #211c17);
+  box-shadow: 0 6px 18px #1b100b38, inset 0 1px 0 #fff3d32e;
+  color: #fff0cf;
+  font-family: var(--slide-font-body);
+  font-size: clamp(16px, 2cqi, 30px);
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.winner-entry-resume:hover {
+  border-color: #ffe1a7;
+  background: linear-gradient(145deg, #53422a, #30251b);
+}
+
+.winner-entry-resume:focus-visible {
+  outline: 2px solid #fff1d2;
+  outline-offset: 5px;
+}
+
+.winner-entry-resume-icon {
+  color: #e4c58c;
+  font-size: 1.3em;
+  line-height: 1;
+}
+
+.winner-entry-slots {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  justify-content: center;
+  gap: 0.055em;
+  width: max-content;
+  max-width: none;
+  padding: 0.22em 0.12em 0.12em;
+  border: 0.014em solid #c9a25c;
+  border-radius: 0.075em;
+  background: linear-gradient(145deg, #36322d, #151413 52%, #24211d);
+  box-shadow:
+    0 0.035em 0.065em #2b160e40,
+    inset 0 0.012em 0 #fff5d947,
+    inset 0 -0.015em 0 #0009;
+  color: #292016;
+  letter-spacing: 0;
+}
+
+.winner-entry-slots::before {
+  content: 'WINNING NUMBER';
+  position: absolute;
+  top: 0.9em;
+  right: 0;
+  left: 0;
+  color: #e4c58c;
+  font-family: var(--slide-font-body);
+  font-size: clamp(9px, 1.15cqi, 18px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.2em;
+}
+
+.winner-slot-window {
+  position: relative;
+  display: block;
+  flex: 0 0 0.64em;
+  width: 0.64em;
+  height: 1em;
+  overflow: hidden;
+  border-radius: 0.025em;
+  background: #fff6e5;
+  box-shadow: 0 0 0 0.008em #000b;
+}
+
+.winner-slot-window::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(to bottom,
+    #31281d52, #a18c6920 14%, transparent 35%,
+    #fff8 50%, transparent 65%, #a18c6920 86%, #31281d52);
+  box-shadow: inset 0 0.012em 0.025em #0004;
+}
+
+.winner-slot-track {
+  --slot-motion: 0;
+  /* About 60ms of travel at the rolling speed, like a camera's open shutter. */
+  --slot-exposure-travel: 0.75;
+  --slot-exposure-opacity: 0.1;
+  position: absolute;
+  inset: 0;
+  transform:
+    scaleX(calc(1 - 0.025 * var(--slot-motion)))
+    scaleY(calc(1 + 0.08 * var(--slot-motion)))
+    skewX(calc(-1deg * var(--slot-motion)));
+}
+
+.winner-slot-exposures {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.winner-slot-symbol {
+  fill: currentColor;
+  font-family: var(--slide-font-display);
+  font-size: 100px;
+  font-weight: var(--slide-weight-emphasis);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.winner-slot-exposure {
+  opacity: calc(var(--slot-exposure-opacity) * var(--slot-motion));
+  /* These are separate vector copies of earlier positions, not text shadows. */
+  transform: translateY(calc((var(--slot-exposure-travel) * var(--slot-exposure-lag) * var(--slot-motion) - var(--slot-position, 0)) * 100px));
+}
+
+.winner-slot-exposure.is-current {
+  opacity: calc(1 - (1 - var(--slot-exposure-opacity)) * var(--slot-motion));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .winner-slot-track {
+    transform: none;
+  }
+
+  .winner-slot-exposure {
+    display: none;
+  }
+
+  .winner-slot-exposure.is-current {
+    display: inline;
+    opacity: 1;
+    transform: translateY(calc(var(--slot-position, 0) * -100px));
+  }
+}
+
+.winner-slot-placeholder {
+  display: none;
+}
+
+.winner-entry-slots[data-slot-static="true"] .winner-slot-window {
+  display: none;
+}
+
+.winner-entry-slots[data-slot-static="true"] .winner-slot-placeholder {
+  display: block;
+  width: 1.335em;
+  height: 1em;
+  border-radius: 0.025em;
+  background:
+    linear-gradient(to right, transparent 47.94%, #191715 47.94%, #191715 52.06%, transparent 52.06%),
+    linear-gradient(to bottom, #c7bdaa, #fff6e5 32%, #fffaf0 50%, #fff6e5 68%, #c7bdaa);
+  box-shadow: inset 0 0.012em 0.025em #0004, 0 0 0 0.008em #000b;
+  letter-spacing: 0.055em;
+  text-indent: 0.055em;
+  line-height: 1;
+}
+
+input.winner-entry-digits:focus {
+  outline: none;
+}
+
+.winner-entry-status {
+  max-width: 56ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(14px, 1.6cqi, 28px);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.winner-entry-status.is-invalid {
+  color: #79321f;
+  font-weight: 600;
+}
+
+@container (max-width: 600px) {
+  .winner-entry-number {
+    --winner-reel-size: clamp(40px, 20cqi, 400px);
+  }
+}
+
+@container (max-width: 450px) {
+  .winner-number-entry {
+    padding: 8px;
+  }
+
+  .winner-entry-content {
+    gap: 6px;
+  }
+
+  .winner-entry-number {
+    --winner-reel-size: clamp(40px, 18cqi, 400px);
+  }
+
+}
+

@@ -1,0 +1,20 @@
+{
+  "master": "C:\\my_stuff\\Vizcom\\christmas-competition-react\\output\\pdf\\fast-7-table-card.pdf",
+  "print_pack": "C:\\my_stuff\\Vizcom\\christmas-competition-react\\output\\pdf\\fast-7-table-cards-30.pdf",
+  "cards": 30,
+  "sheets": 15,
+  "cards_per_sheet": 2,
+  "print_scale": "Actual size / 100%",
+  "layout": {
+    "content_bottom": 42.07559055118112,
+    "footer_top": 29,
+    "rules_top": 251.87559055118118,
+    "rules_bottom": 105.77559055118112,
+    "body_font_pt": 10.8,
+    "choice_font_pt": 10.7,
+    "native_page_points": [
+      419.52755905511816,
+      595.2755905511812
+    ]
+  }
+}

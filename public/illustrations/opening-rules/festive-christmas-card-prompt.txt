@@ -1,0 +1,21 @@
+Mode: built-in image_gen
+Asset: festive-christmas-card.png
+References: public/prizes/prize-1.png (style only); emerald-ribbon.png (materials/colour only)
+Use: decorative cards beside the central $450 prize in the Fast 7 gallery
+
+Use case: ads-marketing / stylized-concept.
+Asset type: one landscape CHRISTMAS GREETING CARD illustration for an existing festive prize-gallery website.
+
+Input image 1 is a STYLE reference only: match its premium black-and-gold illustrated card finish, warm metallic highlights, thin decorative double gold frame, luxurious satin ribbon curves, rich photographic/painterly materials and crisp readable central type. Do not include the Amazon logo, any products, gift-card objects, price, dollar sign, slogans or other content from that reference.
+Input image 2 is a secondary MATERIAL/COLOUR reference: deep emerald satin, polished gold edging, realistic green holly and red berries. Do not recreate the long ribbon banner shape.
+
+Create ONE beautifully finished flat rectangular Christmas greeting-card DESIGN, viewed straight-on, full bleed, horizontal 16:9 composition (match the prize images' 1672 x 941 aspect ratio; prefer 1792 x 1008 pixels or an equivalent exact 16:9 landscape size). This is the artwork itself, not a photograph of a paper card or a mockup sitting on a table. The card should be a natural part of the same family as the prize posters when displayed beside them at equal size.
+
+Design:
+A deep charcoal-black and dark evergreen softly textured background with restrained warm gold light. A fine elegant metallic-gold frame close to the edges, shaped with subtle ornamental corners in the same luxury style as image 1. Rich evergreen pine sprigs and glossy green holly with red berries tucked into the upper-left and lower-right corners. Small gold and red Christmas baubles, a few restrained gold stars and curling satin-gold ribbon accents around the perimeter. Rich dimensional materials and warm festive lighting, not flat vector shapes. Keep the middle calm, dark and open so the greeting is immediately readable even at a small website size.
+Large centred exact text: "Merry Christmas". Put Merry above Christmas in two balanced lines, elegant festive serif/calligraphic lettering in warm ivory with fine metallic-gold accents, polished and highly readable. No other text at all.
+Entire gold frame and the complete greeting remain inside the canvas with comfortable inner margins.
+All important decorative detail is within a broad central horizontal safe zone so the design still works in a landscape card frame.
+
+Constraints:
+A tasteful greeting-card design, no price, no currency, no prize, no gift-voucher silhouette, no sponsor logos, no company wordmarks, no people, no presents or gift boxes, no display stand, no photographed room, no hands, no tabletop, no extra captions, no watermark. No animation effects. Opaque finished card background, clean sharp edges. Match the existing prize-gallery visual style, with the clear unmistakable greeting "Merry Christmas".

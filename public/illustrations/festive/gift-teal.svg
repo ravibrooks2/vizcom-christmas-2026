@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="280" viewBox="0 0 280 280">
+  <title>gift teal</title>
+  <desc>Small turquoise teal gift with ivory polka dots, a thick lighter body outline, a solid lid with a dark outline, and a compact ivory bow.</desc>
+  <defs>
+    <pattern id="polka-dots" width="48" height="48" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="6.5" fill="#f4f1e9" />
+      <circle cx="36" cy="36" r="6.5" fill="#f4f1e9" />
+    </pattern>
+    <clipPath id="paper-clip">
+      <rect x="20" y="80" width="240" height="200" rx="3" />
+    </clipPath>
+  </defs>
+  <rect x="20" y="80" width="240" height="200" rx="3" fill="#3c9a95" />
+  <rect x="20" y="80" width="240" height="200" fill="url(#polka-dots)" clip-path="url(#paper-clip)" />
+  <rect x="24" y="84" width="232" height="192" rx="1" fill="none" stroke="#7cb8b2" stroke-width="8" stroke-linejoin="round" />
+  <rect x="10" y="68" width="260" height="34" rx="2" fill="#2c7773" />
+  <rect x="14" y="72" width="252" height="26" fill="none" stroke="#245f5d" stroke-width="8" stroke-linejoin="round" />
+  <g transform="translate(-61 -722)">
+    <path d="M201 791C189 783 152 767 162 748C174 729 195 762 201 791ZM201 791C213 783 250 767 240 748C228 729 207 762 201 791Z"
+      fill="none" stroke="#f4f1e9" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M199 789L177 801L182 811L203 799L220 811L225 801L203 789Z" fill="#f4f1e9" />
+    <circle cx="201" cy="791" r="7" fill="#f4f1e9" />
+  </g>
+</svg>

@@ -1,0 +1,85 @@
+/* The finalists share the stage; excluded contestants leave no empty slots. */
+.presentation-app.contenders-stage-background > .stage {
+  --ink: #fff3d3;
+  --muted: #efdcb3;
+  --sky: #edc567;
+}
+
+#finale-choices .contenders-content {
+  max-width: 3000px;
+  gap: 44px;
+  color: #fff3d3;
+}
+
+.contenders-content .opening-slide-header {
+  gap: 22px;
+  text-shadow: 0 4px 18px rgb(0 0 0 / 65%);
+}
+
+/* Keep the long title clear of the ribbon's holly at either end. */
+.contenders-content .opening-slide-heading { width: 62%; }
+.contenders-content .opening-slide-subtitle { color: #efdcb3; font: 500 60px/1.2 var(--slide-font-body); }
+.contenders-board { width: 100%; }
+
+.contenders-grid {
+  --contender-width: 900px;
+  --contender-name-size: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: 64px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contenders-grid[data-contender-count='1'] { --contender-width: 1400px; --contender-name-size: 86px; }
+.contenders-grid[data-contender-count='2'] { --contender-width: 1250px; --contender-name-size: 80px; }
+.contenders-grid[data-contender-count='3'] { --contender-width: 920px; --contender-name-size: 70px; }
+.contenders-grid[data-contender-count='4'] { --contender-width: 960px; }
+.contenders-grid[data-contender-count='7'] { --contender-width: 680px; --contender-name-size: 54px; }
+
+.contender-slot { display: flex; flex: 0 1 var(--contender-width); min-width: 0; }
+.contender-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 5px solid #d8af54;
+  border-radius: 24px;
+  background: linear-gradient(150deg, rgb(17 58 37 / 96%), rgb(5 25 17 / 96%));
+  box-shadow: 0 16px 38px rgb(0 0 0 / 38%), 0 0 0 2px rgb(255 241 193 / 24%);
+}
+
+.contender-portrait { width: 100%; aspect-ratio: 1672 / 941; margin: 0; overflow: hidden; border-bottom: 3px solid #c6a153; background: #08291b; }
+.contender-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+.contender-details { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; padding: 26px 22px 18px; text-align: center; }
+.contender-name { max-width: 100%; margin: 0; color: #fff3d3; font: 700 var(--contender-name-size)/1.08 Georgia, 'Times New Roman', serif; text-wrap: balance; overflow-wrap: anywhere; }
+.contender-number { margin: 0; color: #edc567; font: 650 48px/1.1 var(--slide-font-body); }
+.contender-entry-badge { display: block; max-width: calc(100% - 36px); margin: auto 18px 24px; padding: 10px 16px; border: 1px solid rgb(229 190 103 / 55%); border-radius: 40px; color: #f4d58b; background: rgb(0 0 0 / 15%); font: 650 28px/1.2 var(--slide-font-body); letter-spacing: .045em; text-align: center; text-wrap: balance; }
+
+.contenders-status { max-width: 65ch; margin: 0; color: #efdcb3; font: 500 36px/1.3 var(--slide-font-body); text-wrap: balance; }
+.contenders-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; width: min(100%, 2000px); min-height: 750px; margin: auto; padding: 80px; border: 3px solid rgb(216 175 84 / 60%); border-radius: 28px; background: rgb(7 31 21 / 70%); }
+.contenders-empty h3 { margin: 0; color: #fff3d3; font: 700 90px/1.1 Georgia, 'Times New Roman', serif; }
+.contenders-empty p { max-width: 40ch; margin: 0; color: #efdcb3; font: 500 56px/1.3 var(--slide-font-body); text-wrap: balance; }
+
+@container presentation (max-width: 800px) {
+  #finale-choices .contenders-content { gap: 28px; }
+  .contenders-content .opening-slide-header { gap: 12px; }
+  .contenders-content .opening-slide-subtitle { font-size: clamp(18px, 4cqi, 24px); }
+  .contenders-grid { gap: 24px; }
+  .contenders-grid[data-contender-count] { --contender-width: 560px; --contender-name-size: 28px; }
+  .contender-card { border-width: 2px; border-radius: 14px; box-shadow: 0 8px 18px rgb(0 0 0 / 35%); }
+  .contender-portrait { border-bottom-width: 2px; }
+  .contender-details { gap: 6px; padding: 16px 14px 12px; }
+  .contender-number { font-size: 22px; }
+  .contender-entry-badge { max-width: calc(100% - 28px); margin: auto 14px 16px; padding: 7px 12px; font-size: 12px; letter-spacing: .02em; }
+  .contenders-status { font-size: 16px; }
+  .contenders-empty { min-height: 300px; gap: 18px; padding: 30px 24px; border-width: 2px; border-radius: 18px; }
+  .contenders-empty h3 { font-size: 30px; }
+  .contenders-empty p { font-size: 18px; }
+}

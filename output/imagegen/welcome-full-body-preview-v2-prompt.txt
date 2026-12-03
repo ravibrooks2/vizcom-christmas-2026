@@ -1,0 +1,20 @@
+Mode: built-in image_gen image editing
+References: welcome-full-body-preview-v1.png and original supplied welcome-slide screenshot
+Output: welcome-full-body-preview-v2.png
+Website changes: none
+
+Use case: compositing / identity-preserve.
+Asset type: revised website welcome hero preview, one landscape transparent PNG, around 3:2.
+
+Input image 1 is the artwork to edit. The user likes its festive heading, men, clothing, full-body framing, gifts, colours and green ribbon. Preserve the same polished photorealistic Christmas cutout look and all four recognizable faces. Input image 2 is ONLY the reference for how closely the men stand together, leaning in with their arms around one another's shoulders, and the natural friendly group-photo poses. Do not copy the second image's background or standalone text.
+
+Make these targeted changes:
+1. The FOUR SAME MEN stand in a close friendly group, hugging with arms around each other's shoulders and backs, smiling at the viewer, similar to input 2. Their shoulders nearly touch. Preserve the left-to-right identities and outfits: bald man in green Christmas sweater; silver-haired bespectacled Santa without an artificial beard; brown-bearded bespectacled man in red/green Christmas sweater and green elf cap; silver-haired white-bearded bespectacled man in burgundy Christmas sweater and green scarf. Keep complete full bodies with natural standing poses, trousers and shoes. The outer men's free hands may rest casually in pockets like the original group photo. Nobody is holding a gift. No stiff separated lineup.
+2. Put ALL FOUR large wrapped presents ON THE GROUND at their feet, one in front of each man, side by side in one nearly touching row. Gifts have aligned front faces at the same height and face squarely toward the viewer. Visible human legs extend naturally down to ground level behind the gifts, with some shoes visible beside boxes. Do not crop the men's bodies. Box wrapping in festive orange/gold, red, and green with gold ribbon bows on TOP, not across the lettering.
+3. The major event title MUST read as ONE VERY LARGE continuous phrase "Vizcom Christmas", spread prominently across the ENTIRE WIDTH of the four gift fronts, with a common baseline and consistent bold cream-white/gold-edged typography. The word "Vizcom" spans the first TWO presents together, and "Christmas" spans the last TWO presents together. Visually the box fronts carry the text segments "Viz" | "com" | "Christ" | "mas", but the boxes sit very close together and the whole row must read naturally as "Vizcom Christmas", with a clear word-space only between boxes 2 and 3. No pipes or hyphens printed. Make this large headline much more visually dominant than the small labels in input 1, with strong contrast and generous letter height. Keep all characters clear and unobscured by ribbons, bows, hands, legs or decorations. Fronts may be wide rectangular gifts to fit the whole phrase.
+4. Keep "All prizes must go" only as discreet SMALL dangling gift tags attached to the outermost presents. These are secondary to the event name; do not make them large signs.
+5. Retain the beautiful red Christmas lettering "Welcome to the" above the group, with holly and gold flourish, fully inside canvas with comfortable margin. Retain the luxurious dark green ribbon with gold edging, holly, red berries and the exact large white wording "Lucky Draw", BELOW the presents. Ribbon must not cover any of the title letters.
+
+Overall reading order: Welcome to the / Vizcom Christmas (across four floor presents) / Lucky Draw.
+Compact, coherent central composition. Whole group, heading, four presents and complete ribbon tails inside canvas. Natural realistic arms and hands, one head per man, same recognizable faces as input 1. No duplicate limbs or floating hands.
+Output with genuinely transparent empty background; no black background, no gold backdrop, no coloured glow filling the empty space. Preserve cutout outlines and transparent spaces. No standalone "The Vizcom Christmas" title or parchment notice. Do not introduce other wording.

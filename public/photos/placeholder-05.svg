@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="picnic-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#d88a66"/><stop offset=".55" stop-color="#edbc85"/><stop offset="1" stop-color="#f6dca6"/>
+    </linearGradient>
+    <radialGradient id="sun-haze">
+      <stop stop-color="#fff0c3" stop-opacity=".65"/><stop offset="1" stop-color="#ffe8b5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="swan-water" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#d1b382"/><stop offset=".35" stop-color="#a8ad80"/><stop offset="1" stop-color="#648269"/>
+    </linearGradient>
+    <linearGradient id="picnic-bank" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#e9c58a"/><stop offset="1" stop-color="#c99c61"/>
+    </linearGradient>
+    <linearGradient id="gum-leaf-colour" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#668162"/><stop offset="1" stop-color="#345942"/>
+    </linearGradient>
+    <linearGradient id="basket-wicker" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#d3a867"/><stop offset="1" stop-color="#a97b43"/>
+    </linearGradient>
+    <linearGradient id="gift-red" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#a65d4e"/><stop offset="1" stop-color="#713739"/>
+    </linearGradient>
+    <linearGradient id="gold-trim" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#b58a4c"/><stop offset=".48" stop-color="#f1d79b"/><stop offset="1" stop-color="#cb9e5e"/>
+    </linearGradient>
+    <radialGradient id="bauble-red" cx=".3" cy=".25" r=".85">
+      <stop stop-color="#b26a58"/><stop offset=".55" stop-color="#914943"/><stop offset="1" stop-color="#653139"/>
+    </radialGradient>
+    <pattern id="picnic-gingham" patternUnits="userSpaceOnUse" width="88" height="88" patternTransform="rotate(-3)">
+      <rect width="88" height="88" fill="#f2dcb1"/>
+      <path d="M0 0h36v88H0ZM0 0h88v36H0Z" fill="#a96550" opacity=".23"/>
+      <path d="M0 0h36v36H0Z" fill="#925242" opacity=".12"/>
+      <path d="M0 43h88M43 0v88" fill="none" stroke="#fff0ce" stroke-width="3" opacity=".6"/>
+    </pattern>
+    <g id="gum-leaf">
+      <path d="M0 0C-23 39-20 90 4 128 31 82 28 29 0 0Z" fill="url(#gum-leaf-colour)"/>
+      <path d="M0 5Q9 64 4 118" fill="none" stroke="#9ba172" stroke-width="2" opacity=".45"/>
+    </g>
+    <g id="gum-sprig">
+      <path d="M0 0Q115-25 288 7" fill="none" stroke="#6b6247" stroke-width="5" stroke-linecap="round"/>
+      <use href="#gum-leaf" transform="translate(38 -5) rotate(27) scale(.85)"/>
+      <use href="#gum-leaf" transform="translate(78 -9) rotate(-23) scale(.95)"/>
+      <use href="#gum-leaf" transform="translate(119 -10) rotate(19)"/>
+      <use href="#gum-leaf" transform="translate(164 -7) rotate(-17) scale(.9)"/>
+      <use href="#gum-leaf" transform="translate(208 -2) rotate(20) scale(.85)"/>
+      <use href="#gum-leaf" transform="translate(253 3) rotate(-14) scale(.75)"/>
+      <g fill="#8d8555"><circle cx="278" cy="20" r="7"/><circle cx="291" cy="24" r="6"/><circle cx="284" cy="35" r="6"/></g>
+    </g>
+    <g id="picnic-star"><path d="m0-22 6 15 18 1L10 5l4 17L0 12l-14 10 4-17-14-11 18-1Z"/></g>
+    <g id="picnic-light"><path d="M-5-6h10v9H-5Z" fill="#566343"/><ellipse cy="12" rx="7" ry="11" fill="#ffedb9"/><ellipse cx="-2" cy="9" rx="2" ry="5" fill="#fff8dc" opacity=".75"/></g>
+  </defs>
+
+  <path d="M0 0h1920v1080H0Z" fill="url(#picnic-sky)"/>
+  <ellipse cx="800" cy="167" rx="600" ry="340" fill="url(#sun-haze)"/>
+  <circle cx="790" cy="132" r="65" fill="#f9dfaa"/>
+  <path d="M0 262q275-32 510-5c223 25 412-5 647-9 279-5 488 35 763 4v95H0Z" fill="#9d9e74" opacity=".65"/>
+
+  <!-- A distant city silhouette, without building-specific details. -->
+  <g fill="#987b62" opacity=".5">
+    <path d="M1017 251v-28h24v-16h31v44Zm63 0v-67h33v-18h12v85Zm55 0V146h33v-15h16v120Zm57 0v-48h30v-16h14v64Zm51 0v-77l16-22 16 22v77Zm45 0V137h19v-18h36v132Zm67 0V109h38v14h16v128Zm69 0V161h35v-17h19v107Zm66 0v-54h21v-13h26v67Zm54 0v-79h39v79Zm49 0v-40h38v40Z"/>
+    <path d="M1375 109V91m-71 28V99m-45 53v-20" fill="none" stroke="#987b62" stroke-width="3"/>
+  </g>
+  <path d="M0 276q385-16 690 0c354 18 833 4 1230-9v813H0Z" fill="url(#swan-water)"/>
+  <g fill="none" stroke="#efe0b2" stroke-linecap="round" opacity=".19">
+    <path d="M250 315h265m304 8h300m275-15h180M70 386h230m1185-24h248" stroke-width="4"/>
+    <path d="M108 504h212m1218-51h230M71 638h212m1334-41h218M1457 720h272" stroke-width="3"/>
+  </g>
+  <path d="M0 822c316-71 518-35 741 85 268 144 626 150 1179-15v188H0Z" fill="url(#picnic-bank)"/>
+  <path d="M0 815c316-71 518-35 741 85 268 144 626 150 1179-15" fill="none" stroke="#f5d99c" stroke-width="7" opacity=".7"/>
+
+  <!-- One small summer sailboat sits clear of the central title area. -->
+  <g transform="translate(1592 496)">
+    <path d="M0-80v143" fill="none" stroke="#6b6a4a" stroke-width="3"/>
+    <path d="M-7-72-74 44h67Z" fill="#f1d8a5"/><path d="m6-56 47 100H6Z" fill="#dca879"/>
+    <path d="M-87 54H65L42 71H-62Z" fill="#6a6450"/>
+    <path d="M-54 88h88" fill="none" stroke="#ddcf9e" stroke-width="3" opacity=".45"/>
+  </g>
+  <g transform="translate(1387 793)">
+    <path d="M24 0c21-3 15-27 24-35 7-7 17-2 18 5" fill="none" stroke="#354c39" stroke-width="10" stroke-linecap="round"/>
+    <ellipse cy="3" rx="43" ry="17" fill="#354c39"/>
+    <path d="m-31-1-24-11 12 22Z" fill="#354c39"/>
+    <circle cx="63" cy="-29" r="8" fill="#354c39"/>
+    <path d="m69-31 13 5-13 3Z" fill="#a55644"/>
+    <path d="M-25 1q25-14 45 0" fill="none" stroke="#6d7b52" stroke-width="2"/>
+    <path d="M-43 29h89" fill="none" stroke="#ddd4a5" stroke-width="3" opacity=".35"/>
+  </g>
+
+  <!-- Eucalyptus trunks and hanging leaves make a shaded riverside frame. -->
+  <path d="M-29 1080 3 564-7 0h81L55 330 78 670 52 1080Z" fill="#71604a"/>
+  <path d="M31 640Q99 352 275 205M35 249Q126 129 331 87" fill="none" stroke="#71604a" stroke-width="25" stroke-linecap="round"/>
+  <path d="M31 1067 45 731 25 548M42 308 51 65" fill="none" stroke="#b6a17b" stroke-width="8" opacity=".5"/>
+  <path d="M1881 1080q-40-334-17-595L1847 0h90l-5 366q-24 341 22 714Z" fill="#695c45"/>
+  <path d="M1888 680q-66-161-221-244M1881 303q-82-119-237-142" fill="none" stroke="#695c45" stroke-width="24" stroke-linecap="round"/>
+  <path d="M1895 1072q-28-254-15-403m9-291-16-263" fill="none" stroke="#ab9a73" stroke-width="9" opacity=".45"/>
+  <use href="#gum-sprig" transform="translate(-15 51) rotate(-10) scale(1.35)"/>
+  <use href="#gum-sprig" transform="translate(122 -30) rotate(17) scale(1.16)"/>
+  <use href="#gum-sprig" transform="translate(53 310) rotate(-29) scale(.9)"/>
+  <use href="#gum-sprig" transform="translate(1931 48) rotate(189) scale(1.3)"/>
+  <use href="#gum-sprig" transform="translate(1826 12) rotate(163) scale(1.1)"/>
+  <use href="#gum-sprig" transform="translate(1921 399) rotate(187) scale(.93)"/>
+
+  <!-- Warm Christmas lights drape above the summer river. -->
+  <path d="M154 79q617 111 1186-13 247-52 457 8" fill="none" stroke="#666c47" stroke-width="3"/>
+  <use href="#picnic-light" transform="translate(335 104) rotate(8)"/>
+  <use href="#picnic-light" transform="translate(491 119) rotate(4)"/>
+  <use href="#picnic-light" transform="translate(649 127)"/>
+  <use href="#picnic-light" transform="translate(809 127) rotate(-4)"/>
+  <use href="#picnic-light" transform="translate(970 118) rotate(-8)"/>
+  <use href="#picnic-light" transform="translate(1129 101) rotate(-10)"/>
+  <use href="#picnic-light" transform="translate(1288 74) rotate(-11)"/>
+  <use href="#picnic-light" transform="translate(1453 45) rotate(2)"/>
+  <use href="#picnic-light" transform="translate(1610 40) rotate(4)"/>
+  <path d="M191 195v69m1555-64v83" fill="none" stroke="#927344" stroke-width="3"/>
+  <rect x="180" y="260" width="22" height="13" rx="3" fill="#c69c58"/>
+  <circle cx="191" cy="311" r="43" fill="url(#bauble-red)"/>
+  <path d="M153 298q38 22 76 0m-78 16q40 22 80 0" fill="none" stroke="#dfc28b" stroke-width="3" opacity=".7"/>
+  <rect x="1735" y="280" width="22" height="13" rx="3" fill="#c69c58"/>
+  <circle cx="1746" cy="328" r="39" fill="url(#gold-trim)"/>
+  <path d="M1746 292v72m-17-65q-12 30 0 57m34-57q12 30 0 57" fill="none" stroke="#f4dba3" stroke-width="2" opacity=".7"/>
+
+  <!-- Picnic details stay low, leaving quiet water behind the holding title. -->
+  <path d="M58 865 694 832 1030 1080H0Z" fill="#866549" opacity=".13" transform="translate(8 12)"/>
+  <path d="M58 854 694 821 1030 1080H0Z" fill="url(#picnic-gingham)"/>
+  <path d="m58 854 636-33 325 251" fill="none" stroke="#f4e1b6" stroke-width="7"/>
+  <path d="m11 1010-9 11m33-10-9 11m33-10-9 11m33-10-9 11" fill="none" stroke="#a5654e" stroke-width="4"/>
+
+  <g transform="rotate(-6 290 952)">
+    <path d="M181 911V856a109 109 0 0 1 218 0v55" fill="none" stroke="#8e693e" stroke-width="17"/>
+    <path d="M184 910v-52a106 106 0 0 1 212 0v52" fill="none" stroke="#d9b478" stroke-width="5"/>
+    <path d="M145 900h290l-21 172H167Z" fill="url(#basket-wicker)"/>
+    <g fill="none" stroke="#8e693d" stroke-width="3" opacity=".6">
+      <path d="M153 927h274m-270 27h267m-262 27h259m-255 27h251m-247 27h243"/>
+      <path d="m177 902 17 167m16-167 12 168m21-168 6 169m26-169v170m28-170-6 170m34-170-12 169m40-169-17 168m46-168-23 167"/>
+    </g>
+    <path d="M144 889q146-30 292 0v25q-146-28-292 0Z" fill="#dfbc80"/>
+    <path d="M151 895q139-25 278 0" fill="none" stroke="#f2d59b" stroke-width="4"/>
+    <path d="M272 905h33v167h-33Z" fill="#8a4440"/>
+    <path d="M289 962c-55-11-64-42-42-46 21-5 39 25 42 46Zm0 0c55-11 64-42 42-46-21-5-39 25-42 46Z" fill="#9a5246"/>
+    <path d="m279 960-25 52 23-7 13 14 10-54" fill="#74383a"/>
+    <ellipse cx="290" cy="961" rx="14" ry="10" fill="#b46e56"/>
+  </g>
+
+  <g transform="rotate(5 555 961)">
+    <rect x="471" y="878" width="166" height="177" rx="5" fill="url(#gift-red)"/>
+    <rect x="461" y="868" width="186" height="29" rx="4" fill="#ad6754"/>
+    <path d="M540 868h30v187h-30Z" fill="url(#gold-trim)"/>
+    <path d="M471 957h166v26H471Z" fill="url(#gold-trim)"/>
+    <path d="M555 869c-52-8-70-39-48-49 20-9 42 21 48 49Zm0 0c52-8 70-39 48-49-20-9-42 21-48 49Z" fill="#e8c785"/>
+    <ellipse cx="555" cy="869" rx="13" ry="10" fill="#f4dba0"/>
+  </g>
+  <g transform="rotate(-4 737 1022)">
+    <rect x="663" y="965" width="156" height="118" rx="4" fill="#efdab0"/>
+    <rect x="655" y="954" width="172" height="26" rx="4" fill="#f7e6c0"/>
+    <path d="M726 954h26v129h-26Z" fill="#436347"/>
+    <path d="M663 1010h156v22H663Z" fill="#436347"/>
+    <path d="M739 955c-43-5-59-31-40-39 16-7 35 17 40 39Zm0 0c43-5 59-31 40-39-16-7-35 17-40 39Z" fill="#4a6b4a"/>
+    <ellipse cx="739" cy="955" rx="11" ry="9" fill="#708154"/>
+  </g>
+
+  <g transform="translate(1018 1005) rotate(7)">
+    <ellipse cy="35" rx="101" ry="24" fill="#99744b" opacity=".15"/>
+    <ellipse cy="13" rx="89" ry="28" fill="#f2d8a4"/>
+    <ellipse cy="8" rx="74" ry="20" fill="#d7ad72"/>
+    <g fill="#d7934d"><circle cx="-37" cy="0" r="24"/><circle cx="10" cy="-7" r="26"/><circle cx="44" cy="10" r="21"/></g>
+    <g fill="#b7733c"><circle cx="-25" cy="-17" r="2"/><circle cx="15" cy="-29" r="2"/><circle cx="50" cy="-7" r="2"/></g>
+    <path d="M5-29q8-19 26-12Q24-23 5-29Z" fill="#547247"/>
+  </g>
+  <g transform="translate(1245 1004) rotate(-5)">
+    <path d="M-34-73h63l-7 110h-50Z" fill="#efe0b9"/>
+    <path d="M-35-75h66v17h-66Z" fill="#52704e"/>
+    <path d="M-11-71v104" fill="none" stroke="#fff1cf" stroke-width="5" opacity=".6"/>
+    <path d="M45-13h49v38a24 24 0 0 1-49 0Zm49 5h11a13 13 0 0 1 0 26H94" fill="#eed6a2" stroke="#a28150" stroke-width="2"/>
+  </g>
+
+  <g fill="none" stroke="#62734b" stroke-width="4" stroke-linecap="round">
+    <path d="M1480 1080q-14-113-66-144m52 144q-3-80 35-112m61 112q-19-91-54-115m71 115q9-106 59-133m-41 133q4-61 40-83M94 816q-3-61 28-86"/>
+  </g>
+  <use href="#gum-sprig" transform="translate(1905 1064) rotate(-145) scale(.95)"/>
+  <use href="#picnic-star" fill="#f2d69b" transform="translate(1503 858) rotate(12) scale(.75)"/>
+  <use href="#picnic-star" fill="#b57d48" transform="translate(1170 892) rotate(-15) scale(.55)"/>
+  <use href="#picnic-star" fill="#f1d6a2" transform="translate(332 722) rotate(-13) scale(.65)"/>
+</svg>

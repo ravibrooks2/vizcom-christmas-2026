@@ -1,0 +1,16 @@
+Built-in imagegen. Mode: reference-based generation, then transparent background extraction cleanup.
+
+Initial generation prompt:
+Use case: background-extraction.
+Asset type: transparent isolated balloon decoration for a layered Grand Prize winner slide.
+Input image 1 is the approved full slide concept, used ONLY as style reference and for the left gold/pearl balloon cluster.
+Primary request: recreate that LEFT balloon cluster as a standalone cutout on a genuinely transparent background. Exactly five balloons: two metallic gold oval balloons, two pearl/champagne oval balloons, one metallic gold foil star at the front centre. The upper gold oval rises tallest, pearl at left, other gold at right, lower pearl underneath the star. Thin elegant gold strings and loosely curling long gold ribbon tails extend below, as in the concept.
+Style/medium: warm dimensional polished celebration artwork, reflective gold foil star with seams and folds, beautiful realistic balloon highlights, champagne and pearl lustre; match concept.
+Composition: single tall portrait cluster, approximately 2:3 image ratio, entire cluster and every ribbon/string fully inside image with comfortable transparent margins on all sides. Balloons occupy upper 60%, ribbons trail in lower 40%. No crop.
+Constraints: actual alpha transparency everywhere outside the cluster, no black/white/checkerboard background drawn, no shadow rectangle, no curtains, no confetti, no text, no people, no lettering, no frame. Only the five balloons and their strings/ribbons.
+
+Cleanup prompt:
+Use case: background-extraction.
+Asset type: transparent production balloon cutout.
+Input image is the edit target. Make one precise change: REMOVE the broad soft golden/white aura and all smoky glow behind the five balloons and ribbons. Replace that aura with complete alpha transparency. Preserve the five actual balloons, gold star, physical highlights, every string, curled gold ribbons, their sizes, positions, shapes, colors and the 1024×1536 portrait composition exactly.
+The finished asset should be a crisp clean cutout with true transparent space directly next to object edges. Gold and pearl reflections remain on the solid balloon surfaces only. No outer glow, bloom, haze, background, cast shadow, extra objects or text. Keep all ribbon tails fully visible.

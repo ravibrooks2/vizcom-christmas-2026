@@ -1,0 +1,27 @@
+Generated using built-in imagegen.
+Mode: reference-image composition; concept preview only.
+
+Use case: compositing.
+Asset type: ONE completed widescreen 16:9 Grand Prize WINNER presentation-slide concept preview. This previews a new celebration theme for an existing Christmas company prize-draw app.
+Input image roles:
+- Image 1 is the CURRENT WINNER SLIDE screenshot: layout/scale/edit target. Redesign ONLY its external stage background and celebration decorations.
+- Image 2 is the ORIGINAL WINNER PORTRAIT ARTWORK. Preserve it faithfully as a single rectangular inset: same people, faces, clothing, DJ equipment, mining festival scene, colours, embedded bottom-left nameplate "Brad Ennis" / "Park Hills", and internal composition. Do not invent a different winner or change the portrait.
+- Image 3 is the EXISTING CROWN PERTH GRAND PRIZE CARD, to keep as a small keepsake at bottom-right with its real wording and $1,500 value.
+
+Overall design: premium black and champagne-gold GRAND PRIZE celebration, richer and more special than the ordinary prize-winner screen. Retain the portrait as the dominant visual, fully visible and uncropped, framed centrally at about 70–73 percent of the slide width, with comfortable room above for foil lettering. Do not shrink it into a little photo.
+
+BACKGROUND: Replace the old cream living-room walls, furniture and presents with a dark charcoal/black celebration stage. Dark burgundy velvet curtain edges at the far left and right only, soft champagne-gold spotlights and a gentle warm halo BEHIND the portrait. A very restrained suggestion of dark stage floor. Quiet centre and rich deep contrast. No scenery or light beams across the portrait itself.
+
+HEADER: Above the portrait place a small, refined centred gold text line reading EXACTLY "GRAND PRIZE". Under it, large inflated GOLD METALLIC FOIL BALLOON LETTERING reading EXACTLY "WINNER". Gold throughout every letter, with real foil seams, crinkles, believable highlights and dimensional volume. No blue, red or orange letter balloons. Keep the complete word comfortably within the canvas, separate from the portrait, without blocking faces or covering the portrait's content.
+
+BALLOON CLUSTERS: Frame the upper left and upper right sides of the portrait with two fuller but tasteful arrangements of 4–5 balloons each: polished gold, pale champagne and pearl ivory round balloons, including one metallic gold star balloon per cluster. Fine curling gold ribbons. Realistically dimensional illustrated party balloons, no blue/red balloons. Keep clusters on the perimeter, clear of the two main faces and embedded name label.
+
+PORTRAIT BORDER: A refined polished gold frame with a soft warm glow and a couple of crisp small star glints, replacing the pink/blue border. Not an oversized bright neon rectangle.
+
+CONFETTI: Show the celebratory moment with sparse falling gold and ivory confetti and a few curled gold streamers around the top and OUTER EDGES only. The winner's face, portrait centre and all lettering must remain clear. No dense confetti curtain, fireworks or giant extra props.
+
+KEEPSAKE CARDS: Keep two small slightly tilted cards at the bottom-right edge of the portrait, similar size and placement to Image 1: the supplied Crown Perth prize card (Image 3) and a new simpler elegant black/burgundy card with gold edging and ivory cursive text EXACTLY "Congratulations!" replacing the Merry Christmas card. The keepsakes should complement the portrait and must not cover the name label or faces.
+
+Style/finish: richly detailed polished dimensional Christmas illustration, consistent with the supplied celebration and prize artwork. Warm metallic gold materials, subtle burgundy accents, clear hierarchy, uncluttered celebratory luxury.
+Text accuracy: only the new header "GRAND PRIZE", the balloon word "WINNER", the card "Congratulations!", and the unchanged wording INSIDE the two supplied source artworks. No extra slogans, names, dates, interface controls, option labels or watermark.
+Output a single complete full-screen presentation preview, opaque background, wide 16:9 canvas (1920x1080-style). No mockup devices, room screen or browser frame. This is a visual concept; the background, text and decorations will be implemented as separate layers later.

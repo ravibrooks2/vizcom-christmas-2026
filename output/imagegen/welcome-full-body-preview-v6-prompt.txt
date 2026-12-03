@@ -1,0 +1,26 @@
+Mode: built-in image_gen image editing
+Edit target: welcome-full-body-preview-v5.png
+Identity references: supplied Greg, Santa, elf, and rightmost man portraits
+Output: welcome-full-body-preview-v6.png
+Selected by user for the welcome slide
+
+Use case: identity-preserve / precise-object-edit.
+Asset: minimal revision to an already approved transparent Christmas welcome PNG.
+
+Image 1 is the EDIT TARGET. This is the approved final artwork; preserve its layout, four specific faces/identities, illustrated finish, clothes, body proportions, poses, presents and lettering.
+Images 2-5 are supporting identity references for the men from left to right: image 2 = leftmost bald man in green; image 3 = second man as Santa; image 4 = third man with brown beard and round glasses in elf hat; image 5 = rightmost silver-haired man with white short beard, rectangular glasses and green scarf. Use only the foreground person in each portrait. Reference photos are for identity ONLY, never for pasted photographic skin or copied lighting.
+
+Make ONLY TWO visual corrections:
+
+1. ALL FOUR MEN SMILE WITH TEETH SHOWING.
+Give each of the four a natural warm open smile with visible upper teeth, especially the elf whose current mouth is closed. Keep each person's existing facial identity, face shape, skull, forehead, hairline, eyes, glasses, nose, jaw, beard, age and size as close to image 1 as possible. Change only lips/mouth and the small cheek/eye adjustments naturally involved in smiling. Distinct individual smiles, realistic teeth, avoid huge uniform white grins or exaggerated laughing mouths. Keep all faces softly rendered as PART OF THE SAME Christmas illustration: matching painted skin and fabric finish, warm shading, subtle texture and integrated neck transitions. Preserve their recognizable individual likenesses. Do not swap faces, replace with generic faces, beautify or de-age them.
+
+2. FIX THE TRANSLUCENT WHITE HAZE AT THE TOP WELCOME LETTERING.
+The user sees an unwanted pale white semi-transparent wash around and above "Welcome to the". REMOVE that soft white haze completely. All red letter faces must be fully solid opaque rich red, with a neat narrow FULLY OPAQUE warm ivory/cream outline, consistent around every word and matching the other solid cream typography in the artwork. Keep the elegant serif script, the exact wording "Welcome to the", its red colour, placement, holly and gold flourish. No translucent white duplicate of the letters, no broad chalky patches, no fuzzy edge, no white fog, no pale glow filling gaps between letters or above the heading, no white rectangle. Keep a clean intentional crisp cream outline only, not a thick added white backing. Empty spaces around and between the heading, holly and gold decoration are genuine transparent alpha. Every visible cream outline is fully opaque with ordinary narrow edge antialiasing only.
+
+Keep ALL remaining design unchanged:
+Four men close together with arms around shoulders, upright normal stance, no splayed legs. Bald Greg in green, the real grey-haired bespectacled man dressed as Santa with NO fake beard, brown-bearded man with glasses in elf hat and red/green sweater, silver-haired white-bearded man in burgundy sweater and green scarf.
+Four different ground-level wrapped presents, left-to-right green, orange, red and midnight blue, gold bows. The large cream serif text is the same font, colour, size and baseline across ALL boxes, PRINTED ONTO the wrapping, reading "Vizcom Christmas" across the row with segments "Viz" / "com" / "Christ" / "mas". Keep small outer gift tags reading "All prizes must go".
+Keep the bottom green satin ribbon with gold trim and holly and exact large white/cream text "Lucky Draw".
+Keep landscape 3:2 composition at 1536 x 1024, same overall artwork scale and centre placement. All heading strokes, people, boxes, tags, ribbon and tails fully in canvas. No new objects, no added wording, no new background.
+Preserve actual transparency. Remove any diffuse whitish background halo from the top area; do not replace it with another coloured glow. Crisp isolated transparent PNG suitable for the website's orange/gold background.

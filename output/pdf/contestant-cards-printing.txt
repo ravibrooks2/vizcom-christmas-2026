@@ -1,0 +1,43 @@
+VIZCOM CHRISTMAS 2026 - CONTESTANT CUTOUT CARDS
+
+60 cards on 15 double-sided A4 sheets (30 PDF pages).
+Four cards per sheet, each 95 x 138.5 mm after trimming.
+Rules on the front; contestant number and name on the back.
+
+PRINT SETTINGS
+- A4 paper, portrait orientation.
+- Actual size / 100%. Disable Fit, Shrink and booklet printing.
+- One PDF page per side. The four-card layout is already built in.
+- Print on both sides: flip on LONG EDGE.
+- Colour or greyscale both work. All text is dark on white.
+- If available, 160-200 gsm stock gives a firmer card; use a weight your
+  printer supports for duplex printing. Plain paper also works.
+
+FIRST PRINT THE TEST SHEET
+Print contestant-cards-test-sheet.pdf once, using the settings above.
+Turn the sheet like a book. Both sides should be upright, and the
+dashed trim guides should line up. This test uses contestants 01-04.
+Printer feed tolerances can cause slight offsets; the card artwork
+and text are inset from the cut guides to allow for this.
+
+PRINT THE FULL SET
+Print contestant-cards-a4-duplex.pdf once (all 30 pages) after testing.
+If keeping the test sheet, print pages 3-30 of the full PDF to avoid
+duplicating contestants 01-04.
+
+CUTTING
+Cut the outside dashed guides to remove the 10 mm page margins, then
+cut the centre vertical and horizontal dashed guides for four cards.
+Cut after double-sided printing. All instruction fronts are identical.
+No folding or gluing is required.
+
+EXCLUDED, AS MARKED // IN THE USER'S LIST
+11 John Philp; 40 Dave Jones; 59 Nathan Miller; 64 Andy Jefferies;
+65 Bruce Gillon. The remaining allocated numbers are not renumbered.
+
+RULES SOURCES
+Current React project: src/data/gameShowCopy.js (approved table-card
+wording and fuller rules); previous chat: Improve Fast 7 Copy.
+The original-winner-only Grand Prize eligibility condition is explicit.
+The Grand Prize item and value are not revealed on these cards.
+The live presentation and its roster have not been changed.

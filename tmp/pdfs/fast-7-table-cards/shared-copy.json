@@ -1,0 +1,25 @@
+{
+  "brand": "VIZCOM CHRISTMAS PARTY 2026",
+  "title": "THE FAST 7",
+  "subtitle": "RISK IT OR TAKE IT",
+  "tagline": "7 prizes. 1 Grand Prize. 30 seconds to decide.",
+  "howToPlayTitle": "HOW TO PLAY",
+  "howToPlay": "Every attendee has been allocated a unique number. If your number is drawn, you have 30 seconds to make your decision.",
+  "takeItTitle": "TAKE IT",
+  "takeIt": "Keep your guaranteed prize and exit the Fast 7 competition.",
+  "riskItTitle": "RISK IT",
+  "riskIt": "Give up your prize for a chance to win the Grand Prize.",
+  "rulesTitle": "THE RULES",
+  "rules": [
+    "No decision within 30 seconds? You forfeit your prize and Grand Prize opportunity.",
+    "Redrawn prizes must be accepted and cannot be exchanged for Grand Prize entry.",
+    "Each attendee has only one opportunity in the Fast 7 competition.",
+    "You cannot win both a Fast 7 prize and the Grand Prize.",
+    "John's Under the Christmas Tree prizes are separate, and everyone remains eligible.",
+    "You must be present to win."
+  ],
+  "finaleTitle": "THE GRAND PRIZE FINALE",
+  "finale": "One draw. One winner. Winner takes all.",
+  "closing": "Will you risk it or take it?",
+  "startTime": "7:45 PM"
+}

@@ -1,0 +1,32 @@
+Mode: built-in image_gen image editing
+Edit target and style: welcome-full-body-preview-v4.png
+Identity references: latest Greg closeup; latest Santa headcrop; latest elf portrait; latest rightmost man closeup
+Output: welcome-full-body-preview-v5.png
+Website changes: none
+
+Edit the Christmas artwork using the four supplied identity portraits.
+
+REFERENCE MAP, LEFT TO RIGHT IN THE FINISHED ART:
+Image 1 = artwork to edit; also the approved illustration style and layout.
+Image 2 = the real man for the LEFTMOST figure in green (Greg).
+Image 3 = the real man for the SECOND figure, Santa.
+Image 4 = the real man for the THIRD figure, the elf.
+Image 5 = the real man for the RIGHTMOST figure in burgundy and green scarf.
+
+The user's repeated correction is about BOTH recognizable likeness AND the people belonging to the art. The four current illustrated faces are too generic. This time reconstruct the individual facial shapes from their designated new portrait, rather than making tiny variations to the old faces. Keep their reference facial proportions and distinguishing features, then PAINT each face in the SAME warm, softly rendered, realistic Christmas illustration finish as image 1. Keep the artwork charming and cohesive. Face identity comes from images 2-5; face surface texture, warm golden light, gentle shading and illustration finish come from image 1. Do not paste photographic pixels or leave photo-like faces against painted bodies. Seamlessly render face, ears, hair, neck, hands and clothes under one consistent light.
+
+Specific likeness guidance:
+LEFTMOST / IMAGE 2: large bald crown, sparse grey side hair, tall forehead with the distinctive central vertical furrow, low grey eyebrows, dark eyes, pronounced natural smile creases, the real nose shape, narrower lower face and jaw. Preserve his small natural open smile and actual teeth shape; do not invent a broad perfect white grin. He wears the existing green sweater.
+SANTA / IMAGE 3: carefully use this exact man's face. Short fine grey hair swept off his forehead with the true hairline, thin rectangular spectacles, his characteristic nose, smile, cheek shape and jaw proportions. His face is not the generic curly-haired Santa face currently in the artwork. Keep his real hair texture and true facial structure beneath the red Santa hat; no fake white beard or moustache.
+ELF / IMAGE 4: copy this man's actual head/face proportions, large round dark glasses, fuller cheeks, broad nose structure, short close brown beard and moustache, and characteristic mouth. Render a gentle closed-mouth smile so his lips, beard and cheeks stay recognizable. Do not substitute a generic handsome slim-faced bearded elf or a large toothy grin. Keep the green elf hat instead of the baseball cap.
+RIGHTMOST / IMAGE 5: true high receding hairline, short straight silver hair, rectangular glasses, slim face, neatly trimmed short white beard and moustache, actual nose shape and the natural smile/teeth in this reference. Do not give him thick swept-back hair, an expanded jaw, or a broad stock-photo grin. Keep burgundy sweater and green scarf.
+
+Keep faces naturally proportioned to the bodies, same degree of soft illustrated detail and warm lighting across all four. Preserve their ages; avoid caricature, plastic skin, de-aging, oversized heads, photographic face inserts, mismatched skin colours and hard-edged jaw cutouts. Shade naturally under hats, glasses and chins and integrate the necks into collars.
+
+EVERYTHING ELSE STAYS AS IN IMAGE 1:
+Four full-length men standing close, arms around each other's shoulders; outer hands relaxed in pockets. Upright natural stance, legs parallel and feet beneath hips; no splayed legs. All four gifts remain on the ground at their feet, naturally obscuring lower shins/shoes.
+Four DIFFERENT coloured gift boxes: green, orange, red, midnight blue, with gold bows. Keep one coherent row of large warm ivory serif lettering printed directly onto wrapping, identical font/colour/size across all boxes: "Viz" on box 1; "com" on box 2; "Christ" on box 3; "mas" on box 4, reading "Vizcom Christmas". Small outer gift tags read "All prizes must go".
+Keep the elegant red top heading "Welcome to the", holly and gold flourishes, and the green/gold ribbon below reading "Lucky Draw". Do not change the text or composition.
+Keep the complete heading, group, presents and ribbon tails inside the canvas, with breathing room. Output landscape around 3:2 and actual transparent empty background, no solid rectangle or photo backgrounds.
+
+Success means the viewer recognizes the FOUR PEOPLE from the new portraits, and every face looks illustrated as part of the SAME Christmas art.

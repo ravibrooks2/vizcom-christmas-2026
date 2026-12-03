@@ -1,0 +1,38 @@
+{
+  "fast-7-table-card.pdf": {
+    "pages": 1,
+    "embedded_fonts": {
+      "/AAAAAA+Calibri-Bold": {
+        "embedded": true,
+        "subtype": "/TrueType"
+      },
+      "/AAAAAA+Georgia-Bold": {
+        "embedded": true,
+        "subtype": "/TrueType"
+      },
+      "/AAAAAA+Calibri": {
+        "embedded": true,
+        "subtype": "/TrueType"
+      }
+    },
+    "bytes": 1663630
+  },
+  "fast-7-table-cards-30.pdf": {
+    "pages": 15,
+    "embedded_fonts": {
+      "/AAAAAA+Calibri-Bold": {
+        "embedded": true,
+        "subtype": "/TrueType"
+      },
+      "/AAAAAA+Georgia-Bold": {
+        "embedded": true,
+        "subtype": "/TrueType"
+      },
+      "/AAAAAA+Calibri": {
+        "embedded": true,
+        "subtype": "/TrueType"
+      }
+    },
+    "bytes": 1882085
+  }
+}

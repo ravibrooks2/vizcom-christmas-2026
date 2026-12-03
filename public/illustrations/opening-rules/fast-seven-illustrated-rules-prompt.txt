@@ -1,0 +1,28 @@
+Generated with the built-in image_gen tool by revising the approved cream-and-velvet concept. The page supplies its own emerald title ribbon above this body artwork.
+
+Use case: precise-object-edit / text-localization.
+Asset type: production illustration PNG for the BODY of an existing Fast7 game presentation slide, landscape approximately2:1. The website already supplies the title ribbon above this image.
+
+Input image1 is the APPROVED cream-and-burgundy illustrated game-show board. Preserve its rich painted Christmas style, warm ivory parchment, gold edging, burgundy velvet curtain corners, gift pedestal, brass stopwatch, gold GrandPrize entry ticket and cream body-copy plaques. Keep it beautiful and legible at presentation scale.
+
+Make these requested changes only, recomposing cleanly to use the freed space:
+1. Remove the ENTIRE TOP GREEN TITLE RIBBON that says "THE FAST7 GAME", including its holly. Do not include that title anywhere in this image. Do not leave a blank ribbon-shaped hole. The real slide's own ribbon will sit above this separate image.
+2. Remove BOTH footer lines completely: the John’s-prizes statement and the full-rules/table-card statement. Remove the little footer flourishes if they leave unnecessary space. There must be no mention of John or table cards anywhere.
+3. On the LEFT TAKE IT card, keep ONLY: "Keep your guaranteed prize." Delete "Your Fast7 game ends here." Re-centre the single remaining sentence in its cream plaque and make it comfortably large and legible.
+
+Preserve the red/green split "RISK IT OR TAKE IT" plaque as the top element of this body illustration (it is not the removed main title ribbon). Preserve the instruction line below it. Then the three clear visual anchors: emerald wrapped gift on the left, large brass30second stopwatch in the centre, and gold GrandPrize entry ticket on the right. Preserve TAKE IT / RISK IT plaques and their meanings. Preserve the distinct wide TIME’S UP warning at the bottom. Fill the composition, without empty header/footer space, keeping modest safe margins and no clipping of bows, labels or warning.
+No additional changes to the game rules or text. No new text. Natural-proportioned painted metallic gold/satin/velvet illustration, not flat CSS boxes.
+
+Exact remaining text in the output:
+Top split plaque: "RISK IT" "OR" "TAKE IT"
+Instruction: "If your number is drawn, you have 30 seconds to choose."
+Gift plaque: "TAKE IT"
+Gift body: "Keep your guaranteed prize."
+Clock: "30" "SECONDS"
+Golden ticket: "GRAND PRIZE ENTRY"
+Ticket plaque: "RISK IT"
+Ticket body: "Give up your prize for a chance to win the Grand Prize."
+Warning title: "TIME’S UP?"
+Warning body: "You lose your prize and Grand Prize opportunity. The prize is immediately redrawn."
+
+No "THE FAST7 GAME" or "THE FAST 7 GAME" heading/ribbon, no "HOW TO PLAY" heading, no John's prizes line, no table-card line, no "Your Fast7 game ends here" or "Your Fast 7 game ends here", no watermark, no new people or products. Opaque cream board, not transparent. Highest practical native resolution, clean wide2:1 composition.

@@ -1,0 +1,65 @@
+.game-title-lockup { display: flex; flex-direction: column; align-items: center; gap: 42px; width: 100%; }
+.game-title-kicker { margin: 0; color: #68420f; font: 700 44px/1.2 var(--slide-font-body); letter-spacing: .16em; }
+.game-title-choice { display: flex; align-items: center; justify-content: center; gap: 44px; width: 100%; margin: 0; font: 800 150px/1.1 Georgia, 'Times New Roman', serif; }
+.game-title-choice span { display: block; padding: 40px 70px 48px; border: 6px solid #e6b34a; border-radius: 36px; color: #fff4ce; background: linear-gradient(150deg, #a22c32, #70131d); box-shadow: inset 0 0 0 5px #fff0b5, 0 14px 22px rgb(96 45 8 / 22%); text-shadow: 0 4px 2px rgb(0 0 0 / 20%); white-space: nowrap; }
+.game-title-choice span:last-child { background: linear-gradient(150deg, #1e6d3d, #123d23); }
+.game-title-choice em { color: #513309; font: italic 700 76px/1 Georgia, 'Times New Roman', serif; }
+.game-title-tagline { max-width: 3100px; margin: 0; color: #352008; font: 650 76px/1.25 var(--slide-font-body); text-wrap: balance; }
+.game-title-symbols { display: flex; align-items: center; justify-content: center; gap: 180px; width: 100%; }
+.game-title-symbols > .opening-illustration { width: min(520px, 22%); }
+.game-title-clock { position: relative; width: 430px; }
+.game-title-clock > .opening-illustration { width: 100%; }
+.game-title-start { margin: 0; color: #603c12; font: 550 46px/1.25 var(--slide-font-body); }
+
+.stage .game-title--illustrated { gap: 32px; }
+.game-title-board { top: clamp(-40px, -1.1cqi, -6px); width: min(85%, 2720px); margin: 0 auto; }
+.game-title-board-art { width: 100%; }
+
+/* The table cards carry the detail; this slide presents the choice at a glance. */
+.stage .game-rules-simple { max-width: 3400px; gap: 56px; }
+.game-rules-simple .opening-slide-body { gap: 60px; }
+.rules-intro { width: 100%; margin: 0; color: #39230e; font: 600 76px/1.2 var(--slide-font-body); text-wrap: balance; }
+.rules-intro strong { color: #7e2027; font-weight: 800; }
+.rules-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 64px; width: 100%; }
+.rules-option { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 44px; min-width: 0; min-height: 620px; padding: 72px 92px; border: 6px solid #d8a642; border-radius: 44px; color: #fff3d2; box-shadow: inset 0 0 0 5px #f7d88b, 0 14px 0 rgb(108 54 8 / 14%), 0 22px 28px rgb(94 43 5 / 20%); }
+.rules-option--keep { background: linear-gradient(145deg, #23653b, #123e28 75%); }
+.rules-option--enter { background: linear-gradient(145deg, #a33633, #711421 75%); }
+.rules-option h3 { margin: 0; color: inherit; font: 700 160px/1.05 Georgia, 'Times New Roman', serif; letter-spacing: .015em; white-space: nowrap; text-shadow: 0 4px 2px rgb(0 0 0 / 16%); }
+.rules-option p { max-width: 1350px; margin: 0; color: inherit; font: 550 74px/1.24 var(--slide-font-body); text-wrap: balance; }
+.rules-timeout { display: grid; grid-template-columns: 570px minmax(0, 1fr); align-items: center; gap: 60px; width: 100%; padding: 48px 72px; border: 4px solid #d6a044; border-radius: 32px; background: linear-gradient(130deg, #fff8e7, #f7e4b9); box-shadow: inset 0 0 0 4px #fff7dd, 0 12px 18px rgb(104 55 9 / 15%); text-align: left; }
+.rules-timeout > strong { color: #8a2029; font: 800 96px/1.1 var(--slide-font-body); white-space: nowrap; }
+.rules-timeout p { margin: 0; color: #3d2814; font: 550 66px/1.25 var(--slide-font-body); text-wrap: balance; }
+.rules-footer { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; margin: 0; color: #4b2d11; font: 600 48px/1.25 var(--slide-font-body); text-wrap: balance; }
+.rules-footer span:last-child { font-size: 42px; font-weight: 500; }
+
+.opening-grand-revealed .opening-grand-hero { height: 1140px; }
+.opening-grand-prize-frame { position: relative; width: min(1980px, 90%); padding: 6px; border: 4px solid #d5a33c; border-radius: 38px; background: linear-gradient(135deg, #fff1b6, #b77d20, #ffecc1); box-shadow: 0 20px 30px rgb(99 49 5 / 25%); }
+.opening-grand-prize-photo { display: block; width: 100%; height: auto; border-radius: 28px; }
+
+@container presentation (max-width: 800px) {
+  .stage .game-title--illustrated { gap: 24px; }
+  .game-title-lockup { gap: 26px; }
+  .game-title-kicker { font-size: 14px; letter-spacing: .12em; }
+  .game-title-choice { gap: 12px; font-size: clamp(26px, 7.2cqi, 46px); }
+  .game-title-choice span { padding: 18px 12px 22px; border-width: 3px; border-radius: 18px; box-shadow: inset 0 0 0 2px #fff0b5, 0 6px 10px rgb(96 45 8 / 22%); }
+  .game-title-choice em { font-size: 20px; }
+  .game-title-tagline { font-size: clamp(20px, 5.4cqi, 28px); }
+  .game-title-symbols { gap: 24px; }
+  .game-title-symbols > .opening-illustration { width: 25%; }
+  .game-title-clock { width: 30%; }
+  .game-title-start { font-size: 16px; }
+  .stage .game-rules-simple, .game-rules-simple .opening-slide-body { gap: 26px; }
+  .rules-intro { font-size: clamp(21px, 5.4cqi, 30px); line-height: 1.3; }
+  .rules-options { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .rules-option { gap: 16px; min-height: 190px; padding: 30px 24px; border-width: 3px; border-radius: 24px; box-shadow: inset 0 0 0 2px #f7d88b, 0 6px 0 rgb(108 54 8 / 14%), 0 10px 14px rgb(94 43 5 / 18%); }
+  .rules-option h3 { font-size: clamp(40px, 11cqi, 66px); text-shadow: 0 2px 1px rgb(0 0 0 / 16%); }
+  .rules-option p { max-width: 32ch; font-size: clamp(20px, 5.1cqi, 28px); }
+  .rules-timeout { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 24px; border-width: 2px; border-radius: 22px; box-shadow: inset 0 0 0 2px #fff7dd, 0 6px 10px rgb(104 55 9 / 15%); text-align: center; }
+  .rules-timeout > strong { font-size: clamp(28px, 7.3cqi, 42px); }
+  .rules-timeout p { font-size: 19px; line-height: 1.35; }
+  .rules-footer { gap: 8px; font-size: 17px; line-height: 1.35; }
+  .rules-footer span:last-child { font-size: 16px; }
+  .opening-grand-revealed .opening-grand-hero { height: auto; padding-block: 14px; }
+  .opening-grand-prize-frame { width: 100%; padding: 3px; border-width: 2px; border-radius: 20px; box-shadow: 0 10px 15px rgb(99 49 5 / 25%); }
+  .opening-grand-prize-photo { border-radius: 14px; }
+}

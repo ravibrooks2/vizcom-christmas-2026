@@ -1,0 +1,22 @@
+/* The full-viewport stage is a separate backdrop; this group retains native alpha. */
+.stage .lets-begin-content { max-width: 3300px; gap: 28px; }
+.lets-begin-heading { width: 100%; margin: 0; color: #fff3d2; font: 700 128px/1.05 Georgia, 'Times New Roman', serif; letter-spacing: .015em; text-wrap: balance; text-shadow: 0 5px 3px rgb(30 19 8 / 60%), 0 9px 22px rgb(0 0 0 / 30%); }
+.lets-begin-artwork { flex: 0 0 auto; width: min(100%, calc(1650px * var(--lets-begin-art-ratio))); margin: 0; pointer-events: none; }
+.lets-begin-artwork > img { display: block; width: 100%; height: auto; user-select: none; }
+
+/* A distinct anticipation scene reuses the AV room without the early pose. */
+.stage .finale-anticipation-content { max-width: 3300px; gap: 36px; isolation: isolate; }
+.finale-anticipation-content::before { content: ''; position: absolute; z-index: 0; inset: 10% -10% -6%; background: radial-gradient(ellipse at 24% 52%, rgb(255 208 103 / 27%), transparent 46%), radial-gradient(ellipse at 78% 58%, rgb(255 214 126 / 25%), transparent 43%); filter: blur(30px); pointer-events: none; }
+.finale-anticipation-heading { position: relative; z-index: 1; width: 100%; margin: 0; color: #fff1c8; font: 700 156px/1.02 Georgia, 'Times New Roman', serif; letter-spacing: .025em; white-space: nowrap; text-shadow: 0 4px 3px rgb(27 19 5 / 65%), 0 0 28px rgb(255 207 110 / 20%); }
+.finale-anticipation-artwork { position: relative; z-index: 1; flex: 0 0 auto; width: min(100%, calc(1550px * var(--finale-anticipation-art-ratio))); margin: 0; pointer-events: none; filter: drop-shadow(0 18px 24px rgb(0 0 0 / 23%)); }
+.finale-anticipation-artwork > img { display: block; width: 100%; height: auto; user-select: none; }
+
+@container presentation (max-width: 800px) {
+  .stage .lets-begin-content { min-height: calc(100svh - 120px); justify-content: space-between; gap: 24px; }
+  .lets-begin-heading { font-size: clamp(28px, 8cqi, 46px); line-height: 1.08; text-shadow: 0 2px 3px rgb(0 0 0 / 60%); }
+  .lets-begin-artwork { width: 100%; }
+  .stage .finale-anticipation-content { min-height: calc(100svh - 120px); justify-content: space-between; gap: 26px; }
+  .finale-anticipation-heading { font-size: clamp(30px, 8.6cqi, 58px); line-height: 1.06; letter-spacing: .01em; }
+  .finale-anticipation-artwork { width: 100%; }
+  .finale-anticipation-content::before { inset: 10% -5% 0; filter: blur(14px); }
+}

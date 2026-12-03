@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b15d50"/><stop offset=".56" stop-color="#dd9b70"/><stop offset="1" stop-color="#f2d39b"/></linearGradient>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="#a6ad8d"/><stop offset=".4" stop-color="#79a08d"/><stop offset="1" stop-color="#467f73"/></linearGradient>
+    <linearGradient id="sand" x2=".6" y2="1"><stop stop-color="#f4dcb2"/><stop offset="1" stop-color="#d7ae7b"/></linearGradient>
+    <linearGradient id="timber" x2=".6" y2="1"><stop stop-color="#b38a5f"/><stop offset="1" stop-color="#d1a572"/></linearGradient>
+    <radialGradient id="sun-glow"><stop stop-color="#ffe8b4" stop-opacity=".45"/><stop offset="1" stop-color="#ffe8b4" stop-opacity="0"/></radialGradient>
+    <radialGradient id="light-glow"><stop stop-color="#ffe7a3" stop-opacity=".6"/><stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/></radialGradient>
+    <linearGradient id="sun-path" x2="0" y2="1"><stop stop-color="#ffe2a0" stop-opacity=".6"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></linearGradient>
+    <g id="light"><circle r="22" fill="url(#light-glow)"/><circle r="4" fill="#ffe4a0"/></g>
+    <g id="star"><path d="m0-19 5 12 14 1-11 9 3 14-11-7-11 7 3-14-11-9 14-1z" fill="#f4ce7f"/></g>
+    <g id="gift">
+      <rect width="81" height="63" rx="3" fill="#a5443e"/>
+      <path d="M34 0h12v63H34zM0 21h81v10H0z" fill="#e9c47c"/>
+      <path d="M40 1C7-26 10 20 40 1 71 20 73-26 40 1Z" fill="#efd393"/>
+    </g>
+    <g id="coastal-grass"><path d="M0 0q-7-48-34-77Q-4-51 0 0m0 0q4-65 24-92Q7-44 0 0m0 0q19-47 48-58Q14-24 0 0m0 0q-28-37-49-41Q-14-18 0 0" fill="#737c55"/></g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1920v1080H0z"/>
+  <ellipse cx="1643" cy="452" rx="395" ry="350" fill="url(#sun-glow)"/>
+  <circle cx="1643" cy="456" r="79" fill="#ffe0a0"/>
+  <!-- Warm, open water and sky keep the central holding title readable. -->
+  <path d="M0 605c564-9 1266-8 1920 0v475H0z" fill="url(#water)"/>
+  <path d="M1606 606h75l141 394h-358z" fill="url(#sun-path)"/>
+  <g fill="none" stroke="#f0dcae" stroke-linecap="round" opacity=".31">
+    <path d="M1486 642h308m-251 35h190m-310 40h413M1188 657h173M760 756h287m-183 48h229" stroke-width="2"/>
+    <path d="M1334 782h441m-315 51h219" stroke-width="3"/>
+  </g>
+  <path d="M1920 808c-305 13-326 115-519 149-226 41-349 57-542 123h1061z" fill="url(#sand)"/>
+  <path d="M1920 800c-312 16-337 114-520 148-241 44-357 61-562 132" fill="none" stroke="#f7e9c9" stroke-width="9" opacity=".8"/>
+  <path d="M1920 826c-304 25-326 111-514 145-227 41-355 60-539 109" fill="none" stroke="#f4dfb6" stroke-width="2" opacity=".6"/>
+  <g fill="none" stroke="#7f6a4d" stroke-width="3" stroke-linecap="round" opacity=".5"><path d="M1721 280q12-9 23 0 11-9 23 0M1812 323q9-7 18 0 9-7 18 0"/></g>
+
+  <!-- Timber boards and repeated piers recede toward the left horizon. -->
+  <path d="M-14 1080 252 626h51l394 454z" fill="#3f695a" opacity=".2"/>
+  <g fill="#77593d">
+    <path d="m590 1000 24 4v76h-24zM466 856l15 3v128l-15-5zM367 733l10 2v96l-10-5zM306 659l7 1v68l-7-3zM271 618h5v44h-5z"/>
+    <path d="M21 1008h22v72H21zM104 865h15v124h-15zM173 741h9v81h-9zM218 660h7v66h-7zM244 620h5v41h-5z"/>
+  </g>
+  <path d="M-80 1080 246 602h40l354 478z" fill="url(#timber)"/>
+  <path d="M-80 1080 246 602m40 0 354 478" fill="none" stroke="#8c6845" stroke-width="7"/>
+  <g fill="none" stroke="#966e48" stroke-width="3" opacity=".8">
+    <path d="M-26 1000h607M22 930h506M70 860h405M110 800h319M144 750h247M171 710h190M195 675h140M215 645h98M232 620h62"/>
+    <path d="M160 1080 260 602M400 1080 274 602" stroke-width="2"/>
+  </g>
+  <g fill="#aa8053">
+    <path d="M25 952h17v128H25zM106 822h13v99h-13zM173 713h10v77h-10zM216 643h7v57h-7zM242 598h5v41h-5z"/>
+    <path d="M589 934h18v146h-18zM464 795h14v124h-14zM366 685h10v99h-10zM305 622h7v70h-7zM272 591h5v47h-5z"/>
+  </g>
+  <path d="m33 959 212-358m353 342L275 594" fill="none" stroke="#c29b6a" stroke-width="9" stroke-linecap="round"/>
+  <path d="m33 1022 212-397m353 390L275 616" fill="none" stroke="#bb935e" stroke-width="5"/>
+  <!-- Fairy lights, wreaths, and a Santa hat turn the jetty into a Christmas promenade. -->
+  <path d="M275 598q33 80 96 93 36 109 101 109 52 136 126 147M244 606q-12 72-66 111-9 97-65 110-15 119-80 137" fill="none" stroke="#536746" stroke-width="3"/>
+  <g>
+    <use href="#light" transform="translate(291 629) scale(.55)"/><use href="#light" transform="translate(320 662) scale(.65)"/><use href="#light" transform="translate(352 683) scale(.7)"/>
+    <use href="#light" transform="translate(389 733) scale(.8)"/><use href="#light" transform="translate(427 776) scale(.9)"/><use href="#light" transform="translate(460 792)"/>
+    <use href="#light" transform="translate(492 842)"/><use href="#light" transform="translate(534 901) scale(1.1)"/><use href="#light" transform="translate(578 936) scale(1.15)"/>
+    <use href="#light" transform="translate(236 634) scale(.5)"/><use href="#light" transform="translate(216 675) scale(.6)"/><use href="#light" transform="translate(187 708) scale(.7)"/>
+    <use href="#light" transform="translate(170 753) scale(.8)"/><use href="#light" transform="translate(146 800) scale(.9)"/><use href="#light" transform="translate(115 825)"/>
+    <use href="#light" transform="translate(96 879)"/><use href="#light" transform="translate(71 924) scale(1.1)"/><use href="#light" transform="translate(39 959) scale(1.2)"/>
+  </g>
+  <g transform="translate(473 846)">
+    <circle r="23" fill="none" stroke="#345d42" stroke-width="12"/>
+    <g fill="#e1b665"><circle cx="-17" cy="-9" r="3"/><circle cx="15" cy="-13" r="3"/><circle cx="6" cy="20" r="3"/></g>
+    <path d="M0-17c-26-21-28 13 0 0 28 13 26-21 0 0Zm-4 0-10 25 15-7 13 7-8-25" fill="#a8423c"/>
+  </g>
+  <g transform="translate(597 932) rotate(5)">
+    <path d="M-22 3q7-58 44-36 23 13 25 43L28 3Q8-13-6 13Z" fill="#a3433d"/>
+    <path d="M-24 2q23-12 52 0l1 16q-28-7-52 0Z" fill="#f3e2bf"/>
+    <circle cx="45" cy="13" r="11" fill="#f3e2bf"/>
+  </g>
+  <use href="#star" transform="translate(112 852) scale(.7)"/>
+
+  <!-- Beachside pines and a shaded festive picnic occupy the right edge. -->
+  <g transform="translate(1811 716)">
+    <path d="M-7-54H7l8 380h-30z" fill="#795b3e"/>
+    <path d="m0-181-47 74h22L-67-61h40l-74 84h38l-92 98h47l-112 112h440L108 121h47L63 23h38L27-61h40L25-107h22z" fill="#325844"/>
+    <path d="M-43-75q43 19 86 0M-71-5q71 26 142 0M-115 83q115 33 230 0M-162 181q162 41 324 0" fill="none" stroke="#d0ad65" stroke-width="3"/>
+    <g fill="#ad4840"><circle cx="-24" cy="-44" r="10"/><circle cx="49" cy="26" r="12"/><circle cx="-68" cy="111" r="13"/><circle cx="92" cy="172" r="12"/></g>
+    <g fill="#e4c079"><circle cx="20" cy="-112" r="7"/><circle cx="-25" cy="35" r="9"/><circle cx="48" cy="117" r="10"/></g>
+    <g fill="#ffe4a0"><circle cx="-34" cy="-71" r="3"/><circle cx="21" cy="-68" r="3"/><circle cx="-52" cy="1" r="3"/><circle cx="5" cy="9" r="3"/><circle cx="60" cy="0" r="3"/><circle cx="-89" cy="90" r="4"/><circle cx="-23" cy="100" r="4"/><circle cx="47" cy="97" r="4"/><circle cx="99" cy="89" r="4"/></g>
+    <use href="#star" transform="translate(0 -195)"/>
+  </g>
+  <path d="m1228 1015 244-36 145 73-260 28z" fill="#a64b42"/>
+  <g fill="none" stroke="#e3c78e" stroke-width="4" opacity=".8"><path d="m1287 1007 135 67m-63-77 136 65m-68-75 135 69m-303-22 245-31m-198 58 250-28"/></g>
+  <g transform="translate(1360 956)">
+    <rect x="4" y="13" width="160" height="88" rx="10" fill="#5b775d"/>
+    <rect width="168" height="27" rx="7" fill="#f2e0b7"/>
+    <path d="M24 35v32c0 16 13 29 29 29h68c16 0 29-13 29-29V35" fill="none" stroke="#36513d" stroke-width="6"/>
+    <rect x="68" y="16" width="31" height="21" rx="3" fill="#b2824e"/>
+  </g>
+  <use href="#gift" transform="translate(1588 979)"/>
+  <g transform="translate(1681 1006)"><rect width="64" height="47" rx="3" fill="#d3a25a"/><path d="M27 0h10v47H27zM0 16h64v8H0z" fill="#8c3e3c"/><path d="M32 0C9-21 10 15 32 0 55 15 56-21 32 0Z" fill="#8c3e3c"/></g>
+  <use href="#coastal-grass" transform="translate(1867 1072) scale(1.15)"/>
+  <use href="#coastal-grass" transform="translate(1160 1065) scale(.7)"/>
+  <g fill="none" stroke="#a38358" stroke-width="3" opacity=".3"><path d="m951 1041 56-14m-22 37 59-13m712-17 58 5m-38 22 61 4"/></g>
+</svg>

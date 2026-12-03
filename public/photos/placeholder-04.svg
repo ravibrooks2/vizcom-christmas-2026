@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b65c4e"/><stop offset=".54" stop-color="#e4a272"/><stop offset="1" stop-color="#f8d69b"/></linearGradient>
+    <linearGradient id="ocean" x2="0" y2="1"><stop stop-color="#a3a183"/><stop offset=".43" stop-color="#6d8b78"/><stop offset="1" stop-color="#3e7068"/></linearGradient>
+    <linearGradient id="sand" x2=".45" y2="1"><stop stop-color="#f5dab0"/><stop offset="1" stop-color="#d7ac78"/></linearGradient>
+    <linearGradient id="reflection" x2="0" y2="1"><stop stop-color="#ffe5a4" stop-opacity=".62"/><stop offset="1" stop-color="#ffe5a4" stop-opacity="0"/></linearGradient>
+    <radialGradient id="sun-glow"><stop stop-color="#ffe8ad" stop-opacity=".55"/><stop offset="1" stop-color="#ffe8ad" stop-opacity="0"/></radialGradient>
+    <radialGradient id="lamp-glow"><stop stop-color="#ffe9a9" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a9" stop-opacity="0"/></radialGradient>
+    <g id="fairy-light"><circle r="19" fill="url(#lamp-glow)"/><circle r="4" fill="#ffe8a4"/></g>
+    <g id="gift">
+      <rect width="78" height="62" rx="3" fill="#a7443f"/>
+      <path d="M32 0h12v62H32zM0 20h78v9H0z" fill="#edc579"/>
+      <path d="M38 1C6-26 9 19 38 1 68 19 70-26 38 1Z" fill="#f0d192"/>
+    </g>
+    <g id="star"><path d="m0-18 5 12 13 1-10 9 3 13-11-7-11 7 3-13-10-9 13-1z" fill="#f2cc7c"/></g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1920v1080H0z"/>
+  <ellipse cx="1610" cy="444" rx="410" ry="360" fill="url(#sun-glow)"/>
+  <circle cx="1610" cy="453" r="84" fill="#ffe3a0"/>
+  <!-- A calm Indian Ocean horizon leaves room for the holding title. -->
+  <path d="M0 603c369-10 662 5 959 1 312-4 643-9 961-2v478H0z" fill="url(#ocean)"/>
+  <path d="M1566 605h90l133 330h-365z" fill="url(#reflection)"/>
+  <g fill="none" stroke="#f4dcae" stroke-linecap="round" opacity=".27">
+    <path d="M1409 637h357M1496 666h229M1354 702h474M1438 752h305" stroke-width="3"/>
+    <path d="M439 680h291M640 741h358M318 771h233M1025 675h208" stroke-width="2"/>
+  </g>
+  <path d="M0 847c302 30 526 122 841 88 325-36 482-93 1079-111v256H0z" fill="url(#sand)"/>
+  <path d="M0 839c314 32 537 122 844 86 327-38 477-90 1076-111" fill="none" stroke="#faebca" stroke-width="9" opacity=".8"/>
+  <path d="M0 864c305 37 538 116 844 83 318-35 502-90 1076-109" fill="none" stroke="#f9e6be" stroke-width="2" opacity=".55"/>
+  <g fill="none" stroke="#7f6950" stroke-width="3" stroke-linecap="round" opacity=".55">
+    <path d="M1738 268q12-10 23 0 11-10 23 0M1815 305q9-7 17 0 9-7 18 0"/>
+  </g>
+  <!-- Norfolk Island pine whorls carry Christmas lights and baubles. -->
+  <g transform="translate(177 284)">
+    <path d="M-8 3h16l9 690h-34z" fill="#6b5038"/>
+    <path d="M0-38-34 29H-9l-43 38H52L9 29h25zM0 53l-65 65 28-1-39 30H76l-39-30 28 1zM0 123l-90 78 34-3-46 34h204l-46-34 34 3zM0 206l-116 87 43-4-57 40h260l-57-40 43 4zM0 299l-143 95 52-5-69 47h320l-69-47 52 5zM0 402l-170 102 57-5-78 49h382l-78-49 57 5zM0 514l-192 106 64-7-83 51h422l-83-51 64 7z" fill="#2f5542"/>
+    <path d="M-35 132q35 18 70 0M-62 211q62 24 124 0M-92 304q92 33 184 0M-119 404q119 35 238 0M-148 515q148 39 296 0M-176 631q176 43 352 0" fill="none" stroke="#c2a15c" stroke-width="3"/>
+    <g>
+      <use href="#fairy-light" transform="translate(-24 137)"/><use href="#fairy-light" transform="translate(23 137)"/>
+      <use href="#fairy-light" transform="translate(-48 218)"/><use href="#fairy-light" transform="translate(5 226)"/><use href="#fairy-light" transform="translate(48 218)"/>
+      <use href="#fairy-light" transform="translate(-73 311)"/><use href="#fairy-light" transform="translate(-13 320)"/><use href="#fairy-light" transform="translate(57 315)"/>
+      <use href="#fairy-light" transform="translate(-98 410)"/><use href="#fairy-light" transform="translate(-29 420)"/><use href="#fairy-light" transform="translate(39 420)"/><use href="#fairy-light" transform="translate(104 409)"/>
+      <use href="#fairy-light" transform="translate(-124 522)"/><use href="#fairy-light" transform="translate(-47 532)"/><use href="#fairy-light" transform="translate(33 534)"/><use href="#fairy-light" transform="translate(119 523)"/>
+      <use href="#fairy-light" transform="translate(-150 638)"/><use href="#fairy-light" transform="translate(-63 650)"/><use href="#fairy-light" transform="translate(27 653)"/><use href="#fairy-light" transform="translate(125 644)"/>
+    </g>
+    <g fill="#af4940"><circle cx="-31" cy="176" r="10"/><circle cx="48" cy="266" r="12"/><circle cx="-61" cy="361" r="12"/><circle cx="77" cy="469" r="14"/><circle cx="-94" cy="585" r="14"/><circle cx="66" cy="604" r="12"/></g>
+    <g fill="#e4c177"><circle cx="27" cy="95" r="8"/><circle cx="-16" cy="273" r="9"/><circle cx="42" cy="357" r="10"/><circle cx="-45" cy="470" r="10"/><circle cx="120" cy="579" r="10"/></g>
+    <use href="#star" transform="translate(0 -48) scale(1.2)"/>
+  </g>
+  <!-- A festive beach umbrella and summer picnic replace winter scenery. -->
+  <g>
+    <path d="m1586 774-30 288" stroke="#9d744a" stroke-width="9" stroke-linecap="round"/>
+    <path d="M1364 845q59-88 222-100 164 12 238 100-72-17-111 1-66-20-128-2-58-20-115 1-59-20-106 0Z" fill="#a64540"/>
+    <path d="M1470 845q20-71 116-100-48 53-1 99-58-20-115 1ZM1713 846q-18-73-127-101 64 45 129 101Z" fill="#f3ddaf"/>
+    <path d="M1364 845q53-20 106 0 57-21 115-1 62-18 128 2 39-18 111-1" fill="none" stroke="#d0a35d" stroke-width="4"/>
+    <path d="M1390 839v14M1470 845v14M1545 838v15M1619 839v15M1713 846v13M1795 840v15" stroke="#d5b36c" stroke-width="3"/>
+    <use href="#fairy-light" transform="translate(1390 855)"/><use href="#fairy-light" transform="translate(1470 860)"/>
+    <use href="#fairy-light" transform="translate(1545 854)"/><use href="#fairy-light" transform="translate(1619 855)"/>
+    <use href="#fairy-light" transform="translate(1713 861)"/><use href="#fairy-light" transform="translate(1795 856)"/>
+    <use href="#star" transform="translate(1430 813) scale(.65)"/><use href="#star" transform="translate(1757 816) scale(.65)"/>
+  </g>
+  <path d="m1090 1019 302-28 154 68-312 21Z" fill="#ac5146"/>
+  <g fill="none" stroke="#e8cda0" stroke-width="4" opacity=".75"><path d="m1145 1014 151 66m-76-74 155 64m-76-71 158 63M1120 1039l307-30m-250 53 300-30"/></g>
+  <g transform="translate(1398 950)">
+    <rect x="4" y="12" width="158" height="91" rx="11" fill="#557561"/>
+    <rect width="166" height="27" rx="7" fill="#efddb4"/>
+    <path d="M24 35v35c0 16 13 29 29 29h65c16 0 29-13 29-29V35" fill="none" stroke="#344f3f" stroke-width="7"/>
+    <rect x="67" y="16" width="31" height="22" rx="3" fill="#b17a4e"/>
+  </g>
+  <use href="#gift" transform="translate(1682 978)"/>
+  <g transform="translate(1775 1006)"><rect width="66" height="47" rx="3" fill="#d2a35a"/><path d="M28 0h10v47H28zM0 16h66v8H0z" fill="#8c3e3c"/><path d="M33 0C9-22 10 15 33 0 57 15 58-22 33 0Z" fill="#8c3e3c"/></g>
+  <!-- A Santa hat makes the surfboard part of the Christmas picnic. -->
+  <g transform="translate(357 810) rotate(-8)">
+    <path d="M0-3C-42 35-45 155-28 231q28 22 56 0C45 155 42 35 0-3Z" fill="#ad4c43"/>
+    <path d="M-4 5h8v241h-8z" fill="#f0d9aa"/>
+    <path d="M-32 41q6-61 43-70 28-5 40 34L35 2Q10-14 4 29Z" fill="#973d3b"/>
+    <path d="M-33 33q29-16 58-7l4 18q-31-5-59 8Z" fill="#f5e6c8"/>
+    <circle cx="47" cy="7" r="11" fill="#f5e6c8"/>
+  </g>
+  <g fill="none" stroke="#a78458" stroke-width="3" opacity=".3"><path d="m447 1007 61 7m-29 20 65 8m330-40 72 4m-29 26 67 5m-30 23 65 3M36 1023l63 9m-18 23 51 6"/></g>
+</svg>

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="-24 -18 48 48">
+  <title>Warm Christmas light bulb</title>
+  <defs>
+    <radialGradient id="glow">
+      <stop stop-color="#ffe5a1" stop-opacity=".5" />
+      <stop offset="1" stop-color="#ffe5a1" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <g id="bulb">
+    <circle cy="6" r="23" fill="url(#glow)" />
+    <path d="M0-4v6" stroke="#5c4d35" stroke-width="3" />
+    <ellipse cy="7" rx="5" ry="7" fill="#ffe5a1" />
+  </g>
+</svg>

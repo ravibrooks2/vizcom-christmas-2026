@@ -1,0 +1,42 @@
+Generated with the built-in image_gen tool. Separate opaque full-screen backdrop and transparent rules foreground.
+Background: public/backgrounds/fast-seven-curtains.png
+Foreground: public/illustrations/opening-rules/fast-seven-illustrated-rules-foreground.png
+
+BACKGROUND
+Use case: precise-object-edit / stylized-concept.
+Asset type: a separate OPAQUE full-screen BACKGROUND image for a16:9 presentation slide.
+Image1 is the approved source style. Extract/recreate ONLY its decorative backdrop, expanding it to cover an entire landscape16:9 screen.
+Scene: warm ivory/champagne subtly textured parchment filling the complete canvas, with an exquisite restrained antique-gold perimeter frame/arch hugging the OUTER SCREEN EDGES, burgundy red velvet theatre curtains draped at the outer upper corners/side edges, gold cord/tassel detail, and small restrained holly/berry clusters at the outer lower corners. Rich premium hand-painted Christmas game-show style matching the reference.
+Make the centre broad, calm and empty. The title ribbon will be supplied separately near the top, and the large gift/stopwatch/ticket instruction artwork will be layered over the middle/lower part. Keep the central85% suitable for these overlay elements. Extend the cream parchment naturally through the upper-middle area behind the title; do not leave a missing rectangle or cutout.
+REMOVE ALL FOREGROUND CONTENT FROM THE BACKGROUND: no title ribbon, no red/green RISK/TAKE plaque, no wording or letters whatsoever, no clock, gift, ticket, crown, laurel, pedestals, choice labels, cream caption panels, timeout banner or instruction sentence. No silhouettes or empty placeholder plaques left behind. Only decorative background and outer-edge frame/curtains/holly remain.
+The background must reach every edge with no white/black/transparent margin and no orange gradient. Full bleed16:9, highest practical native resolution, elegant balanced safe framing. No watermark.
+
+FOREGROUND
+Use case: background-extraction / precise-object-edit.
+Asset type: transparent PNG FOREGROUND layer for an existing presentation slide.
+Image1 is the current game instruction board. Separate ONLY the foreground content from the decorative background. Preserve the content, lettering, relative layout and premium painted gold/velvet/satin style.
+
+KEEP these items as a single cohesive layered foreground assembly, at the SAME relative positions:
+- Top red/green/gold "RISK IT OR TAKE IT" plaque and its small gold leaf flourishes.
+- Instruction sentence below it.
+- Left wrapped emerald present, its pedestal and attached TAKE IT plaque and cream caption panel.
+- Centre brass stopwatch with30SECONDS, and its red bow/holly at the base.
+- Right gold GRAND PRIZE ENTRY ticket, crown, laurel, velvet pedestal, RISK IT plaque and cream caption panel.
+- Wide TIME’S UP warning plaque across the bottom.
+
+REMOVE ONLY the surrounding cream parchment canvas/backdrop, the outer gold picture-frame/arch, the red theatre curtains/tassels at the outside edges, and the holly clusters belonging to the OUTER bottom corners. This removed space must be GENUINE TRANSPARENT ALPHA, including the large empty areas between the objects and behind the instruction sentence. Do not keep any background rectangle, cream haze, cream canvas, checkerboard or white sticker outline.
+IMPORTANT: the cream CLOCK FACE, cream choice-caption PANELS and cream TIMEOUT PLAQUE are foreground materials and MUST remain OPAQUE. Keep their lettering intact. Do not mistakenly erase those cream surfaces.
+
+All exact text to preserve, with no additions:
+"RISK IT" "OR" "TAKE IT"
+"If your number is drawn, you have 30 seconds to choose."
+"TAKE IT"
+"Keep your guaranteed prize."
+"30" "SECONDS"
+"GRAND PRIZE ENTRY"
+"RISK IT"
+"Give up your prize for a chance to win the Grand Prize."
+"TIME’S UP?"
+"You lose your prize and Grand Prize opportunity. The prize is immediately redrawn."
+
+No title ribbon saying THE FAST7GAME; no John's prizes note; no table-card note; no YourFast7gameends line; no new objects or wording. Keep every letter accurate. All retained object edges, bows, crowns and text fully contained with a modest transparent margin. Wide landscape approximately2:1 composition, high native resolution. Natural soft alpha shadows only, no broad background wash. The image will sit over a SEPARATE fullscreen parchment-and-curtains background.

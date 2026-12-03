@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Competition Winner preview</title></head>
+<body><div id="root"></div>
+<script type="module">
+import React, { useRef, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import '/src/styles/index.css'
+import { AiCompetitionWinnerSlide } from '/src/features/finale/components/AiCompetitionWinnerSlide.jsx'
+import { PrizeBackdrop } from '/src/components/PrizeBackdrop.jsx'
+import { useSlideLayout } from '/src/features/draw/hooks/useSlideLayout.js'
+const slide = {id:'ai-competition-winner', type:'ai-award', lastBeat:0}
+function Preview() {
+  const [revision, setRevision] = useState(0)
+  const [holding, setHolding] = useState(false)
+  const stageRef = useRef(null)
+  useSlideLayout(stageRef, {slideId:`ai-preview-${revision}`,beat:0,holding:null,dialog:null})
+  return React.createElement(React.Fragment,null,
+    React.createElement('aside', {style:{position:'fixed',top:8,left:8,zIndex:100,display:'flex',gap:8}},
+      React.createElement('button',{onClick:()=>{setHolding(false);setRevision(revision+1)}},'Replay entrance'),
+      React.createElement('button',{onClick:()=>setHolding(!holding)},holding?'Resume animation':'Pause animation')),
+    React.createElement('div',{className:'presentation-app ai-award-background'},
+      React.createElement(PrizeBackdrop,{visible:false,image:'/backgrounds/ai-competition-av-stage.png'}),
+      React.createElement('main',{className:'stage',ref:stageRef,'aria-label':'AI award preview'},
+        React.createElement('section',{id:slide.id,className:'view active','aria-labelledby':`${slide.id}-heading`},
+          React.createElement(AiCompetitionWinnerSlide,{key:revision,slide,holding})))))
+}
+createRoot(document.getElementById('root')).render(React.createElement(Preview))
+</script></body></html>

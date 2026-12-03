@@ -1,0 +1,9 @@
+Mode: generate; transparent background; no reference images.
+Tool: image_gen.imagegen
+Output: john-christmas-tree.png (1024 x 1536 RGBA)
+
+Create one isolated, complete Christmas tree as a genuine transparent PNG cutout, for layering behind illustrated Christmas presents and a television in a warm fireplace room. Portrait 2:3 composition.
+Premium softly hand-painted digital illustration, rich natural evergreen branches, red and metallic gold baubles, tiny warm white fairy lights, a modest gold star at the apex, short trunk in a simple dark gold stand. Soft painterly texture, elegant festive style, naturally irregular full conical silhouette.
+The entire tree must fit with 5% transparent padding on ALL sides, from star to base. No branch tips clipped by the frame.
+CRITICAL: background is fully transparent, alpha zero immediately outside the silhouette. NO atmospheric aura, NO green haze, NO gold halo, NO bloom outside the branches, NO colored background, NO shadow backdrop, NO white outline. Lights are tiny pinpoints within the foliage, with minimal local highlights.
+Tree only. No presents, people, television, labels, words, cards, floor, room, ribbons, watermark or snow.

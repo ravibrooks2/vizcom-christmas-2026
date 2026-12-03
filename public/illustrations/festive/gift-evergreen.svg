@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="339" height="398" viewBox="1588 712 339 398">
+  <title>gift evergreen</title>
+  <desc>Flat forest green gift with diagonal wrapping stripes, a thick lighter body outline, a dark lid outline, and a compact ivory bow.</desc>
+  <defs>
+    <pattern id="wrapping-stripes" width="52" height="52" patternUnits="userSpaceOnUse" patternTransform="rotate(52)">
+      <path d="M26 0V52" fill="none" stroke="#f4f1e9" stroke-width="13" />
+    </pattern>
+    <clipPath id="paper-clip">
+      <rect x="1606" y="810" width="290" height="300" rx="3" />
+    </clipPath>
+  </defs>
+  <rect x="1606" y="810" width="290" height="300" rx="3" fill="#3e6357" />
+  <rect x="1606" y="810" width="290" height="300" fill="url(#wrapping-stripes)" clip-path="url(#paper-clip)" />
+  <rect x="1610" y="814" width="282" height="292" rx="1" fill="none" stroke="#7e958a" stroke-width="8" stroke-linejoin="round" />
+  <rect x="1593" y="796" width="316" height="41" rx="2" fill="#29473d" />
+  <rect x="1597" y="800" width="308" height="33" fill="none" stroke="#213a32" stroke-width="8" stroke-linejoin="round" />
+  <path d="M1751 797.11C1737.65 788.21 1696.48 770.41 1707.61 749.27C1720.96 728.13 1744.32 764.85 1751 797.11ZM1751 797.11C1764.35 788.21 1805.52 770.41 1794.39 749.27C1781.04 728.13 1757.68 764.85 1751 797.11Z"
+    fill="none" stroke="#f4f1e9" stroke-width="11.13" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M1748.77 794.89L1724.3 808.24L1729.86 819.37L1753.23 806.01L1772.14 819.37L1777.7 808.24L1753.23 794.89Z" fill="#f4f1e9" />
+  <circle cx="1751" cy="797.11" r="7.79" fill="#f4f1e9" />
+</svg>

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="104" viewBox="-5 -70 280 104">
+  <title>pine</title>
+  <desc>Transparent decoration extracted from the local placeholder-03.svg illustration.</desc>
+  <g id="pine-sprig">
+    <path d="M0 0Q120-20 270 0" fill="none" stroke="#304c3a" stroke-width="5" stroke-linecap="round" />
+    <g fill="#2b4b3c">
+      <path d="m20-3 33-37-13 37Zm25-4 37-48-14 45Zm28-4 41-51-14 49Zm31-3 40-54-12 54Zm33-1 42-52-12 54Zm32 1 42-45-11 48Zm33 3 39-35-12 39Zm29 4 32-22-9 26Z" />
+      <path d="m20-3 37 31-17-33Zm25-4 39 37-16-40Zm28-4 43 42-16-44Zm31-3 42 46-14-46Zm33-1 45 47-15-45Zm32 1 43 43-13-40Zm33 3 40 37-13-33Zm29 4 32 28-9-24Z" />
+    </g>
+    <g fill="none" stroke="#6a7851" stroke-width="2" opacity=".6">
+      <path d="m47-9 28-33m1 32 29-36m8 33 29-37m2 36 29-34m3 37 28-30M49-8l28 26m2-29 29 29m5-31 29 30m3-30 29 30m3-27 27 28" />
+    </g>
+  </g>
+</svg>

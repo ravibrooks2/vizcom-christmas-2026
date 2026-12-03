@@ -1,0 +1,94 @@
+.image-expand-button,
+.image-spotlight-return {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.image-expand-button:focus-visible,
+.image-spotlight-return:focus-visible {
+  outline: 3px solid #fff5d6;
+  outline-offset: 8px;
+}
+
+.image-spotlight {
+  --spotlight-margin: clamp(24px, 3vmin, 64px);
+  --spotlight-photo-width: min(
+    calc(100vw - 2 * var(--spotlight-margin)),
+    calc((100svh - 2 * var(--spotlight-margin)) * 1672 / 941)
+  );
+  --spotlight-photo-offset-x: 0px;
+  --spotlight-photo-offset-y: 0px;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgb(0 0 0 / 82%);
+  overflow: hidden;
+  cursor: zoom-out;
+}
+
+.image-spotlight[open] {
+  display: grid;
+  place-items: center;
+}
+
+.image-spotlight::backdrop {
+  background: transparent;
+}
+
+.image-spotlight--grand {
+  --spotlight-margin: clamp(36px, 5vmin, 96px);
+}
+
+.image-spotlight--winner {
+  --spotlight-photo-width: min(
+    calc((100vw - 2 * var(--spotlight-margin)) /
+      (1 + var(--winner-frame-left, .09) + var(--winner-frame-right, .09))),
+    calc((100svh - 2 * var(--spotlight-margin)) /
+      (941 / 1672 + var(--winner-frame-top, .18) + var(--winner-frame-bottom, .09)))
+  );
+  --spotlight-photo-offset-x: calc((var(--winner-frame-left, .09) - var(--winner-frame-right, .09)) * var(--spotlight-photo-width) / 2);
+  --spotlight-photo-offset-y: calc((var(--winner-frame-top, .18) - var(--winner-frame-bottom, .09)) * var(--spotlight-photo-width) / 2);
+}
+
+.image-spotlight .image-spotlight-frame {
+  position: relative;
+  left: var(--spotlight-photo-offset-x);
+  top: var(--spotlight-photo-offset-y);
+  width: var(--spotlight-photo-width);
+  height: calc(var(--spotlight-photo-width) * 941 / 1672);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  transform-origin: center;
+}
+
+.image-spotlight-return {
+  cursor: zoom-out;
+}
+
+@media (max-width: 800px) {
+  .image-spotlight :is(.prize-card-image, .winner-photo-surface) {
+    --prize-border-width: 4px;
+    --prize-glow-blur: 10px;
+  }
+
+  .image-spotlight .grand-prize-frame {
+    --prize-border-width: 5px;
+    --prize-glow-blur: 16px;
+  }
+}

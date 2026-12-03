@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="festive-background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#cf795e"/><stop offset=".48" stop-color="#eab779"/><stop offset="1" stop-color="#f6dda8"/>
+    </linearGradient>
+    <radialGradient id="soft-light">
+      <stop stop-color="#fff0c6" stop-opacity=".5"/><stop offset="1" stop-color="#fff0c6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="burgundy-paper" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#8e3c3e"/><stop offset="1" stop-color="#5c292f"/>
+    </linearGradient>
+    <linearGradient id="evergreen-paper" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#3c6250"/><stop offset="1" stop-color="#203f35"/>
+    </linearGradient>
+    <linearGradient id="cream-paper" x1="0" y1="0" x2=".7" y2="1">
+      <stop stop-color="#ffedc5"/><stop offset="1" stop-color="#e5c38b"/>
+    </linearGradient>
+    <linearGradient id="gold-ribbon" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#b58442"/><stop offset=".45" stop-color="#f0d294"/><stop offset="1" stop-color="#cc9f57"/>
+    </linearGradient>
+    <radialGradient id="red-bauble" cx=".3" cy=".25" r=".85">
+      <stop stop-color="#b65f55"/><stop offset=".55" stop-color="#8b3e40"/><stop offset="1" stop-color="#5b292e"/>
+    </radialGradient>
+    <radialGradient id="green-bauble" cx=".3" cy=".25" r=".85">
+      <stop stop-color="#6a8160"/><stop offset=".55" stop-color="#355947"/><stop offset="1" stop-color="#203e33"/>
+    </radialGradient>
+    <radialGradient id="gold-bauble" cx=".3" cy=".2" r=".9">
+      <stop stop-color="#f7dfaa"/><stop offset=".55" stop-color="#d0a164"/><stop offset="1" stop-color="#a5703d"/>
+    </radialGradient>
+    <g id="pine-sprig">
+      <path d="M0 0Q120-20 270 0" fill="none" stroke="#304c3a" stroke-width="5" stroke-linecap="round"/>
+      <g fill="#2b4b3c">
+        <path d="m20-3 33-37-13 37Zm25-4 37-48-14 45Zm28-4 41-51-14 49Zm31-3 40-54-12 54Zm33-1 42-52-12 54Zm32 1 42-45-11 48Zm33 3 39-35-12 39Zm29 4 32-22-9 26Z"/>
+        <path d="m20-3 37 31-17-33Zm25-4 39 37-16-40Zm28-4 43 42-16-44Zm31-3 42 46-14-46Zm33-1 45 47-15-45Zm32 1 43 43-13-40Zm33 3 40 37-13-33Zm29 4 32 28-9-24Z"/>
+      </g>
+      <g fill="none" stroke="#6a7851" stroke-width="2" opacity=".6">
+        <path d="m47-9 28-33m1 32 29-36m8 33 29-37m2 36 29-34m3 37 28-30M49-8l28 26m2-29 29 29m5-31 29 30m3-30 29 30m3-27 27 28"/>
+      </g>
+    </g>
+    <g id="gold-star"><path d="m0-25 7 18 20 1L11 6l5 20L0 14l-16 12 5-20-16-12 20-1Z"/></g>
+    <g id="sparkle"><path d="M0-17 4-4 17 0 4 4 0 17-4 4-17 0-4-4Z"/></g>
+  </defs>
+
+  <path fill="url(#festive-background)" d="M0 0h1920v1080H0z"/>
+  <ellipse cx="970" cy="485" rx="850" ry="610" fill="url(#soft-light)"/>
+  <path d="M0 1008c366-64 600 15 956 11 367-5 613-65 964-16v77H0Z" fill="#b78055" opacity=".12"/>
+
+  <!-- Pine and hanging decorations frame the open centre. -->
+  <use href="#pine-sprig" transform="translate(-30 24) rotate(15) scale(1.65)"/>
+  <use href="#pine-sprig" transform="translate(84 -35) rotate(43) scale(1.35)"/>
+  <use href="#pine-sprig" transform="translate(1960 31) rotate(163) scale(1.8)"/>
+  <use href="#pine-sprig" transform="translate(1845 -30) rotate(135) scale(1.3)"/>
+  <path d="M244 0v118M421 0v73M1681 0v139M1515 0v53" fill="none" stroke="#8b653e" stroke-width="3"/>
+
+  <g transform="rotate(-9 244 214)">
+    <rect x="221" y="117" width="46" height="22" rx="5" fill="url(#gold-ribbon)"/>
+    <path d="M235 117v-9a9 9 0 0 1 18 0v9" fill="none" stroke="#a4753f" stroke-width="4"/>
+    <circle cx="244" cy="225" r="96" fill="url(#red-bauble)"/>
+    <path d="M154 196q90 49 180 0M150 221q94 49 188 0M154 247q90 49 180 0" fill="none" stroke="#d9b77c" stroke-width="4" opacity=".65"/>
+    <ellipse cx="213" cy="171" rx="22" ry="11" fill="#efd1a3" opacity=".22" transform="rotate(-35 213 171)"/>
+  </g>
+  <g>
+    <rect x="410" y="71" width="22" height="12" rx="3" fill="#b68848"/>
+    <circle cx="421" cy="126" r="47" fill="url(#gold-bauble)"/>
+    <path d="M421 83v86m-19-82q-14 39 0 77m38-77q14 39 0 77" fill="none" stroke="#f5db9e" stroke-width="2" opacity=".7"/>
+  </g>
+  <g transform="rotate(8 1681 251)">
+    <rect x="1655" y="137" width="52" height="24" rx="5" fill="url(#gold-ribbon)"/>
+    <path d="M1671 137v-10a10 10 0 0 1 20 0v10" fill="none" stroke="#a4753f" stroke-width="4"/>
+    <circle cx="1681" cy="263" r="112" fill="url(#green-bauble)"/>
+    <path d="M1580 246q101-65 202 0M1572 272q109-65 218 0M1580 298q101-65 202 0" fill="none" stroke="#e6c68a" stroke-width="4" opacity=".65"/>
+    <ellipse cx="1640" cy="203" rx="27" ry="12" fill="#f5dda8" opacity=".2" transform="rotate(-35 1640 203)"/>
+  </g>
+  <g>
+    <rect x="1503" y="51" width="24" height="13" rx="3" fill="#b68848"/>
+    <circle cx="1515" cy="108" r="48" fill="url(#cream-paper)"/>
+    <path d="m1490 107 15 15 35-35m-33 61 7-13 7 13" fill="none" stroke="#b78a4a" stroke-width="3"/>
+  </g>
+
+  <!-- A loose ribbon and small stars stay at the perimeter. -->
+  <path d="M-28 425c152-70 252-15 236 69-14 73-112 56-112 5 0-42 56-75 125-37" fill="none" stroke="#9b4a3f" stroke-width="22"/>
+  <path d="M-28 416c152-70 252-15 236 69" fill="none" stroke="#cf7c5b" stroke-width="4" opacity=".6"/>
+  <path d="m208 488 54 17-15 43-28-20-27 9Z" fill="#8b3d38"/>
+  <use href="#gold-star" fill="#f5ddb0" transform="translate(360 418) rotate(-12) scale(.9)"/>
+  <use href="#gold-star" fill="#c29655" transform="translate(1555 484) rotate(17) scale(1.15)"/>
+  <use href="#gold-star" fill="#f2d29a" transform="translate(1260 102) rotate(12) scale(.8)"/>
+  <use href="#gold-star" fill="#9c5745" transform="translate(662 131) rotate(-18) scale(.75)"/>
+  <use href="#sparkle" fill="#f7dfb1" transform="translate(106 646) scale(.9)"/>
+  <use href="#sparkle" fill="#e5c083" transform="translate(1823 568) scale(1.5)"/>
+  <use href="#sparkle" fill="#f7e4b9" transform="translate(532 821) scale(.7)"/>
+  <use href="#sparkle" fill="#f7e4b9" transform="translate(1405 850) scale(.8)"/>
+  <g fill="#f9e5b9" opacity=".75">
+    <circle cx="96" cy="354" r="5"/><circle cx="332" cy="586" r="4"/><circle cx="1820" cy="410" r="5"/>
+    <circle cx="1571" cy="701" r="4"/><circle cx="737" cy="103" r="3"/><circle cx="1155" cy="144" r="4"/>
+    <circle cx="627" cy="927" r="4"/><circle cx="1315" cy="963" r="3"/>
+  </g>
+
+  <!-- Lower-corner gift stacks leave the title area undisturbed. -->
+  <ellipse cx="235" cy="1070" rx="300" ry="44" fill="#75533e" opacity=".14"/>
+  <ellipse cx="1693" cy="1074" rx="300" ry="44" fill="#75533e" opacity=".14"/>
+  <use href="#pine-sprig" transform="translate(-10 1086) rotate(-62) scale(1.3)"/>
+  <use href="#pine-sprig" transform="translate(1930 1097) rotate(-122) scale(1.5)"/>
+
+  <g transform="rotate(-7 205 962)">
+    <rect x="71" y="802" width="260" height="303" rx="8" fill="url(#burgundy-paper)"/>
+    <path d="M77 822h248v277H77Z" fill="none" stroke="#ba7762" stroke-width="2" opacity=".35"/>
+    <path d="M179 802h44v303h-44Z" fill="url(#gold-ribbon)"/>
+    <path d="M71 923h260v38H71Z" fill="url(#gold-ribbon)"/>
+    <rect x="59" y="790" width="284" height="40" rx="6" fill="#a8524b"/>
+    <path d="M177 790h48v40h-48Z" fill="url(#gold-ribbon)"/>
+    <path d="M200 790c-80-10-111-54-80-71 30-17 71 27 80 71Zm0 0c80-10 111-54 80-71-30-17-71 27-80 71Z" fill="#d3ad68"/>
+    <path d="M200 783c-52-15-76-38-66-44 12-9 48 19 66 44Zm0 0c52-15 76-38 66-44-12-9-48 19-66 44Z" fill="#f3d697"/>
+    <path d="m193 786-39 80 34-7 16 19 12-89m-10-2 48 64-30 2-10 22-22-85" fill="#c39450"/>
+    <ellipse cx="201" cy="788" rx="19" ry="15" fill="#efcf8c"/>
+  </g>
+
+  <g transform="rotate(5 389 1034)">
+    <rect x="279" y="949" width="231" height="158" rx="6" fill="url(#cream-paper)"/>
+    <path d="M373 949h34v158h-34Z" fill="#40624b"/>
+    <path d="M279 1010h231v27H279Z" fill="#40624b"/>
+    <rect x="269" y="937" width="251" height="30" rx="4" fill="#f8dfad"/>
+    <path d="M371 937h38v30h-38Z" fill="#40624b"/>
+    <path d="M390 938c-54-4-80-35-57-48 22-12 49 16 57 48Zm0 0c54-4 80-35 57-48-22-12-49 16-57 48Z" fill="#35573f"/>
+    <path d="m390 937-33 44 25-5 11 15 10-48" fill="#54744e"/>
+    <ellipse cx="390" cy="937" rx="14" ry="11" fill="#5f7d51"/>
+    <g fill="#b78d51"><circle cx="307" cy="985" r="3"/><circle cx="464" cy="986" r="3"/><circle cx="313" cy="1063" r="3"/><circle cx="465" cy="1067" r="3"/></g>
+  </g>
+
+  <g transform="rotate(6 1744 951)">
+    <rect x="1606" y="810" width="290" height="300" rx="8" fill="url(#evergreen-paper)"/>
+    <path d="M1617 831h268v269h-268Z" fill="none" stroke="#75916c" stroke-width="2" opacity=".35"/>
+    <path d="M1728 810h47v300h-47Z" fill="url(#gold-ribbon)"/>
+    <path d="M1606 931h290v38h-290Z" fill="url(#gold-ribbon)"/>
+    <rect x="1593" y="796" width="316" height="41" rx="6" fill="#4e7056"/>
+    <path d="M1726 796h51v41h-51Z" fill="url(#gold-ribbon)"/>
+    <path d="M1751 796c-91-12-117-57-84-73 33-16 72 30 84 73Zm0 0c91-12 117-57 84-73-33-16-72 30-84 73Z" fill="#cfaa66"/>
+    <path d="M1751 789c-57-14-81-40-70-46 15-7 49 20 70 46Zm0 0c57-14 81-40 70-46-15-7-49 20-70 46Z" fill="#f3d798"/>
+    <path d="m1741 793-42 83 36-10 16 20 14-88m-9-4 47 74-30-2-14 22-21-87" fill="#c99a55"/>
+    <ellipse cx="1752" cy="794" rx="21" ry="15" fill="#efcf8c"/>
+  </g>
+
+  <g transform="rotate(-5 1538 1035)">
+    <rect x="1422" y="970" width="263" height="147" rx="6" fill="url(#burgundy-paper)"/>
+    <rect x="1411" y="955" width="285" height="33" rx="5" fill="#a5574c"/>
+    <path d="M1528 955h39v162h-39Z" fill="url(#cream-paper)"/>
+    <path d="M1422 1031h263v28h-263Z" fill="url(#cream-paper)"/>
+    <path d="M1548 954c-57-10-82-40-58-51 21-11 52 24 58 51Zm0 0c57-10 82-40 58-51-21-11-52 24-58 51Z" fill="#f6dcaa"/>
+    <ellipse cx="1548" cy="953" rx="15" ry="12" fill="#e8c28a"/>
+  </g>
+
+  <path d="M618 1087c112-74 220-95 320-66 126 36 187 30 268-16" fill="none" stroke="#a66a44" stroke-width="11" opacity=".65"/>
+  <path d="M619 1081c112-74 220-95 320-66 126 36 187 30 268-16" fill="none" stroke="#e2bd79" stroke-width="4"/>
+  <use href="#gold-star" fill="#a96c42" transform="translate(1126 907) rotate(-12) scale(.65)"/>
+  <use href="#gold-star" fill="#f6dfae" transform="translate(773 964) rotate(19) scale(.7)"/>
+</svg>

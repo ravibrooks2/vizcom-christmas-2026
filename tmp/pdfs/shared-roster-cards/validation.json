@@ -1,0 +1,24 @@
+{
+  "pdf_pages": 2,
+  "cards_per_a4_sheet": 4,
+  "names_per_back": 60,
+  "identical_backs": 4,
+  "excluded_numbers": [
+    "11",
+    "40",
+    "59",
+    "64",
+    "65"
+  ],
+  "print_copies_for_60_cards": 15,
+  "rules_and_all_roster_pairs_verified": true,
+  "layout": {
+    "names_per_card": 60,
+    "columns": 2,
+    "rows_per_column": 30,
+    "name_font_pt": 8.8,
+    "row_pitch_pt": 9.35,
+    "list_bottom_pt": 25.642,
+    "minimum_name_clearance_pt": 21.872
+  }
+}

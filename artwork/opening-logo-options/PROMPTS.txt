@@ -1,0 +1,43 @@
+VIZCOM OPENING LOGO OPTIONS
+Created with the built-in imagegen tool on 2026-12-02.
+These are review mockups. The running website and its assets have not been changed.
+Reference 1: user's original presentation screenshot, codex-clipboard-4057d9cb-0011-4a7b-a01a-d3daf8a5dbb6.png.
+Reference 2: public/illustrations/opening/vizcom-santa-logo.png.
+
+1. Warm-white logo
+File: 01-warm-white-preview.png
+
+Use case: precise-object-edit.
+Asset type: a full-slide visual mockup of an existing Christmas lucky-draw presentation.
+Input image 1 is the EDIT TARGET: the original orange-to-yellow presentation screenshot. Input image 2 is the STRICT IDENTITY REFERENCE for the Vizcom logo's geometry, wordmark and Santa hat.
+Make ONE full-slide mockup, preserving the wide aspect ratio and overall composition of input image 1. Keep every element except the MAIN CENTRAL LOGO faithfully unchanged: gradient background, two curved light-string spans, exactly SIX original triangular mini pennant flags (three each side), light bulbs, scattered stars and dots, corner stacks of glossy gifts, heading, green satin ribbon, gold ribbon edging and holly, and caption. Preserve their positions, scale, colors and typography.
+Text must remain verbatim: "VIZCOM", "The Vizcom Christmas", "Lucky Draw", "All prizes must go".
+The main logo remains centred above the heading at its original position and size. Preserve the exact C-shaped symbol and grey left-pointing angular wedge geometry from input image 2, with the VIZCOM wordmark centred underneath and the original red Santa hat and white plush trim/bobble at upper left. Preserve its proportions and the negative space within the symbol. Apply only the following specified treatment to this main logo, leaving all six small pennants original.
+TREATMENT: Change both the orange C-shaped symbol and its grey wedge to a consistent warm white / soft ivory, and change the VIZCOM wordmark to the same warm white. Keep all logo forms distinct by preserving their original gaps; do not merge the wedge into the C. Smooth matte material with clean, confident edges, subtle natural dimensional shading, very restrained short soft warm shadow. The result should feel like elegant ivory cut-out lettering, echoing the white text on the Lucky Draw ribbon. Preserve the red fabric Santa hat unchanged. Use the warm white itself for contrast against the orange background. No metallic trim, gold rim, extra outline, glow, backing badge, circle, panel or new ornament. No change to the original shape of the mark. A simple clean modern festive logo.
+
+----------------------------------------
+
+2. Orange logo with charcoal
+File: 02-orange-charcoal-preview.png
+
+Use case: precise-object-edit.
+Asset type: a full-slide visual mockup of an existing Christmas lucky-draw presentation.
+Input image 1 is the EDIT TARGET: the original orange-to-yellow presentation screenshot. Input image 2 is the STRICT IDENTITY REFERENCE for the Vizcom logo's geometry, wordmark and Santa hat.
+Make ONE full-slide mockup, preserving the wide aspect ratio and overall composition of input image 1. Keep every element except the MAIN CENTRAL LOGO faithfully unchanged: gradient background, two curved light-string spans, exactly SIX original triangular mini pennant flags (three each side), light bulbs, scattered stars and dots, corner stacks of glossy gifts, heading, green satin ribbon, gold ribbon edging and holly, and caption. Preserve their positions, scale, colors and typography.
+Text must remain verbatim: "VIZCOM", "The Vizcom Christmas", "Lucky Draw", "All prizes must go".
+The main logo remains centred above the heading at its original position and size. Preserve the exact C-shaped symbol and grey left-pointing angular wedge geometry from input image 2, with the VIZCOM wordmark centred underneath and the original red Santa hat and white plush trim/bobble at upper left. Preserve its proportions and the negative space within the symbol. Apply only the following specified treatment to this main logo, leaving all six small pennants original.
+TREATMENT: Preserve the C-shaped symbol in the original strong saturated Vizcom orange. Change the grey left-pointing wedge and VIZCOM wordmark to a deep warm charcoal (#302720) for clearer contrast. Preserve the original matte logo surface and the red Santa hat unchanged. Add an extremely soft, subtle, diffuse creamy-ivory spotlight directly behind the main logo, feathered smoothly into the existing orange background to gently separate the orange symbol. The halo has no visible boundary and does not become a disc, medallion, backing panel or white cloud. Keep a light, short, natural warm shadow. No champagne trim, bevel, metallic finish, chrome, glossy reflections or extra ornament. A restrained brand-colored logo with confident dark lettering.
+
+----------------------------------------
+
+3. Original logo with ivory outline
+File: 03-ivory-outline-preview.png
+
+Use case: precise-object-edit.
+Asset type: a full-slide visual mockup of an existing Christmas lucky-draw presentation.
+Input image 1 is the EDIT TARGET: the original orange-to-yellow presentation screenshot. Input image 2 is the STRICT IDENTITY REFERENCE for the Vizcom logo's geometry, wordmark and Santa hat.
+Make ONE full-slide mockup, preserving the wide aspect ratio and overall composition of input image 1. Keep every element except the MAIN CENTRAL LOGO faithfully unchanged: gradient background, two curved light-string spans, exactly SIX original triangular mini pennant flags (three each side), light bulbs, scattered stars and dots, corner stacks of glossy gifts, heading, green satin ribbon, gold ribbon edging and holly, and caption. Preserve their positions, scale, colors and typography.
+Text must remain verbatim: "VIZCOM", "The Vizcom Christmas", "Lucky Draw", "All prizes must go".
+The main logo remains centred above the heading at its original position and size. Preserve the exact C-shaped symbol and grey left-pointing angular wedge geometry from input image 2, with the VIZCOM wordmark centred underneath and the original red Santa hat and white plush trim/bobble at upper left. Preserve its proportions and the negative space within the symbol. Apply only the following specified treatment to this main logo, leaving all six small pennants original.
+TREATMENT: Keep the existing orange symbol, original grey wedge, grey VIZCOM wordmark and red Santa hat colors and matte finish unchanged. Add a single clean warm-ivory outline around the outside silhouette of the main logo artwork, including its hat, symbol, wedge and lettering, visually matching the illustrated ivory edging already around the gift stacks in the lower corners. Target a crisp modest outline about 3-4 pixels thick at the input screenshot's width, not an exaggerated thick white border. Keep negative spaces of the C-shaped mark and wordmark readable. Use only a small soft warm shadow so this logo feels like part of the same illustrated sticker collection as the presents. No gold or champagne rim, metal, bevel, added gloss, halo, circular backing, badge or panel. The original logo with a tasteful illustrated ivory edge.
+

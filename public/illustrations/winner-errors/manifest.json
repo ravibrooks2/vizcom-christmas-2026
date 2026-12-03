@@ -1,0 +1,50 @@
+{
+  "generator": "built-in imagegen",
+  "framing": "waist-up; both complete shoulders, arms and torso visible",
+  "wardrobe": "white collared shirt",
+  "background": "transparent RGBA",
+  "variants": [
+    {
+      "id": "01",
+      "errorType": "number-out-of-range",
+      "hairstyle": "Brunette waves",
+      "message": "ENTER A NUMBER FROM 01 TO 65.",
+      "file": "greg-error-01-brunette-waves.png"
+    },
+    {
+      "id": "02",
+      "errorType": "already-won-original",
+      "hairstyle": "Silver mane",
+      "message": "THIS PERSON HAS ALREADY WON ANOTHER ORIGINAL PRIZE. DRAW ANOTHER NUMBER.",
+      "file": "greg-error-02-silver-mane.png"
+    },
+    {
+      "id": "03",
+      "errorType": "already-won-redrawn",
+      "hairstyle": "Blond mullet",
+      "message": "THIS PERSON HAS ALREADY WON A REDRAWN PRIZE. DRAW ANOTHER NUMBER.",
+      "file": "greg-error-03-mullet.png"
+    },
+    {
+      "id": "04",
+      "errorType": "redraw-original-winner",
+      "hairstyle": "Blunt bowl cut",
+      "message": "THIS PERSON ALREADY WON AN ORIGINAL PRIZE. DRAW ANOTHER NUMBER FOR THE RETURNED PRIZE.",
+      "file": "greg-error-04-bowl-cut.png"
+    },
+    {
+      "id": "05",
+      "errorType": "redraw-returned-winner",
+      "hairstyle": "Black pompadour",
+      "message": "THIS PERSON ALREADY WON A RETURNED PRIZE. DRAW ANOTHER NUMBER.",
+      "file": "greg-error-05-pompadour.png"
+    },
+    {
+      "id": "06",
+      "errorType": "ineligible-grand-prize-entrant",
+      "hairstyle": "Red mohawk",
+      "message": "THIS PERSON IS NOT IN THE LOCKED GRAND-PRIZE DRAW. ENTER ONE OF THE DISPLAYED ENTRANTS.",
+      "file": "greg-error-06-mohawk.png"
+    }
+  ]
+}

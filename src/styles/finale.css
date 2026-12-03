@@ -1,0 +1,288 @@
+/* The finale keeps the original palette, with larger controls for the host. */
+.stage .finale-offer .slide-content {
+  --slide-fit-offset: 0px;
+  max-width: none;
+  gap: 10rem;
+}
+
+.offer-prize {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, calc(4 * var(--slide-vw)), 56px);
+  padding: 24px 36px;
+  border: 1px solid rgb(45 32 22 / 28%);
+  border-radius: 20px;
+  background: rgb(255 255 255 / 25%);
+  text-align: left;
+}
+
+.offer-title {
+  margin: 0;
+  font-family: var(--slide-font-display);
+  font-size: var(--slide-size-offer-title);
+  font-weight: var(--slide-weight-heading);
+  line-height: var(--slide-leading-name);
+}
+
+.finale-view {
+  padding-top: clamp(20px, calc(3 * var(--slide-vh)), 40px);
+}
+
+.finale-view .slide-content {
+  max-width: none;
+  gap: clamp(14px, calc(2 * var(--slide-vh)), 24px);
+}
+
+.finale-heading-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.finale-view .slide-heading {
+  font-size: var(--slide-size-finale-heading);
+}
+
+.finale-shortlist > h3 {
+  margin: 0 0 12px;
+  font-family: var(--slide-font-display);
+  font-size: var(--slide-size-section-heading);
+  font-weight: var(--slide-weight-heading);
+  letter-spacing: -0.02em;
+}
+
+.finale-action:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.finale-board-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: start;
+  gap: 20px;
+  width: 100%;
+  text-align: left;
+}
+
+.finale-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  text-align: right;
+}
+
+.finale-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--slide-size-detail);
+  line-height: var(--slide-leading-readable);
+}
+
+.finale-action {
+  min-height: 44px;
+  padding: 10px 22px;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff6dc;
+  font-family: var(--slide-font-body);
+  font-size: var(--slide-size-body);
+  font-weight: var(--slide-weight-heading);
+  cursor: pointer;
+}
+
+.finale-action:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.finale-choice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.finale-action-secondary {
+  background: transparent;
+  color: var(--ink);
+}
+
+.finale-unlock-reason {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--slide-size-detail);
+  line-height: var(--slide-leading-readable);
+}
+
+.prize-finale {
+  --prize-accent: #5c3010;
+}
+
+.prize-finale .slide-content {
+  row-gap: clamp(12px, calc(2 * var(--slide-vh)), 22px);
+}
+
+.prize-finale .prize-card {
+  min-height: 280px;
+}
+
+@container presentation (min-width: 1100px) and (max-height: 820px) {
+  #finale-grand {
+    padding: 14px 38px 48px;
+  }
+
+  #finale-grand .slide-content {
+    gap: 10px 28px;
+  }
+
+  #finale-grand .prize-card {
+    min-height: 0;
+    padding: 16px;
+    gap: 12px;
+  }
+
+  #finale-grand .prize-art {
+    width: 80px;
+    height: 80px;
+  }
+
+  #finale-grand .prize-name {
+    font-size: var(--slide-size-prize-title-compact);
+  }
+
+  #finale-grand .winner {
+    gap: 12px;
+  }
+
+  #finale-grand .entrant-card {
+    gap: 6px;
+    padding: 4px 8px;
+  }
+
+  #finale-grand .entrant-card img {
+    width: 32px;
+    height: 32px;
+  }
+
+  #finale-grand .entrant-card strong {
+    font-size: var(--slide-size-detail);
+    line-height: var(--slide-leading-tight);
+  }
+
+  #finale-grand .entrant-card span {
+    font-size: var(--slide-size-small);
+    line-height: var(--slide-leading-name);
+  }
+}
+
+.finale-shortlist {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  width: 100%;
+}
+
+.finale-shortlist > h3 {
+  margin-bottom: 10px;
+  font-size: var(--slide-size-card-title);
+}
+
+.finale-entrants {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.entrant-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(100%, 480px);
+  padding: 8px 10px;
+  border: 1px solid rgb(45 32 22 / 22%);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 25%);
+  text-align: left;
+}
+
+.entrant-card img {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  object-fit: contain;
+}
+
+.entrant-card strong {
+  display: block;
+  font-size: var(--slide-size-summary);
+  line-height: var(--slide-leading-card);
+}
+
+.entrant-card span {
+  display: block;
+  color: var(--muted);
+  font-family: var(--slide-font-mono);
+  font-size: var(--slide-size-meta);
+}
+
+.finale-results-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+}
+
+.result-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid rgb(45 32 22 / 25%);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 30%);
+  text-align: left;
+}
+
+.result-card img {
+  flex: 0 0 72px;
+  width: 72px;
+  height: 84px;
+  border-radius: 7px;
+  background: rgb(255 255 255 / 20%);
+  object-fit: contain;
+}
+
+.result-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.result-copy strong {
+  font-family: var(--slide-font-display);
+  font-size: var(--slide-size-card-title);
+  line-height: var(--slide-leading-label);
+  overflow-wrap: anywhere;
+}
+
+.result-copy span {
+  color: var(--muted);
+  font-size: var(--slide-size-detail);
+  line-height: var(--slide-leading-detail);
+}
+
+.result-card.is-grand-prize {
+  border: 2px solid var(--gold);
+  background: rgb(255 249 209 / 55%);
+}

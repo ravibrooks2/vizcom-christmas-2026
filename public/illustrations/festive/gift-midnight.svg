@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="313" height="398" viewBox="37 707 313 398">
+  <title>gift midnight</title>
+  <desc>Flat slate blue gift with an uninterrupted ivory cross ribbon on the body, a thick lighter body outline, a solid lid with a dark outline, and a compact ivory bow.</desc>
+  <rect x="71" y="802" width="260" height="303" rx="3" fill="#839eb0" />
+  <rect x="75" y="806" width="252" height="295" rx="1" fill="none" stroke="#abbbc4" stroke-width="8" stroke-linejoin="round" />
+  <path d="M191.25 802h19.5v303h-19.5Z" fill="#f4f1e9" />
+  <path d="M71 938.35h260v19.5H71Z" fill="#f4f1e9" />
+  <rect x="59" y="790" width="284" height="40" rx="2" fill="#4d697d" />
+  <rect x="63" y="794" width="276" height="32" fill="none" stroke="#3c5567" stroke-width="8" stroke-linejoin="round" />
+  <path d="M201 791C189 783 152 767 162 748C174 729 195 762 201 791ZM201 791C213 783 250 767 240 748C228 729 207 762 201 791Z"
+    fill="none" stroke="#f4f1e9" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M199 789L177 801L182 811L203 799L220 811L225 801L203 789Z" fill="#f4f1e9" />
+  <circle cx="201" cy="791" r="7" fill="#f4f1e9" />
+</svg>

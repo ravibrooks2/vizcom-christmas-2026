@@ -1,0 +1,313 @@
+/* Match both panels to the photo's proportions, independently of typography
+   and reveal transforms. */
+.prize-card-placement {
+  position: relative;
+  z-index: 2;
+  grid-column: 1;
+  grid-row: 3;
+  align-self: stretch;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1672 / 941;
+  transform-origin: center;
+}
+
+.stage .prize-card-placement > .prize-card-image {
+  height: 100%;
+}
+
+.winner-card-placement {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 1672 / 941;
+  transform-origin: center;
+}
+
+.stage .winner-card-placement > .winner-photo-frame {
+  height: 100%;
+  aspect-ratio: 1672 / 941;
+}
+
+.prize-round:is(.winner-spotlight, .winner-docking) .winner {
+  position: relative;
+  z-index: 4;
+}
+
+/* Keep the winner's balloons and streamers above the neighbouring prize. */
+.fast-seven-prize-background .prize-round .winner {
+  position: relative;
+  z-index: 4;
+}
+
+/* Allow the full-viewport winner to extend beyond the fixed 16:9 canvas. */
+.prize-round:is(.winner-spotlight, .winner-docking) {
+  overflow: visible;
+}
+
+/* Keep the paired layout intact so Next can dock to its original position. */
+.prize-round:is(.winner-spotlight, .winner-docking) .slide-content > :is([data-intro], .slide-heading, .caption, .finale-shortlist) {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none;
+}
+
+.stage .prize-round .prize-card-image {
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+  aspect-ratio: 1672 / 941;
+}
+
+.prize-card-image,
+.offer-prize-image,
+.winner-photo-surface {
+  --prize-border-width: 12px;
+  --prize-border-radius: 16px;
+  --prize-glow-blur: 24px;
+  --prize-glow-core: rgb(255 235 252 / 90%);
+  --prize-glow-near: rgb(255 48 201 / 80%);
+  --prize-glow-far: rgb(255 20 153 / 38%);
+  position: relative;
+  isolation: isolate;
+  border-color: transparent;
+  /* A bright rim gives the frame a light source; the halo adds coloured spill. */
+  box-shadow:
+    0 0 calc(var(--prize-border-width) * 0.5) calc(var(--prize-border-width) + 1px) var(--prize-glow-core),
+    0 0 calc(var(--prize-glow-blur) * 0.85) calc(var(--prize-border-width) + 3px) var(--prize-glow-near),
+    0 0 calc(var(--prize-glow-blur) * 2) calc(var(--prize-border-width) + 8px) var(--prize-glow-far);
+}
+
+.prize-card-image,
+.offer-prize-image {
+  --prize-border-gradient: conic-gradient(
+    from var(--prize-border-angle, 0deg),
+    #fff3ff,
+    #ff70ec,
+    #ff21bc,
+    #ec246a,
+    #ff21bc,
+    #ff70ec,
+    #fff3ff
+  );
+}
+
+/* Antique brass and a restrained champagne glow suit the Fast 7 parchment. */
+.fast-seven-prize-background .prize-card-image {
+  --prize-border-width: 8px;
+  --prize-glow-blur: 8px;
+  --prize-glow-core: rgb(255 246 216 / 35%);
+  --prize-glow-near: rgb(232 202 139 / 22%);
+  --prize-glow-far: rgb(199 155 75 / 10%);
+  --prize-border-gradient: conic-gradient(
+    from var(--prize-border-angle, 0deg),
+    #e6c77f,
+    #fff2c9,
+    #c39846,
+    #89632e,
+    #e2bf73,
+    #fff4d5,
+    #e6c77f
+  );
+  box-shadow: 0 0 0 1px rgb(107 77 29 / 45%), 0 2px 10px 2px var(--prize-glow-near);
+}
+
+.fast-seven-prize-background .prize-card-image::after {
+  filter: blur(var(--prize-glow-blur)) brightness(1.05);
+  opacity: .25;
+}
+
+/* Share the frame geometry between the crisp border and its soft glow. */
+.prize-card-image::before,
+.prize-card-image::after,
+.offer-prize-image::before,
+.offer-prize-image::after,
+.winner-photo-surface::before,
+.winner-photo-surface::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--prize-border-width));
+  padding: var(--prize-border-width);
+  border-radius: calc(var(--prize-border-radius) + var(--prize-border-width));
+  background: var(--prize-border-gradient);
+  pointer-events: none;
+}
+
+/* Only mask the crisp border: masking its blurred layer clips the halo.
+   The photo covers the unmasked glow's centre from the layer above it. */
+.prize-card-image::before,
+.offer-prize-image::before,
+.winner-photo-surface::before {
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.prize-card-image::before,
+.offer-prize-image::before,
+.winner-photo-surface::before {
+  z-index: 2;
+}
+
+.prize-card-image::after,
+.offer-prize-image::after,
+.winner-photo-surface::after {
+  z-index: 0;
+  filter: blur(var(--prize-glow-blur)) brightness(1.4);
+  opacity: 1;
+}
+
+.prize-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+}
+
+.winner-photo-reveal {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.grand-prize-frame {
+  --prize-glow-core: rgb(255 251 220 / 90%);
+  --prize-glow-near: rgb(255 215 82 / 80%);
+  --prize-glow-far: rgb(255 176 24 / 38%);
+  --prize-border-gradient: conic-gradient(
+    from var(--prize-border-angle, 0deg),
+    #fffbe3,
+    #ffe992,
+    #ffd452,
+    #e9ad24,
+    #ffd452,
+    #ffe992,
+    #fffbe3
+  );
+}
+
+/* The grand prize gets a brighter core and a wider, stronger golden halo. */
+.grand-prize-frame {
+  --prize-border-width: 16px;
+  --prize-glow-blur: 40px;
+  --prize-glow-core: rgb(255 255 235 / 100%);
+  --prize-glow-near: rgb(255 220 100 / 95%);
+  --prize-glow-far: rgb(255 182 24 / 65%);
+  /* Repeat every third of a turn to keep three light peaks 120 degrees apart. */
+  --prize-border-gradient: repeating-conic-gradient(
+    from var(--grand-prize-border-angle, 0deg),
+    #fffbe3 0deg,
+    #ffe992 20deg,
+    #ffd452 40deg,
+    #e9ad24 60deg,
+    #ffd452 80deg,
+    #ffe992 100deg,
+    #fffbe3 120deg
+  );
+}
+
+.winner-photo-surface {
+  --prize-border-width: 8px;
+  --prize-glow-blur: 12px;
+  --prize-glow-core: rgb(255 248 230 / 70%);
+  --prize-glow-near: rgb(48 105 255 / 45%);
+  --prize-glow-far: rgb(255 123 34 / 20%);
+  --prize-border-gradient: conic-gradient(
+    from var(--prize-border-angle, 0deg),
+    #fff6df, #2864f0, #2864f0, #ff8b28, #ef443d, #2864f0, #fff6df
+  );
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  border: 1px solid transparent;
+  border-radius: inherit;
+  background: rgb(255 255 255 / 20%);
+}
+
+.winner-photo-surface::after {
+  opacity: 0.45;
+}
+
+.winner-photo-surface .winner-photo {
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.prize-card-image .prize-number {
+  z-index: 3;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 72%);
+  color: #fff6dc;
+}
+
+.stage .offer-prize-image {
+  --prize-border-radius: 20px;
+  display: block;
+  width: 100%;
+  /* Match the enlarged prize artwork on the presentation canvas. */
+  max-width: 2630px;
+  padding: 0;
+  overflow: visible;
+}
+
+.offer-prize-photo {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+@container presentation (max-width: 800px) {
+  .prize-card-image,
+  .offer-prize-image,
+  .winner-photo-surface {
+    --prize-border-width: 4px;
+    --prize-glow-blur: 10px;
+  }
+
+  .grand-prize-frame {
+    --prize-border-width: 5px;
+    --prize-glow-blur: 16px;
+  }
+
+  .fast-seven-prize-background .prize-card-image {
+    --prize-border-width: 4px;
+    --prize-glow-blur: 6px;
+  }
+}
+
+@container presentation (min-width: 801px) {
+  .prize-round {
+    --prize-card-scale: 2.002;
+    --prize-card-width: calc(876px * var(--prize-card-scale));
+    --prize-card-height: calc(493px * var(--prize-card-scale));
+    --prize-card-gap: calc(48px + 2rem + var(--prize-card-width) * var(--winner-frame-left));
+    --winner-right-space: calc(var(--prize-card-width) * var(--winner-frame-right));
+  }
+
+  .stage .prize-round .slide-content {
+    max-width: calc(2 * var(--prize-card-width) + var(--prize-card-gap) + var(--winner-right-space));
+    padding-inline-end: var(--winner-right-space);
+    column-gap: var(--prize-card-gap);
+    grid-template-rows: auto auto auto;
+  }
+
+  .prize-round .slide-content > :is([data-intro], .slide-heading) {
+    position: relative;
+    left: calc(var(--winner-right-space) / 2);
+  }
+
+  /* Spotlight positioning cancels this layout offset; docking to x:0 retains it. */
+  .fast-seven-prize-background .prize-round .prize-card-placement {
+    left: 112px;
+  }
+}

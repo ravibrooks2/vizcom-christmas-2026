@@ -1,0 +1,43 @@
+Mode: built-in image_gen image editing
+Edit target: welcome-full-body-preview-v2.png
+Identity reference order: man 1 screenshot 1; man 2 screenshot 3; man 3 screenshot 5; man 4 screenshot 2
+Additional screenshot 4 was visually inspected for man 4; tool accepts five images total including edit target.
+Output: welcome-full-body-preview-v3.png
+Website changes: none
+
+Use case: identity-preserve / precise-object-edit.
+Asset type: revised welcome hero artwork preview, landscape transparent PNG, about 3:2.
+
+INPUT IMAGE ROLES (five references in supplied order):
+Image 1: EDIT TARGET, the v2 Christmas group artwork. Preserve its overall composition, festive clothing, friendly arms-around-shoulders grouping, full-body view, Welcome to the heading, four floor presents, small outer tags and Lucky Draw ribbon. The faces in this edit target have drifted and must be corrected from the identity references below.
+Image 2: IDENTITY REFERENCE FOR MAN 1 ONLY, the LEFTMOST man wearing green. Use the central older bald man, Greg, from this image, ignore every other person and all backgrounds/writing.
+Image 3: IDENTITY REFERENCE FOR MAN 2 ONLY, the SECOND man, dressed as Santa.
+Image 4: IDENTITY REFERENCE FOR MAN 3 ONLY, the THIRD man, wearing the green elf hat and Christmas sweater.
+Image 5: IDENTITY REFERENCE FOR MAN 4 ONLY, the RIGHTMOST man in burgundy sweater and green scarf. Use this clear close-up for his facial proportions and smiling expression.
+
+MAIN CHANGE 1 -- RESTORE THESE EXACT FOUR PEOPLE'S LIKENESSES:
+Faithfully reconstruct each individual face from its designated reference photo, with original facial geometry, age, hairline, face shape, eyes, nose, teeth, glasses and facial hair. Do not use the generic lookalike faces from image 1. Do not average, blend or swap people. Do not beautify, de-age or stylize the faces. Keep realistic proportions and texture, integrated with the existing polished photographic artwork and lighting.
+Man 1: older man with bald crown, sparse short grey hair around sides, distinctive forehead and eye wrinkles, mature angular face, recognizable nose and friendly natural smile from image 2. No glasses or beard.
+Man 2: use the older man's real face from image 3: grey side-swept hair, rectangular glasses, his distinctive smile and face proportions. Dress him in the existing red Santa outfit and hat, but NO fake beard and no invented white facial hair. Keep his actual face visible.
+Man 3: use image 4's actual younger middle-aged man with large round dark-rim glasses, brown beard and moustache, his true nose, cheeks, mouth and jawline. Retain the elf hat instead of the baseball cap. A gentle relaxed smile is fine; do not widen his mouth into the generic large grin in image 1.
+Man 4: preserve the actual man's high receding hairline, very short silver hair, rectangular grey/dark glasses, white neatly trimmed short beard/goatee and moustache, slim face and distinctive natural smile from image 5. No fluffy beard or invented thick swept-back hair.
+
+MAIN CHANGE 2 -- NORMAL STANDING:
+Keep the four men's upper bodies close, with arms around each other's shoulders naturally. Correct the outer two men's awkwardly splayed legs. ALL FOUR MEN must stand normally upright, feet directly beneath their own hips at a comfortable hip-width stance, legs mostly parallel, toes forward, no sideways lunge, no leaning legs, no extreme wide stance. Whole bodies extend to ground level. The four floor gifts can naturally cover lower shins and part of shoes. Do NOT push their legs out sideways to reveal shoes. Prioritize natural anatomy and normal stance over making every shoe visible around boxes. No extra arms, limbs or floating hands.
+
+MAIN CHANGE 3 -- FOUR DIFFERENT WRAPPINGS, UNIFIED PRINTED TYPOGRAPHY:
+Keep four presents on the ground at their feet in a close row, with aligned flat front faces.
+Give EACH box a distinctly different festive wrapping colour, left to right: deep emerald green; rich burnt orange; crimson red; deep midnight blue. Keep gold ribbon bows on top.
+Keep the exact title text distributed across all four gift fronts as before:
+box 1 = "Viz"; box 2 = "com"; box 3 = "Christ"; box 4 = "mas".
+Together the close row reads "Vizcom Christmas" in one coherent, very prominent line, with only the true word space between box 2 and box 3.
+Use the SAME typeface, size, weight, baseline and warm ivory/cream lettering colour on ALL FOUR boxes, matching the elegant bold serif lettering of image 1. Avoid changing a box's letter colour with its wrapping colour.
+Make this title look PRINTED DIRECTLY ONTO THE WRAPPING PAPER: flat warm cream ink with a fine subtle gold edge, conforming to paper surfaces and natural folds, slight realistic surface texture and soft reflected light. Retain sharp legibility, but REMOVE the raised freestanding 3D letters, bevelled protrusions, thick extrusion and heavy cast shadows. Do not use plaques, separate labels or floating type. The letters are part of the wrapping design, large and readable, with no bow or ribbon crossing the letterforms.
+Retain small gift tags reading exactly "All prizes must go" on the first and last presents, secondary in visual hierarchy.
+
+INVARIANTS:
+Keep the elegant red "Welcome to the" heading, holly and gold flourish above the men.
+Keep the green-and-gold holly ribbon BELOW presents with exact cream-white text "Lucky Draw".
+Keep these wording elements, faces, whole group and complete ribbon tails inside canvas with a little breathing room, no cropping.
+No standalone event title, no parchment sign, no additional words, no names copied from references, no background items from identity photos.
+Actual transparent background outside artwork, no solid background or rectangular photo collage. Preserve the polished festive cutout style, realistic faces and natural body anatomy.

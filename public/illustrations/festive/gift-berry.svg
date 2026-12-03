@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="313" height="398" viewBox="37 707 313 398">
+  <title>gift berry</title>
+  <desc>Flat red gift with diagonal wrapping stripes, a thick lighter body outline, a dark lid outline, and a compact ivory bow.</desc>
+  <defs>
+    <pattern id="wrapping-stripes" width="52" height="52" patternUnits="userSpaceOnUse" patternTransform="rotate(52)">
+      <path d="M26 0V52" fill="none" stroke="#f4f1e9" stroke-width="13" />
+    </pattern>
+    <clipPath id="paper-clip">
+      <rect x="71" y="802" width="260" height="303" rx="3" />
+    </clipPath>
+  </defs>
+  <rect x="71" y="802" width="260" height="303" rx="3" fill="#bf4b42" />
+  <rect x="71" y="802" width="260" height="303" fill="url(#wrapping-stripes)" clip-path="url(#paper-clip)" />
+  <rect x="75" y="806" width="252" height="295" rx="1" fill="none" stroke="#d2857c" stroke-width="8" stroke-linejoin="round" />
+  <rect x="59" y="790" width="284" height="40" rx="2" fill="#91362f" />
+  <rect x="63" y="794" width="276" height="32" fill="none" stroke="#792d27" stroke-width="8" stroke-linejoin="round" />
+  <path d="M201 791C189 783 152 767 162 748C174 729 195 762 201 791ZM201 791C213 783 250 767 240 748C228 729 207 762 201 791Z"
+    fill="none" stroke="#f4f1e9" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M199 789L177 801L182 811L203 799L220 811L225 801L203 789Z" fill="#f4f1e9" />
+  <circle cx="201" cy="791" r="7" fill="#f4f1e9" />
+</svg>

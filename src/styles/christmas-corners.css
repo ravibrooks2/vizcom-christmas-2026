@@ -1,0 +1,178 @@
+/* Separate transparent artwork follows the deck scale and actual screen edges. */
+.christmas-corners,
+.christmas-lights-layer {
+  --christmas-corner-unit: min(calc(100vw / 3840), calc(100vh / 2160));
+  --christmas-corner-size: calc(614.4 * var(--christmas-corner-unit));
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.christmas-corners {
+  z-index: 1;
+}
+
+.christmas-lights-layer {
+  z-index: 4;
+}
+
+.christmas-corners img,
+.christmas-lights-layer img {
+  display: block;
+  height: auto;
+  pointer-events: none;
+}
+
+.christmas-present-group {
+  position: absolute;
+  width: calc(var(--christmas-corner-size) * 1.14);
+  opacity: 1;
+  transform: scale(2);
+  transform-origin: left bottom;
+}
+
+.christmas-present-group--left {
+  left: calc(-12 * var(--christmas-corner-unit));
+}
+
+.christmas-present-group--right {
+  right: calc(-12 * var(--christmas-corner-unit));
+  direction: rtl;
+  transform-origin: right bottom;
+}
+
+.christmas-string-lights {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: calc(220 * var(--christmas-corner-unit));
+  opacity: 0.95;
+}
+
+.christmas-light-cable {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke-width: calc(4 * var(--christmas-corner-unit));
+}
+
+.christmas-light-bulb {
+  position: absolute;
+  left: var(--light-x);
+  top: var(--light-y);
+  width: calc(100 * var(--christmas-corner-unit));
+  transform: translate(-50%, -37.5%) rotate(var(--bulb-sway, 0deg));
+  transform-origin: 50% 37.5%;
+}
+
+.christmas-light-flag {
+  position: absolute;
+  left: var(--flag-x);
+  top: var(--flag-y);
+  width: calc(130 * var(--christmas-corner-unit));
+  /* Anchor the gold top edge, accounting for the original PNG's alpha padding. */
+  transform-origin: 49.92% 6.06%;
+  transform: translate(-49.92%, -6.06%) rotate(atan2(calc(var(--flag-rise) * var(--christmas-corner-unit)), 100vw)) rotate(var(--flag-sway, 0deg)) perspective(calc(700 * var(--christmas-corner-unit))) rotateX(var(--flag-flap, 0deg)) rotateY(var(--flag-twist, 0deg));
+}
+
+.christmas-corner-accent,
+.christmas-corner-dot {
+  position: absolute;
+  left: var(--accent-x);
+  top: var(--accent-y);
+  width: calc(var(--accent-size) * var(--christmas-corner-unit));
+  transform: translate(-50%, -50%) rotate(calc(var(--accent-turn, 0deg) + var(--accent-spin, 0deg)));
+  opacity: 0.7;
+}
+
+.christmas-corner-dot {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f9e5b9;
+  /* A circle spinning in place is invisible; this adds a tiny circular drift. */
+  transform-origin: 50% 200%;
+}
+
+.christmas-present-group {
+  bottom: 0;
+  height: calc(var(--christmas-corner-size) * 0.85);
+}
+
+.christmas-present {
+  position: absolute;
+  inset-block-end: 0;
+  /* A static alpha-padding correction keeps the visible PNG bases aligned. */
+  transform: translateY(var(--present-baseline-offset, 0%));
+  transform-origin: 50% 100%;
+}
+
+.christmas-present--0 {
+  z-index: 1;
+  inset-inline-start: calc(var(--christmas-corner-size) * 0.26);
+  width: calc(var(--christmas-corner-size) * 0.42);
+}
+
+.christmas-present--1 {
+  z-index: 3;
+  inset-inline-start: calc(var(--christmas-corner-size) * 0.08);
+  width: calc(var(--christmas-corner-size) * 0.273);
+}
+
+.christmas-present--2 {
+  z-index: 2;
+  inset-inline-start: calc(var(--christmas-corner-size) * 0.6);
+  width: calc(var(--christmas-corner-size) * 0.364);
+}
+
+.christmas-present--3 {
+  z-index: 0;
+  inset-inline-start: calc(var(--christmas-corner-size) * -0.02);
+  width: calc(var(--christmas-corner-size) * 0.34);
+}
+
+/* Tuck the left blue gift behind the smaller green and gold presents. */
+.christmas-present-group--left .christmas-present--2 {
+  z-index: 0;
+  inset-inline-start: calc(var(--christmas-corner-size) * -0.035);
+}
+
+.christmas-present-group--left .christmas-present--3 {
+  z-index: 2;
+  inset-inline-start: calc(var(--christmas-corner-size) * 0.27);
+}
+
+/* The round gold box sits in front of the red gift on the right. */
+.christmas-present-group--right .christmas-present--1 {
+  inset-inline-start: calc(var(--christmas-corner-size) * 0.2);
+}
+
+.christmas-present-group--right .christmas-present--3 {
+  z-index: 2;
+}
+
+.christmas-present--4 {
+  z-index: 3;
+  inset-inline-start: calc(var(--christmas-corner-size) * 0.49);
+  width: calc(var(--christmas-corner-size) * 0.31);
+}
+
+/* Slide copy, controls and all winner content stay above the decoration. */
+.stage > .view {
+  z-index: 1;
+}
+
+@media (max-width: 800px) {
+  .christmas-corners,
+  .christmas-lights-layer {
+    --christmas-corner-size: clamp(70px, min(24vw, 36vh), 190px);
+    --christmas-corner-unit: calc(var(--christmas-corner-size) / 614.4);
+  }
+
+  .christmas-present-group {
+    opacity: 0.85;
+  }
+
+}

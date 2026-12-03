@@ -1,0 +1,106 @@
+/* The Grand Prize has its own stage; ordinary prize celebrations retain theirs. */
+.grand-winner-background > .prize-backdrop { background-color: #140d09; }
+.grand-winner-background > .hint { color: #f4dfb4; }
+
+.stage .view .grand-prize-celebration {
+  --take-it-photo-width: calc(min(
+    (100vw - 2 * var(--take-it-viewport-padding)) / 1.32,
+    (100vh - 2 * var(--take-it-viewport-padding)) / .91
+  ) / var(--presentation-viewport-scale, 1));
+}
+.grand-prize-celebration .take-it-winner {
+  position: relative;
+  padding-block: calc(var(--take-it-photo-width) * .24) calc(var(--take-it-photo-width) * .09);
+}
+.grand-prize-celebration .take-it-photo-group { z-index: 1; }
+
+.grand-prize-winner-label {
+  position: absolute;
+  bottom: calc(100% + 21cqi);
+  left: 18%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3cqi;
+  width: 64%;
+  margin: 0;
+  color: #f3d28b;
+  font: 500 4cqi/1.15 Georgia, 'Times New Roman', serif;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 1px #7c4b14, 0 0 12px rgb(255 207 113 / 20%);
+}
+.grand-prize-winner-label::before,
+.grand-prize-winner-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #edc577);
+}
+.grand-prize-winner-label::after { transform: scaleX(-1); }
+
+.grand-prize-celebration .winner-photo-border--letters {
+  left: 15%;
+  width: 70%;
+  bottom: calc(100% + 1.5cqi);
+  filter: drop-shadow(0 3px 8px rgb(0 0 0 / 35%));
+}
+.grand-prize-celebration :is(.winner-photo-border--upper-left, .winner-photo-border--lower-right) {
+  top: -14cqi;
+  bottom: auto;
+  width: 23%;
+}
+.grand-prize-celebration .winner-photo-border--upper-left { left: -19%; }
+.grand-prize-celebration .winner-photo-border--lower-right { right: -19%; }
+
+.grand-prize-celebration .winner-photo-surface {
+  --prize-border-width: 7px;
+  --prize-border-radius: 18px;
+  --prize-glow-blur: 12px;
+  --prize-glow-core: rgb(255 243 192 / 45%);
+  --prize-glow-near: rgb(239 186 66 / 26%);
+  --prize-glow-far: rgb(230 147 24 / 12%);
+  --prize-border-gradient: conic-gradient(from var(--prize-border-angle, 0deg),
+    #f3ce79, #fff0bd, #c78c31, #f5d487, #fff3c9, #bf8228, #f3ce79);
+  box-shadow: 0 0 0 1px #9a6528, 0 0 12px 4px rgb(245 187 68 / 24%);
+}
+.grand-prize-celebration .winner-photo-surface::after { opacity: .3; }
+.grand-prize-celebration .take-it-mini-card {
+  background: #340c10;
+  border-color: #e4bd66;
+  border-radius: 12px;
+  box-shadow: 0 7px 16px rgb(0 0 0 / 55%), 0 0 0 1px #fff0be;
+}
+
+.grand-prize-frame-glints { position: absolute; z-index: 5; inset: -5px; pointer-events: none; }
+.grand-prize-frame-glints i {
+  position: absolute;
+  width: 3.6cqi;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, #fff 0 8%, #fff0c4 15%, rgb(255 216 123 / 55%) 35%, transparent 70%);
+  clip-path: polygon(50% 0, 57% 42%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 42%);
+  transform: translate(-50%, -50%);
+}
+.grand-prize-frame-glints i:nth-child(1) { top: 0; left: 14%; }
+.grand-prize-frame-glints i:nth-child(2) { top: 0; left: 88%; width: 2.5cqi; }
+.grand-prize-frame-glints i:nth-child(3) { top: 100%; left: 45%; width: 2.8cqi; }
+
+.grand-prize-confetti { position: absolute; z-index: 0; inset: 0 -24%; pointer-events: none; }
+.grand-prize-confetti-piece {
+  position: absolute;
+  display: block;
+  width: clamp(5px, .75cqi, 20px);
+  height: clamp(3px, .35cqi, 10px);
+  background: linear-gradient(135deg, #a76818, #ffe6a0 45%, #c49038);
+  border-radius: 1px 40% 1px 40%;
+  opacity: 0;
+  transform: rotate(var(--confetti-turn));
+}
+.grand-prize-confetti-piece:nth-child(3n) { background: linear-gradient(135deg, #b6a17d, #fff5dc 60%, #d2bb8d); }
+.grand-prize-confetti-piece:nth-child(4n) { height: 1.4cqi; width: .45cqi; border-radius: 50% 1px; }
+
+@container presentation (max-width: 800px) {
+  .grand-prize-celebration .winner-photo-surface { --prize-border-width: 3px; --prize-border-radius: 12px; }
+  .grand-prize-celebration .take-it-mini-card { border-radius: 5px; }
+}

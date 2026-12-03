@@ -1,0 +1,27 @@
+Mode: built-in image_gen image editing
+Style reference: supplied original team artwork
+Edit target: welcome-full-body-preview-v3.png
+Output: welcome-full-body-preview-v4.png
+Website changes: none
+
+Use case: style-transfer / identity-preserve.
+Asset type: a polished Christmas welcome hero artwork preview, landscape transparent PNG, around 3:2.
+
+INPUTS:
+Image 1 is the ORIGINAL ART STYLE reference supplied by the user. Match this specific visual finish very closely. Its four men feel completely integrated into the same Christmas illustration: gently idealized realistic faces, smoothly sculpted forms, warm golden lighting, soft painterly texture, rich tactile knitwear, a thin warm cream contour, softly blended facial features and cheerful natural expressions. This exact illustration style is the goal.
+Image 2 is the EDIT TARGET, the most recent full-body layout. Keep its scene arrangement, recognizable individual likenesses and wording. The user says its faces look like photographic inserts; redraw them and the people as a cohesive piece of original artwork in image 1's style.
+
+PRIMARY CORRECTION:
+Re-illustrate ALL FOUR MEN, including every face, neck, ear, hand, hair and garment, in the same unified warm dimensional Christmas art style as image 1. Do not collage or paste photographic heads onto bodies. Match the face rendering to the bodies: consistent softly painted skin texture, unified amber highlights and warm shadows, gently softened microdetail, sculpted facial planes and the same overall finish across people, gifts and decorations. Keep subtle expressive wrinkles and the defining shape of each person's real face from image 2. Remove harsh photographic detail, mismatched sharpness and lighting, or obvious cut-and-paste head edges. Natural-sized heads, coherent hair edges, softly integrated jaw/neck transitions, realistic anatomy. Aim for the charming original artwork, not a cartoon, caricature, flat vector image, oil painting with heavy brush marks, or raw photography.
+
+LIKENESES / LEFT TO RIGHT:
+Keep the four individuals recognizable from image 2 while translating them into the original illustration style. Man 1 is the older bald man with sparse grey sides, distinctive narrower face and gentle smile, wearing green Christmas knitwear. Man 2 is the grey-haired bespectacled older man dressed as Santa, with his real face visible, happy smile, no artificial beard. Man 3 is the brown-bearded younger middle-aged man with large dark round glasses, wearing an elf cap and Christmas sweater; preserve his actual face structure with a natural warm smile. Man 4 is the man with receding short silver hair, rectangular glasses and a neatly trimmed short white beard/moustache, wearing burgundy knitwear and a green scarf, smiling warmly. Preserve their ages and distinguishing features; don't replace them with stock faces. Bring back the appealing integrated art treatment of image 1.
+
+PRESERVE THE APPROVED DESIGN:
+Four men stand close with arms around each other's shoulders, casual friendly group-photo pose. Full-length bodies, upright relaxed standing with feet under hips and parallel legs; never splayed to the sides. Four large presents rest ON THE GROUND at their feet and may naturally obscure some shoes.
+Four boxes are aligned in one nearly touching row, all DIFFERENT colours, left to right: emerald green, burnt orange, crimson red, midnight blue. Gold ribbon bows on top. Across their front faces, a single visually coherent title reads "Vizcom Christmas", divided "Viz" / "com" / "Christ" / "mas". Same elegant bold serif font, same warm ivory-cream colour, same baseline, weight and size on every box. Large legible letters look printed directly on wrapping, following slight paper texture, with subtle fine gold edging; no raised 3D letters or thick shadows. Clear word-space between boxes 2 and 3.
+Small dangling gift tags on the outer boxes read exactly "All prizes must go".
+Above the men: retain elegant red Christmas lettering "Welcome to the", holly and gold flourishes.
+Below the presents: retain the luxurious dark green and gold ribbon, complete tails, holly and berries, with large white lettering "Lucky Draw".
+All typography clear and spelled exactly. Comfortable outer margins around heading and ribbon. Keep all artwork within the canvas.
+Output actual transparent negative space outside the art, suitable to place on the website's existing gold background. No black or white background, no standalone rectangle, no scene from a reference photograph. Do not add a second event title or parchment notice. The result should look like one cohesive premium Christmas illustration, all four men naturally part of the art.

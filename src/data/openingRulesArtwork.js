@@ -1,0 +1,21 @@
+// Native imagegen pixels retain their alpha; components crop empty margins in CSS.
+export const openingRulesArtwork = {
+  emeraldRibbon: { file: 'emerald-ribbon.png', width: 2172, height: 724, crop: [22, 188, 2125, 366] },
+  lotteryCage: { file: 'lottery-cage.png', width: 1254, height: 1254, crop: [34, 14, 1198, 1175] },
+  brassStopwatch: { file: 'brass-stopwatch.png', width: 1265, height: 1244, crop: [172, 5, 893, 1181] },
+  redrawGift: { file: 'redraw-gift.png', width: 1302, height: 1208, crop: [188, 43, 976, 1126] },
+  johnGifts: { file: 'john-gifts.png', width: 1254, height: 1254, crop: [62, 75, 1129, 1098] },
+  mysteryGift: { file: 'mystery-gift.png', width: 1484, height: 1060, crop: [39, 33, 1403, 980] },
+  johnTreeGifts: { file: 'john-full-tree-gifts.png', width: 1024, height: 1536, crop: [20, 10, 977, 1491] },
+  johnChristmasTree: { file: 'john-christmas-tree.png', width: 1024, height: 1536 },
+  johnSonyChristmas: { file: 'john-sony-bravia-illustrated-no-tree.png', width: 1672, height: 941, crop: [0, 0, 1672, 941] },
+  johnGiveawayOffering: { file: 'john-giveaway-offering-present.png', width: 1536, height: 1024 },
+  johnGiveawayReaching: { file: 'john-giveaway-reaching-sack.png', width: 1536, height: 1024 },
+  fastSevenRules: { file: 'fast-seven-illustrated-rules-foreground.png', width: 1774, height: 887, crop: [0, 0, 1774, 887] },
+  decisionVaultClock: { file: 'decision-vault-clock-frame.png', width: 2172, height: 724 },
+  decisionVaultKeep: { file: 'decision-vault-take-it-frame.png', width: 2172, height: 724 },
+  decisionVaultRisk: { file: 'decision-vault-risk-it-frame.png', width: 2172, height: 724 },
+  riskEntryConfirmed: { file: 'risk-entry-confirmed.png', width: 2172, height: 724, crop: [30, 122, 2113, 489] },
+  letsBeginReindeer: { file: 'lets-begin-av-reindeer-manager-excited-v2.png', width: 1536, height: 1024 },
+  finaleAnticipation: { file: 'finale-matt-reindeer-formal-v3.png', width: 1536, height: 1024 },
+}

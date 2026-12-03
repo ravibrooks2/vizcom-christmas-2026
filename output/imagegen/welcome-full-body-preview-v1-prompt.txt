@@ -1,0 +1,21 @@
+Mode: built-in image_gen image editing
+Reference: supplied welcome-slide screenshot
+Output: welcome-full-body-preview-v1.png
+Website changes: none
+
+Use case: compositing / identity-preserve.
+Asset type: polished website welcome hero artwork, one cohesive transparent PNG, landscape composition around 3:2.
+Input image 1 is the edit target and identity/style reference. Rework the provided welcome slide artwork into a compact, beautifully composed Christmas hero. Keep the SAME FOUR MEN, their recognizable faces, left-to-right ordering, friendly smiles, and festive clothing: bald man in green Christmas sweater; silver-haired man with glasses dressed as Santa; bearded man with glasses and green elf hat in Christmas sweater; silver-haired man with glasses, burgundy sweater and green scarf. Preserve the photorealistic festive cutout style with warm lighting and subtle cream outline.
+
+Composition: centered festive heading at the top, then all four men standing side by side in COMPLETE FULL BODY view from head to shoes, then the existing-style green-and-gold holly ribbon BELOW their feet. Give the figures enough space so all four have their own clearly visible gift. Every man holds a wrapped present with the wording on the front face, facing the viewer with legible typography. Extend their bodies naturally, with realistic proportions, trousers and shoes; Santa has his red suit trousers and black boots. No cropped legs or feet, and the ribbon must not hide any feet. Keep comfortable spacing and a compact overall silhouette suitable for a website.
+
+Exact text and placement:
+Top heading above their heads: "Welcome to the" in elegant, readable Christmas-themed red lettering with restrained gold and holly details.
+First man's gift: "All prizes must go" (may break into three short lines).
+Second man's orange/gold gift: "Vizcom", large and prominent, matching the original gift's brand spelling.
+Third man's gift: "Christmas", large and prominent, spelled C-h-r-i-s-t-m-a-s.
+Fourth man's gift: "All prizes must go" (may break into three short lines).
+Bottom: keep the luxurious dark green ribbon with gold edging, ribbon tails, holly leaves and red berries; it reads exactly "Lucky Draw" in large bold cream-white lettering.
+Make the second and third gift labels central and especially clear, so the overall reading order is "Welcome to the Vizcom Christmas Lucky Draw".
+
+Remove the original standalone black "The Vizcom Christmas" title completely. Remove the separate parchment "All prizes must go" plaque completely. The prize phrase appears ONLY on the first and fourth gifts. No other words, no duplicated standalone event title. No background rectangle, no gold background, no starfield, no watermark. Actual clean alpha transparency everywhere outside the heading, people, gifts and ribbon. Crisp text, realistic hands and gift wrapping, complete shoes and complete ribbon tails within the canvas.

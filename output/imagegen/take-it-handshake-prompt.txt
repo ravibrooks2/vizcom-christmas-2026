@@ -1,0 +1,8 @@
+Use case: stylized-concept.
+Asset type: transparent PNG illustration replacing the small blue TAKE IT icon on a Christmas game-show slide.
+Primary request: a tasteful, elegant handshake symbol that communicates accepting a guaranteed prize, in a luxurious emerald-green and gold Christmas presentation style.
+Subject: two adult hands firmly clasping in a natural anatomically correct handshake, rendered as an exquisite sculpted warm metallic-gold ornament. Only the hands, wrists and short tailored deep emerald-green sleeves with small cream cuffs and refined gold edging. Hands dominate the silhouette and are immediately readable at small icon size.
+Style/medium: sophisticated photorealistic 3D decorative object with fine brushed and polished gold surfaces, rich green velvet fabric, crisp realistic materials, softly beveled edges, warm studio highlights and restrained shadows. Match ornate gold frames, green velvet presentation panels and premium Christmas ornaments.
+Composition: a single self-contained compact horizontal handshake centered in a square canvas, frontal three-quarter view, complete silhouette visible, comfortable 8% transparent margin. The wrists terminate cleanly in cuffs; no detached extra parts.
+Background: genuinely transparent alpha, no scene or floor, no background plate.
+Constraints: no text, no letters, no logos, no watermark, no shield, no face, no eyes, no emoji, no cartoon mascot, no sticker outline, no blue, no ticket, no extra fingers or limbs, no gifts, no additional objects. Preserve transparency.

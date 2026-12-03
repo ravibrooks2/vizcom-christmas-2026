@@ -1,0 +1,262 @@
+/* Reserve every card's decoration space before any selections are made. */
+#finale-choices .slide-content {
+  max-width: 3600px;
+  gap: 28px;
+}
+
+.choice-board {
+  width: 100%;
+  padding: 40px;
+  border: 1px solid rgb(92 56 16 / 28%);
+  border-radius: 28px;
+  background: rgb(255 248 217 / 17%);
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.choice-slot {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  /* Real space for every sticker: 10% of the slot = 12.5% of its card width. */
+  padding: 10%;
+}
+
+.decision-card {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 3 / 1;
+  padding: 24px 0;
+  border: 2px solid rgb(105 63 20 / 24%);
+  border-radius: 22px;
+  background: rgb(255 246 224 / 63%);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.decision-card:hover:not(:disabled) {
+  border-color: #9d651f;
+  background-color: #fff0cf;
+}
+
+.decision-card:focus-visible {
+  outline: 5px solid #593618;
+  outline-offset: 8px;
+}
+
+.decision-card:disabled {
+  cursor: default;
+}
+
+.decision-card.is-entered {
+  border-color: #cf931f;
+  background: linear-gradient(120deg, #fff0d0, #ffdfab 55%, #ffedc9);
+  box-shadow: inset 0 0 0 5px #fff3d8, 0 5px 0 #ad711a;
+}
+
+.decision-card-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 70%;
+  min-width: 0;
+}
+
+.decision-key {
+  position: absolute;
+  z-index: 3;
+  top: 16px;
+  left: 16px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 40px;
+  border: 1px solid rgb(89 54 24 / 28%);
+  border-radius: 6px;
+  background: #ffedca;
+  font-family: var(--slide-font-mono);
+  font-size: 28px;
+  line-height: 1;
+}
+
+.is-entered > .decision-key {
+  top: auto;
+  bottom: 16px;
+}
+
+.decision-photo {
+  flex: 0 0 80px;
+  width: 80px;
+  height: 80px;
+  border: 2px solid rgb(255 255 255 / 55%);
+  border-radius: 50%;
+  background: #f6cca1;
+  object-fit: cover;
+}
+
+.decision-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.decision-name {
+  font-family: var(--slide-font-display);
+  font-size: var(--slide-size-card-name);
+  line-height: var(--slide-leading-name);
+}
+
+.decision-prize {
+  font-size: var(--slide-size-detail);
+  line-height: var(--slide-leading-card);
+}
+
+.opt-in-card-decoration {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.opt-in-sticker {
+  position: absolute;
+  display: block;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* cqi ties vertical overhang to card width, including tall mobile cards. */
+.opt-in-sticker--rocket {
+  z-index: 2;
+  top: -8cqi;
+  left: -11%;
+  width: 34%;
+}
+
+.opt-in-sticker--ticket {
+  z-index: 2;
+  top: -12cqi;
+  right: 12%;
+  width: 33%;
+  transform: rotate(-10deg);
+}
+
+.opt-in-sticker--chip {
+  z-index: 3;
+  top: -10cqi;
+  right: -7%;
+  width: 25%;
+  transform: rotate(12deg);
+}
+
+.opt-in-sticker--gift {
+  z-index: 4;
+  right: -7%;
+  bottom: -10cqi;
+  width: 25%;
+  transform: rotate(8deg);
+}
+
+.opt-in-sticker--ribbon {
+  z-index: 1;
+  bottom: -9cqi;
+  left: 6%;
+  width: 88%;
+}
+
+#finale-choices .finale-board-footer,
+#finale-choices .finale-controls {
+  block-size: auto;
+  min-block-size: 0;
+}
+
+@container presentation (max-width: 800px) {
+  #finale-choices .slide-content {
+    gap: 24px;
+  }
+
+  .choice-board {
+    padding: 18px;
+    border-radius: 20px;
+  }
+
+  .choice-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .decision-card {
+    min-height: 220px;
+    aspect-ratio: auto;
+    padding: 44px 0 48px;
+    border-radius: 14px;
+  }
+
+  .decision-card-content {
+    flex-direction: column;
+    gap: 8px;
+    width: 80%;
+    text-align: center;
+  }
+
+  .decision-photo {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .decision-name {
+    font-size: 18px;
+  }
+
+  .decision-prize {
+    font-size: 16px;
+  }
+
+  .decision-key {
+    top: 8px;
+    left: 8px;
+    width: 22px;
+    height: 26px;
+    font-size: 16px;
+  }
+
+  .is-entered > .decision-key {
+    top: auto;
+    bottom: 8px;
+  }
+
+  #finale-choices .finale-controls {
+    align-items: flex-end;
+  }
+
+  #finale-choices .finale-action {
+    padding: 12px 18px;
+    font-size: 18px;
+  }
+}

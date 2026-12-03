@@ -1,0 +1,138 @@
+/* Real fabric and metallic PNGs are layered with live, audience-readable type. */
+.stage { --presentation-ribbon-width: 2200px; }
+@media (max-width: 800px) {
+  .stage { --presentation-ribbon-width: min(calc(100vw - 48px), calc(100vh * 2200 / 2160)); }
+}
+.opening-illustration { position: relative; display: block; flex: 0 0 auto; overflow: hidden; pointer-events: none; }
+.opening-illustration img { position: absolute; display: block; left: var(--opening-art-left); top: var(--opening-art-top); width: var(--opening-art-width); max-width: none; height: auto; user-select: none; }
+.stage .opening-slide-content { max-width: 3500px; gap: 44px; isolation: isolate; color: #35200c; }
+.stage .view .opening-slide-content { flex-shrink: 0; align-self: flex-start; margin-block: 0; transform: none; }
+.opening-slide-content > :not(.opening-gift-corners) { position: relative; z-index: 1; }
+.opening-heading-reveal, .opening-slide-header { width: 100%; }
+.opening-heading-reveal { flex: 0 0 auto; }
+.opening-slide-body { display: flex; flex: 0 0 auto; flex-direction: column; align-items: center; gap: inherit; width: 100%; }
+.opening-slide-body-content { display: flex; flex-direction: column; align-items: center; gap: inherit; width: 100%; }
+.opening-slide-body > *, .opening-slide-body-content > * { position: relative; z-index: 1; }
+.opening-slide-header { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.opening-slide-ribbon { position: relative; container-type: inline-size; width: var(--presentation-ribbon-width); }
+.opening-slide-ribbon > .opening-illustration { width: 100%; }
+.opening-slide-heading { position: absolute; top: 44%; left: 50%; width: 72%; margin: 0; transform: translate(-50%, -50%); color: #fff5d6; font: 700 118px/1.02 Georgia, 'Times New Roman', serif; letter-spacing: .025em; white-space: nowrap; text-shadow: 0 4px 3px #142b0f, 0 8px 16px rgb(0 0 0 / 22%); }
+.opening-slide-subtitle { margin: 0; color: #392008; font: 600 70px/1.18 var(--slide-font-body); text-wrap: balance; }
+.opening-rules .opening-slide-subtitle { font-family: Georgia, 'Times New Roman', serif; font-style: italic; }
+.opening-gift-corners { position: absolute; z-index: 0; inset: 0; pointer-events: none; }
+.opening-gift-corner { position: absolute; bottom: -120px; width: 540px; }
+.opening-gift-corner--left { left: -260px; transform: rotate(-6deg); }
+.opening-gift-corner--right { right: -260px; transform: scaleX(-1) rotate(-6deg); }
+
+.opening-rules-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 44px; width: 100%; margin: 0; padding: 0; list-style: none; }
+.opening-rule-panel { grid-column: span 2; display: grid; grid-template-columns: 200px minmax(0, 1fr); grid-template-rows: minmax(200px, auto) 1fr; align-items: center; gap: 30px; min-height: 780px; padding: 48px; border: 5px solid #dca640; border-radius: 48px; background: radial-gradient(ellipse at 25% 20%, #fff8e8, #f7e5bd); box-shadow: inset 0 0 0 6px #fff8df, 0 12px 0 rgb(128 74 10 / 12%), 0 18px 20px rgb(112 59 8 / 18%); text-align: left; }
+.opening-rule-panel:nth-child(4) { grid-column: 2 / span 2; }
+.opening-rule-art { display: flex; justify-content: center; align-items: center; grid-column: 1; grid-row: 1; min-width: 0; }
+.opening-rule-art > .opening-illustration { width: min(100%, calc(200px * var(--opening-art-ratio))); }
+.opening-rule-copy { display: contents; }
+.opening-rule-copy h3 { grid-column: 2; grid-row: 1; margin: 0; color: #49200b; font: 700 64px/1.08 Georgia, 'Times New Roman', serif; letter-spacing: -.025em; text-wrap: balance; }
+.opening-rule-copy p { grid-column: 1 / -1; grid-row: 2; align-self: start; margin: 0; color: #2c2118; font: 550 56px/1.26 var(--slide-font-body); text-wrap: pretty; }
+
+.stage .opening-gallery { max-width: none; gap: 72px; }
+.opening-prize-gallery { --gallery-side-inset: 260px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 32px; width: min(100%, 2704px); padding: 0; margin: 0; list-style: none; }
+.opening-gallery-prize { position: relative; isolation: isolate; justify-self: center; display: flex; min-width: 0; width: min(100%, 880px); padding: 4px; overflow: hidden; border: 4px solid #c58d26; border-radius: 34px; background: linear-gradient(135deg, #fff1b6, #c08821 42%, #ffecc1 70%); box-shadow: 0 12px 16px rgb(103 54 7 / 24%); }
+.opening-gallery-prize[data-gallery-value="250"] { width: min(90%, 792px); }
+.opening-gallery-prize:nth-child(-n+3) { grid-row: 1; }
+.opening-gallery-prize:nth-child(n+4) { grid-row: 3; }
+.opening-gallery-prize[data-gallery-featured] { grid-column: 2; grid-row: 2; }
+/* Close the empty middle gaps in the outer pairs beside the featured coffee machine. */
+.opening-gallery-prize:nth-child(1), .opening-gallery-prize:nth-child(3) { top: var(--gallery-side-inset); }
+.opening-gallery-prize:nth-child(4), .opening-gallery-prize:nth-child(6) { top: calc(-1 * var(--gallery-side-inset)); }
+.opening-gallery-prize-art { display: block; width: 100%; height: auto; aspect-ratio: 1672 / 941; object-fit: contain; border-radius: 23px; }
+.opening-gallery-prize-caption { display: none; }
+
+.stage .opening-john-intro { gap: 32px; }
+.opening-john-intro .opening-slide-ribbon { container-type: inline-size; }
+/* Fit the long title inside the ribbon's central panel, clear of both holly clusters. */
+.opening-john-intro .opening-slide-heading { width: 62%; font-size: 3.4cqi; letter-spacing: 0; }
+.opening-john-hero { display: grid; place-items: center; width: 100%; height: 1411.2px; }
+.opening-john-hero::before { content: ''; position: absolute; z-index: -1; inset: -14% 0; background: radial-gradient(ellipse, rgb(255 247 188 / 78%), rgb(255 225 126 / 25%) 48%, transparent 74%); pointer-events: none; }
+.opening-john-tree-gifts { width: min(100%, calc(1600.8px * var(--opening-art-ratio))); filter: drop-shadow(0 24px 28px rgb(99 49 5 / 22%)); }
+.opening-john-hero--sony { height: 1600px; }
+.opening-john-scene-frame { position: relative; isolation: isolate; width: min(100%, calc(1600px * var(--opening-art-ratio))); }
+.opening-john-christmas-tree { position: absolute; z-index: 0; bottom: 1%; left: 78%; height: 99%; width: auto; max-width: none; transform: translateX(-50%); pointer-events: none; user-select: none; }
+.opening-john-sony-scene { position: relative; z-index: 1; width: 100%; filter: drop-shadow(0 22px 26px rgb(99 49 5 / 20%)); }
+.opening-john-prize-tag { position: absolute; z-index: 2; left: 58.6%; top: 10%; width: 34%; height: auto; transform: translate(-50%, -50%) rotate(-3deg); pointer-events: none; user-select: none; }
+.opening-john-finale { display: flex; flex-direction: column; align-items: center; gap: 26px; width: 100%; }
+.opening-john-finale--sony { gap: 20px; }
+.opening-john-finale--sony .opening-john-caption { line-height: 1.25; }
+.opening-john-plaque { max-width: 100%; margin: 0; padding: 28px 74px 34px; border: 6px solid #be8928; border-radius: 40px; background: radial-gradient(ellipse at 50% 0%, #fff9e9, #f4e2b6); color: #164a2b; font: 700 76px/1.15 Georgia, 'Times New Roman', serif; box-shadow: inset 0 0 0 5px #fff6d7, 0 10px 14px rgb(113 64 9 / 18%); text-wrap: balance; }
+.opening-john-caption { margin: 0; color: #352008; font: 550 52px/3 var(--slide-font-body); text-wrap: balance; }
+
+.stage .opening-grand { gap: 32px; }
+.opening-grand-hero { display: grid; place-items: center; width: 100%; height: 1110px; }
+.opening-grand-hero::before { content: ''; position: absolute; z-index: -1; inset: -12% 5%; background: radial-gradient(ellipse, rgb(255 248 195 / 75%), rgb(255 231 127 / 24%) 45%, transparent 72%); pointer-events: none; }
+.opening-grand-gift { width: min(1700px, calc(1100px * var(--opening-art-ratio))); max-width: 72%; filter: drop-shadow(0 26px 30px rgb(99 49 5 / 24%)); }
+.opening-grand-finale { display: flex; flex-direction: column; align-items: center; gap: 28px; width: 100%; }
+.opening-presence-plaque { width: fit-content; max-width: 95%; margin: 0; padding: 32px 80px 38px; border: 6px solid #d4a340; border-radius: 44px; background: linear-gradient(160deg, #a82b29, #660b12 40%, #9f2026 70%, #671116); color: #fff2d2; font: 700 96px/1.1 Georgia, 'Times New Roman', serif; box-shadow: inset 0 0 0 4px #ffe5a4, 0 12px 20px rgb(106 43 6 / 25%); text-shadow: 0 3px 2px #40090a; }
+.opening-grand-caption { margin: 0; color: #352008; font: 550 70px/1.18 var(--slide-font-body); }
+.grand-prize-background .opening-grand-revealed .opening-grand-hero::before,
+.john-christmas-background .opening-john-hero::before { display: none; }
+.grand-prize-background .opening-grand-caption { color: #fff5d6; text-shadow: 0 3px 10px rgb(0 0 0 / 65%); }
+.john-christmas-background .opening-john-caption { color: #352008; text-shadow: none; }
+
+/* A separate giveaway composition leaves the earlier Sony introduction intact. */
+.stage .opening-john-giveaway { gap: 20px; }
+.opening-john-giveaway .opening-slide-heading { width: 62%; font-size: 4cqi; letter-spacing: 0; }
+.opening-john-giveaway .opening-slide-body-content { gap: 18px; }
+.john-giveaway-hero { display: grid; place-items: center; width: min(100%, 2700px); height: 1500px; }
+.john-giveaway-scene { position: relative; isolation: isolate; width: min(100%, calc(1450px * var(--john-giveaway-ratio))); }
+.john-giveaway-tree { position: absolute; z-index: 0; bottom: .3%; left: 82%; width: auto; max-width: none; height: 99%; transform: translateX(-50%); pointer-events: none; user-select: none; }
+.john-giveaway-offering { position: relative; z-index: 1; width: 100%; filter: drop-shadow(0 20px 24px rgb(80 38 11 / 20%)); }
+.john-giveaway-caption { max-width: 38ch; margin: 0; color: #352008; font: 550 44px/1.25 var(--slide-font-body); text-wrap: balance; }
+
+@container presentation (min-width: 801px) {
+  .opening-slide-body { transform-origin: top center; transform: translateY(var(--slide-body-fit-offset, 0px)) scale(var(--slide-body-fit-scale, 1)); }
+  /* Enlarge the artwork inside its reserved space, retaining the title and caption positions. */
+  .john-giveaway-scene { transform: scale(1.1); transform-origin: 50% 85%; }
+  /* Reserve space for the 25% larger scene without the body fitter shrinking it back. */
+  .stage .opening-john-intro { gap: 16px; }
+  .opening-john-intro .opening-slide-body { gap: 12px; }
+  .opening-john-intro .opening-john-caption { font-size: 42px; }
+  .stage #prize-gallery { padding-inline: 24px; }
+  .opening-gallery .opening-slide-body { transform: scale(var(--slide-body-fit-scale, 1)); }
+}
+
+@container presentation (max-width: 800px) {
+  .stage .opening-slide-content { gap: 26px; }
+  .opening-slide-header { gap: 10px; }
+  .opening-slide-heading { width: 74%; font-size: clamp(20px, 6.3cqi, 44px); letter-spacing: .005em; text-shadow: 0 2px 2px #142b0f; }
+  .opening-slide-subtitle { max-width: 100%; font-size: clamp(18px, 4.5cqi, 28px); }
+  .opening-gift-corners { display: none; }
+  .opening-rules-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .opening-rule-panel, .opening-rule-panel:nth-child(4) { grid-column: auto; grid-template-columns: 72px minmax(0, 1fr); grid-template-rows: minmax(80px, auto) 1fr; gap: 18px; min-height: 280px; padding: 24px 22px; border-width: 3px; border-radius: 26px; box-shadow: inset 0 0 0 3px #fff8df, 0 6px 10px rgb(112 59 8 / 18%); }
+  .opening-rule-art > .opening-illustration { width: min(100%, calc(80px * var(--opening-art-ratio))); }
+  .opening-rule-copy h3 { font-size: clamp(21px, 5.5cqi, 30px); }
+  .opening-rule-copy p { font-size: clamp(17px, 4.4cqi, 23px); line-height: 1.3; }
+  .opening-prize-gallery { --gallery-side-inset: calc(72px + 9.4cqi); gap: 16px 10px; }
+  .opening-gallery-prize { padding: 3px; border-width: 2px; border-radius: 15px; box-shadow: 0 5px 9px rgb(103 54 7 / 22%); }
+  .opening-gallery-prize-art { border-radius: 9px; }
+  .opening-gallery-prize { flex-direction: column; background: #fff0d0; }
+  .opening-gallery-prize-caption { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: 8px; padding: 12px 8px; }
+  .opening-gallery-prize-caption h3 { min-height: 3.6em; margin: 0; color: #35200c; font: 650 16px/1.2 var(--slide-font-body); text-wrap: balance; }
+  .opening-gallery-prize-caption p { min-height: 2.4em; margin: 0; color: #6e1716; font: 700 17px/1.2 var(--slide-font-body); }
+  .stage .opening-john-intro { gap: 24px; }
+  .opening-john-hero { height: 432px; }
+  .opening-john-tree-gifts { width: min(100%, calc(403.2px * var(--opening-art-ratio))); }
+  .opening-john-hero--sony { height: auto; }
+  .opening-john-scene-frame { width: 100%; }
+  .opening-john-finale { gap: 18px; }
+  .opening-john-plaque { padding: 20px 18px; border-width: 3px; border-radius: 24px; font-size: 24px; box-shadow: inset 0 0 0 2px #fff6d7, 0 6px 10px rgb(113 64 9 / 18%); }
+  .opening-john-caption { font-size: 18px; line-height: 1.3; }
+  .stage .opening-john-giveaway { gap: 22px; }
+  .opening-john-giveaway .opening-slide-body-content { gap: 16px; }
+  .john-giveaway-hero { width: 100%; height: auto; }
+  .john-giveaway-scene { width: 100%; }
+  .john-giveaway-caption { font-size: 16px; line-height: 1.35; }
+  .stage .opening-grand { gap: 24px; }
+  .opening-grand-hero { height: 340px; }
+  .opening-grand-gift { width: min(100%, calc(330px * var(--opening-art-ratio))); max-width: 100%; }
+  .opening-grand-finale { gap: 16px; }
+  .opening-presence-plaque { max-width: 100%; padding: 15px 18px 18px; border-width: 3px; border-radius: 24px; font-size: clamp(23px, 6cqi, 36px); box-shadow: inset 0 0 0 2px #ffe5a4, 0 6px 10px rgb(106 43 6 / 25%); }
+  .opening-grand-caption { font-size: 21px; }
+}

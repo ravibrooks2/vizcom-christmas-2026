@@ -1,0 +1,54 @@
+@font-face {
+  font-family: 'Pinyon Script';
+  src: url('/fonts/pinyon-script/PinyonScript-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.thank-you-background > .prize-backdrop {
+  background-color: #201b18;
+  opacity: 1;
+}
+
+#special-thanks {
+  padding: 0;
+  overflow: hidden;
+}
+
+#special-thanks .thank-you-content {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  gap: 0;
+  display: grid;
+  place-items: center;
+}
+
+.thank-you-heading {
+  width: 84%;
+  margin: 0;
+  color: #fff2d8;
+  font-family: 'Pinyon Script', 'Edwardian Script ITC', cursive;
+  font-size: clamp(44px, 8.6cqi, 360px);
+  font-style: normal;
+  font-weight: 400;
+  font-synthesis: none;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-align: center;
+  white-space: nowrap;
+  animation: thank-you-fade-in 1.1s ease-out both;
+}
+
+@keyframes thank-you-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thank-you-heading { animation: none; }
+}

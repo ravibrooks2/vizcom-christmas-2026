@@ -1,0 +1,9 @@
+Generated with built-in imagegen from the approved thank-you-charcoal.png. Background-only derivative; original preserved.
+
+Use case: precise-object-edit.
+Asset type: background-only PNG for a minimal widescreen presentation slide.
+Input image 1 is the approved warm charcoal thank-you slide. Preserve its exact background appearance, lighting, subtle texture, vignette and wide 16:9 composition.
+ONLY requested change: remove ALL cursive lettering and the ellipsis completely. Reconstruct the existing background seamlessly where the lettering used to be.
+The final image must contain ONLY the background: very dark warm charcoal/brown-gray edges, a broad very subtle warmer diffuse central glow and a smooth low-contrast vignette, matching the input's existing tone and texture. Keep it as restrained and minimal as the approved image.
+Do not leave letter-shaped shadows, ghost lettering, embossed traces, lines, bright patches following the old words or any remnants of the ellipsis. No new text of any kind. No symbols, marks, objects, portraits, decorations, logos, borders, fixtures, light beams or watermarks.
+Keep the entire canvas edge-to-edge opaque. Maintain the input's landscape 16:9 dimensions and framing. Do not add transparency. This image will have live cursive text rendered separately over it in the application.

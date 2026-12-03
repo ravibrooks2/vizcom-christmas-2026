@@ -1,0 +1,16 @@
+Generated with the built-in image_gen tool as a separate transparent PNG overlay.
+Updated with the built-in image_gen tool to replace only the first line with "Win a...."; the existing filename is retained for website compatibility.
+
+Use case: ads-marketing / product-mockup.
+Asset type: one separate transparent PNG gift label to overlay on the upper bow of a Sony television in an existing Christmas presentation illustration.
+Input image 1 is ONLY a style and colour reference for painted gifts, gold trim and red velvet. Do not recreate John, the TV or any part of the scene.
+Primary request: a small elegant landscape ivory Christmas gift tag, with a restrained embossed metallic-gold border and softly clipped corners, beautifully painted to match the premium festive artwork. Clean cream face with dark evergreen lettering, excellent legibility, front-facing with minimal perspective. No heavy decoration, no bow, no foliage. A tiny subtle gold eyelet near the upper right edge may suggest a gift tag, but do not include a long string. Genuinely transparent background around the label, crisp edges, restrained soft shadow only.
+Composition: wide approximately 3:1 shape, tag fills canvas with a narrow transparent margin, suitable for scaling down above a bow.
+Text (exact wording and punctuation, no additions):
+"Win a.... Sony FWD55XR70 BRAVIA · 55-inch display"
+Arrange as three centered lines:
+Line 1: "Win a...." in smaller graceful italic serif. Use exactly four periods after the a.
+Line 2: "Sony FWD55XR70" in large bold readable serif.
+Line 3: "BRAVIA · 55-inch display" in clear medium-large serif.
+Preserve the model F W D 5 5 X R 7 0 exactly with no spaces inside it. Use the centered dot · between BRAVIA and 55-inch, and keep the hyphen in 55-inch. Keep all writing clean, sharp, correctly spelled and entirely inside the tag. No other words, logos or watermarks. This is only a single isolated label PNG, not a mockup or slide.
+Edit invariants: preserve the existing tag shape, ivory paper texture, gold border and eyelet, evergreen type colour, lower two lines, layout, and transparent background. Change only the top-line wording.

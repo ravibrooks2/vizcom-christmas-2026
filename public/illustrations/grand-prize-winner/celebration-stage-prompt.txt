@@ -1,0 +1,8 @@
+Built-in imagegen.
+
+Use case: precise-object-edit.
+Asset type: 16:9 full-bleed presentation BACKGROUND ONLY, production layer extracted from approved composition.
+Input image: reference for the stage environment only.
+Primary request: recreate exactly the empty charcoal-black and burgundy theatre stage from this approved concept. Rich deep burgundy velvet curtains tied to the extreme left and right edges with elegant gold cords, soft narrow champagne spotlights from upper corners, very subtle warm smoky halo in the centre, faint dark polished wooden stage floor along lowest 8%. Same luxurious warm dimensional painterly/realistic finish.
+Remove every foreground element completely: NO portrait, NO photo, NO people, NO frames or outlines in centre, NO cards, NO balloons, NO strings, NO words, NO title, NO lettering, NO confetti, NO star glints. Centre is uninterrupted empty dark charcoal negative space; no rectangular traces or ghost objects.
+Composition matches the reference: curtains limited to extreme 10% left/right margins, centre 80% empty and dark. Landscape 16:9, opaque edge-to-edge background, quiet and clean; preserve rich burgundy/gold/charcoal lighting. This background must sit behind separate live portrait and title layers.

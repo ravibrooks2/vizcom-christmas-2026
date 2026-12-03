@@ -1,0 +1,68 @@
+/* Audience typography: edit shared roles here to update every matching slide.
+   Host hints, winner-entry controls, and the test sidebar use their own styles. */
+.stage {
+  --slide-type-scale: 2;
+  --slide-vw: 1vw;
+  --slide-vh: 1vh;
+  --slide-font-display: "Space Grotesk", sans-serif;
+  --slide-font-body: "Inter", system-ui, sans-serif;
+  --slide-font-mono: "JetBrains Mono", monospace;
+  --slide-weight-note: 500;
+  --slide-weight-heading: 600;
+  --slide-weight-emphasis: 700;
+
+  /* Role sizes follow the stage's dimensions, including its desktop design canvas. */
+  --slide-size-title: clamp(64px, min(calc(12 * var(--slide-vw)), calc(18 * var(--slide-vh))), 240px);
+  --slide-size-heading: clamp(60px, min(calc(10 * var(--slide-vw)), calc(14 * var(--slide-vh))), 176px);
+  --slide-size-finale-heading: clamp(56px, min(calc(9 * var(--slide-vw)), calc(13 * var(--slide-vh))), 144px);
+  --slide-size-prize-heading: clamp(76px, min(calc(7 * var(--slide-vw)), calc(10.5 * var(--slide-vh))), 144px);
+  --slide-size-kicker: calc(clamp(16px, calc(1.5 * var(--slide-vw)), 24px) * var(--slide-type-scale));
+  --slide-size-label: calc(clamp(14px, calc(1.1 * var(--slide-vw)), 18px) * var(--slide-type-scale));
+  --slide-size-subtitle: calc(clamp(20px, calc(2.2 * var(--slide-vw)), 30px) * var(--slide-type-scale));
+  --slide-size-caption: calc(clamp(18px, calc(2 * var(--slide-vw)), 28px) * var(--slide-type-scale));
+  --slide-size-tagline: calc(clamp(18px, calc(1.8 * var(--slide-vw)), 26px) * var(--slide-type-scale));
+  --slide-size-winner-caption: calc(clamp(18px, calc(1.6 * var(--slide-vw)), 24px) * var(--slide-type-scale));
+  --slide-size-prize-title: calc(clamp(32px, calc(3.1 * var(--slide-vw)), 48px) * var(--slide-type-scale));
+  --slide-size-prize-value: calc(clamp(64px, calc(7 * var(--slide-vw)), 104px) * var(--slide-type-scale));
+  --slide-size-value-note: 0.3em;
+  --slide-size-offer-title: calc(clamp(32px, calc(3.6 * var(--slide-vw)), 54px) * var(--slide-type-scale));
+  --slide-size-instructions: calc(clamp(17px, calc(1.5 * var(--slide-vw)), 22px) * var(--slide-type-scale));
+  --slide-size-section-heading: calc(clamp(22px, calc(1.9 * var(--slide-vw)), 30px) * var(--slide-type-scale));
+  --slide-size-total: calc(40px * var(--slide-type-scale));
+  --slide-size-counter: calc(12px * var(--slide-type-scale));
+  --slide-size-detail: calc(16px * var(--slide-type-scale));
+  --slide-size-summary: calc(17px * var(--slide-type-scale));
+  --slide-size-body: calc(18px * var(--slide-type-scale));
+  --slide-size-card-name: calc(20px * var(--slide-type-scale));
+  --slide-size-subheading: calc(22px * var(--slide-type-scale));
+  --slide-size-card-title: calc(24px * var(--slide-type-scale));
+  --slide-size-meta: calc(15px * var(--slide-type-scale));
+  --slide-size-small: calc(14px * var(--slide-type-scale));
+  --slide-size-smallest: calc(13px * var(--slide-type-scale));
+  --slide-size-prize-caption-compact: calc(clamp(18px, calc(1.6 * var(--slide-vw)), 22px) * var(--slide-type-scale));
+  --slide-size-prize-value-compact: calc(76px * var(--slide-type-scale));
+  --slide-size-prize-title-compact: calc(38px * var(--slide-type-scale));
+  --slide-size-choice-heading-compact: calc(48px * var(--slide-type-scale));
+  --slide-size-total-compact: calc(32px * var(--slide-type-scale));
+  --slide-size-grand-heading-compact: clamp(64px, calc(10 * var(--slide-vh)), 104px);
+  --slide-size-heading-mobile: clamp(56px, calc(10 * var(--slide-vw)), 80px);
+  --slide-size-caption-mobile: clamp(28px, calc(5 * var(--slide-vw)), 40px);
+  --slide-size-prize-title-mobile: clamp(44px, calc(8 * var(--slide-vw)), 72px);
+  --slide-size-prize-value-mobile: clamp(96px, calc(18 * var(--slide-vw)), 160px);
+
+  /* Shared rhythm for headings, card details, labels, and longer copy. */
+  --slide-leading-solid: 1;
+  --slide-leading-title: 1.04;
+  --slide-leading-heading-compact: 1.05;
+  --slide-leading-tight: 1.1;
+  --slide-leading-heading: 1.12;
+  --slide-leading-name: 1.15;
+  --slide-leading-label: 1.2;
+  --slide-leading-caption-compact: 1.25;
+  --slide-leading-card: 1.3;
+  --slide-leading-detail: 1.4;
+  --slide-leading-readable: 1.45;
+  --slide-leading-copy: 1.5;
+
+  font-family: var(--slide-font-body);
+}

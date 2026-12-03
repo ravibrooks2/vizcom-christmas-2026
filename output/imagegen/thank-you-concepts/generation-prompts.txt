@@ -1,0 +1,36 @@
+THREE THANK-YOU TEASER SLIDE CONCEPT PREVIEWS
+Generated with built-in imagegen. Only visible wording: A special thank you to…
+These are comparison previews; no presentation slides have been changed.
+
+01-champagne-ivory.png — Champagne ivory
+Use case: productivity-visual.
+Asset type: full-screen 16:9 widescreen presentation slide concept preview, champagne ivory option, for a corporate celebration thank-you teaser.
+Primary request: an exceptionally minimal, tasteful, elegant slide. ONLY one line of elegant cursive writing in the middle: "A special thank you to…"
+Canvas: wide landscape 16:9 presentation composition, like 1920x1080. Edge-to-edge background, no screenshot frame, no mockup device, no border, no multi-panel collage.
+Background: soft champagne ivory, almost-white warm cream with the faintest fine cotton-paper texture. A very gentle warm champagne glow near the outer edges. Calm clear centre. Sophisticated soft lighting and extremely restrained tonal depth; not distressed parchment or a busy marble texture.
+Typography: large graceful hand-lettered cursive calligraphy in deep warm bronze. Refined flowing connected letters, readable substantial strokes, balanced restrained flourishes. One single line, centred horizontally and vertically, spanning about 65 percent of the canvas width. Strong readable contrast for an event projector. Beautiful formal penmanship, not a standard sans-serif or block serif typeface.
+Text verbatim: "A special thank you to…" — use this phrase exactly, including the ellipsis, and no other visible text. No quotation marks in the image.
+Visual restraint: abundant empty space. No people, portraits, names, initials, numbers, years, dates, awards, retirement references or hints, logos, champagne glasses, gifts, ribbons, fairy lights or Christmas decorations. No literal spotlight fixture. No illustrations, icons or watermark. The slide must not reveal who is being thanked or why.
+Output: one polished completed slide preview, fully opaque background, clean presentation-ready layout.
+
+02-deep-emerald.png — Deep emerald
+Use case: precise-object-edit.
+Asset type: minimal widescreen 16:9 thank-you teaser presentation slide, 2 — Deep emerald option.
+Input image 1 is the completed ivory slide and is the strict TYPOGRAPHY AND COMPOSITION TEMPLATE.
+Change ONLY the background appearance and the colour of the existing cursive lettering:
+Replace the entire ivory background with deep, rich forest EMERALD GREEN, nearly solid with a barely visible soft tonal texture and an extremely subtle lighter central glow fading into darker edges. Restrained luxurious evening colour, not turquoise, teal, bright green or velvet drapery. Recolour the cursive phrase to warm antique GOLD with enough brightness and substantial strokes for projector readability, a restrained refined foil-like tone without excessive glare or outer glow.
+Keep invariant: exactly the SAME cursive handwriting, same letter shapes and flourishes, same text size, same single-line placement, same margins, same centred alignment, same wide 16:9 canvas as input image 1.
+Text must remain exactly "A special thank you to…" including the ellipsis. No quotation marks in the output.
+The image must remain exceptionally minimal: ONLY that phrase on the quiet background. No other visible text, concept labels, names, initials, dates, numbers, years, retirement references or clues; no people, portraits, logos, icons, illustrations, festive ornaments, ribbons, gifts, borders or watermarks. Do not reveal who is being thanked or why.
+Fully opaque finished presentation slide, edge-to-edge clean background.
+
+03-warm-charcoal.png — Warm charcoal
+Use case: precise-object-edit.
+Asset type: minimal widescreen 16:9 thank-you teaser presentation slide, 3 — Warm charcoal option.
+Input image 1 is the completed ivory slide and is the strict TYPOGRAPHY AND COMPOSITION TEMPLATE.
+Change ONLY the background appearance and the colour of the existing cursive lettering:
+Replace the entire ivory background with WARM CHARCOAL: very dark warm gray with a faint brown undertone, almost solid and smooth. A broad extremely subtle diffuse warm spotlight glows softly BEHIND THE CENTRE ONLY, fading seamlessly into charcoal toward the edges; no visible spotlight fixture or light beam. Recolour the cursive phrase to soft warm IVORY with strong readable contrast, no metallic gold, no dramatic glow or hard shadow.
+Keep invariant: exactly the SAME cursive handwriting, same letter shapes and flourishes, same text size, same single-line placement, same margins, same centred alignment, same wide 16:9 canvas as input image 1.
+Text must remain exactly "A special thank you to…" including the ellipsis. No quotation marks in the output.
+The image must remain exceptionally minimal: ONLY that phrase on the quiet background. No other visible text, concept labels, names, initials, dates, numbers, years, retirement references or clues; no people, portraits, logos, icons, illustrations, festive ornaments, ribbons, gifts, borders or watermarks. Do not reveal who is being thanked or why.
+Fully opaque finished presentation slide, edge-to-edge clean background.

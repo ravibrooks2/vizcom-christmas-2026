@@ -1,0 +1,8 @@
+Generated with the built-in image_gen tool. Matching portrait version of the cosy Christmas room background.
+
+Use case: precise-object-edit / stylized-concept.
+Asset type: matching PORTRAIT mobile background for an existing Christmas room slide.
+Image1 is the approved landscape room BACKGROUND reference. Preserve its warm cream plaster, gently painted style, ivory skirting board, honey oak plank floor and delicate warm-white fairy lights.
+Requested change: recompose ONLY the EMPTY room as a tall portrait9:16 canvas. Place the wall-to-floor skirting-board boundary at approximately36% of the total image height, with the timber floor continuing downward across the lower64%. This is essential: composited standing people and gift boxes end at around42%screenheight and must stand on the floor. Keep the top third a clean cream wall with small loosely draped warm fairy lights at the outer upper corners, and plenty of open space under the lights for the title ribbon.
+Viewpoint: frontal, believable low wall/floor boundary and a long timber floor receding gently; restrained woodgrain and mild perspective. Keep the same soft warm hand-painted lighting, quiet centre and natural materials as the reference. Warm ivory cream, honey oak and subtle amber only. Spacious and uncluttered.
+No people, Santa, Christmas tree, presents, furniture, televisions, windows, doors, fireplace, rugs, signs, ribbons, banners, text, logos, snow, glitter field, theatrical spotlights or watermark. This is ONLY an opaque empty room backdrop. Fill every pixel. Portrait9:16.

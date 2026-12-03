@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contender layout preview</title></head>
+<body><div id="root"></div>
+<script type="module">
+import React, { useRef, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import '/src/styles/index.css'
+import { FinaleChoicesSlide } from '/src/features/finale/components/FinaleChoicesSlide.jsx'
+import { PrizeBackdrop } from '/src/components/PrizeBackdrop.jsx'
+import { useSlideLayout } from '/src/features/draw/hooks/useSlideLayout.js'
+import { createDrawState, getDrawView } from '/src/features/draw/model/drawState.js'
+import { prizes } from '/src/data/prizes.js'
+import { contestants } from '/src/data/contestants.js'
+
+const numbers = Object.keys(contestants).sort((a, b) => contestants[b].length - contestants[a].length).slice(0, 7)
+const winners = Object.fromEntries(prizes.map((prize, index) => [prize.id, numbers[index]]))
+function Preview() {
+  const [count, setCount] = useState(7)
+  const stageRef = useRef(null)
+  const decisions = Object.fromEntries(prizes.map((prize, index) => [prize.id, {number:numbers[index], choice:index < count ? 'enter' : 'keep'}]))
+  const selections = Object.fromEntries(prizes.slice(0, count).map((prize, index) => [prize.id,numbers[index]]))
+  const remaining = Object.keys(contestants).filter(number => !numbers.includes(number))
+  const replacements = Object.fromEntries(prizes.slice(0, count).map((prize,index)=>[prize.id,remaining[index]]))
+  const state = createDrawState({winners,finale:{version:1,decisions,selections,originalWinners:winners,replacements,locked:false}})
+  const {entries,returnedPrizes} = getDrawView(state)
+  useSlideLayout(stageRef,{slideId:`contender-preview-${count}`,beat:0,holding:null,dialog:null})
+  return React.createElement(React.Fragment,null,
+    React.createElement('label',{style:{position:'fixed',top:8,left:8,zIndex:100,padding:8,background:'#fff8e7',color:'#251b0d',borderRadius:6,font:'14px sans-serif'}},'Contender count ',
+      React.createElement('select',{value:count,'aria-label':'Contender count',onChange:event=>setCount(Number(event.target.value))},
+        Array.from({length:8},(_,value)=>React.createElement('option',{key:value,value},value)))),
+    React.createElement('div',{className:'presentation-app contenders-stage-background'},
+      React.createElement(PrizeBackdrop,{visible:false,image:'/backgrounds/grand-prize-contenders/01-finalists-stage.png'}),
+      React.createElement('main',{className:'stage',ref:stageRef,'aria-label':'Contender layout preview'},
+        React.createElement('section',{id:'finale-choices',className:'view active finale-view','aria-labelledby':'finale-choices-heading'},
+          React.createElement(FinaleChoicesSlide,{prizes,winners,snapshot:state.finale,entries,returnedPrizes}))))
+  )
+}
+createRoot(document.getElementById('root')).render(React.createElement(Preview))
+</script></body></html>

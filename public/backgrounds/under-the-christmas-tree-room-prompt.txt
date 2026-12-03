@@ -1,0 +1,12 @@
+Generated with the built-in image_gen tool. Option 2: a cosy Christmas room for the Under the Christmas Tree slide.
+
+Use case: stylized-concept / productivity-visual.
+Asset type: a finished opaque 16:9 background illustration ONLY for a Christmas prize presentation slide.
+
+Primary request: a cosy, welcoming Christmas room rendered as a beautiful softly hand-painted digital illustration: warm cream plaster wall, honey-coloured oak timber floor, and warm white/golden fairy lights. Elegant, believable, friendly, and lightly festive, like a polished illustrated Christmas card. The entire room is EMPTY so separately composited people and prizes can occupy the centre.
+
+Composition: straight-on wide view of one broad simple cream wall with a discreet ivory skirting board; the wall meets the timber floor approximately 63% down the image. The floor fills the lower37% and recedes naturally with gentle perspective and restrained woodgrain. Plenty of visible floor for a standing person, gift boxes and a low display plinth to sit on. The wall's middle75% stays clean, quiet and gently luminous, suitable behind an emerald title ribbon near the top and a full-body man presenting a television lower down. Maintain a calm clear upper centre.
+Fairy lights: a few delicate warm-white bulbs on fine unobtrusive wires, loosely draped mainly in the OUTER upper corners and down the far left/right edges. Their small soft glows provide the Christmas feeling. Keep them away from the central presentation area. Avoid a large bright bokeh border or sparkles everywhere.
+Style: softly painted, natural-proportioned room with subtle brushwork, warm plaster and wood texture, slightly softened details, rich but gentle ambient illumination. It should harmonise with an illustrated person in red velvet Santa jacket, emerald/gold gifts and a burgundy display plinth. Natural warm light creates depth with very soft room shadows.
+Palette: warm ivory/cream wall, light honey oak floor, gentle amber fairy-light glow, a small amount of warm brown in the wood. Bright and cosy, without a yellow/orange wash.
+Constraints: BACKGROUND ONLY. NO people, Santa, Christmas tree, foliage canopy, presents, TV, furniture, fireplace, windows, doors, rugs, hanging signs, banners, words, logos, model numbers, text, snow, winter scenery, stage curtains, theatrical spotlights, glitter field or watermark. No extra foreground props. Fill every pixel with the room, no transparency. High native resolution landscape16:9.

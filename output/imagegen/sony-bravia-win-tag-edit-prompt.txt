@@ -1,0 +1,5 @@
+Tool: built-in image_gen
+Edit target: public/illustrations/opening-rules/sony-bravia-including-tag.png
+Transparent background: true
+
+Use case: text-localization. Input image 1 is the edit target. Make one precise text edit to this existing transparent PNG prize tag. Replace ONLY the top line "Including a" with the exact text "Win a...." (capital W, lowercase in, a space, lowercase a, then exactly four period dots). Match the same dark emerald green italic serif typography, visual weight, top-line baseline, and centered placement. Keep the other two lines verbatim and unchanged: "Sony FWD55XR70" and "BRAVIA · 55-inch display". Preserve the original wide landscape tag proportions, rich gold sculpted border, cream paper texture, upper-right gold eyelet, drop shadow, and all other artwork exactly as closely as possible. Keep the tag fully inside the canvas with the same margins and transparent background outside its silhouette. Genuine alpha transparency, no matte, no checkerboard pattern. Do not add any new words, objects, logos, or decorations.

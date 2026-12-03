@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="forest-light" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#cba16e"/><stop offset=".48" stop-color="#edd09a"/><stop offset="1" stop-color="#d4b477"/>
+    </linearGradient>
+    <radialGradient id="glade-haze">
+      <stop stop-color="#ffedbd" stop-opacity=".7"/><stop offset="1" stop-color="#ffedbd" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="forest-floor" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#b6a06a"/><stop offset="1" stop-color="#7e8054"/>
+    </linearGradient>
+    <linearGradient id="pale-bark" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#8a7451"/><stop offset=".38" stop-color="#c4a779"/><stop offset=".7" stop-color="#dfc695"/><stop offset="1" stop-color="#ad8b5c"/>
+    </linearGradient>
+    <linearGradient id="gum-leaf-shade" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#6b8257"/><stop offset="1" stop-color="#34563d"/>
+    </linearGradient>
+    <linearGradient id="forest-red" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ac6450"/><stop offset="1" stop-color="#73363b"/>
+    </linearGradient>
+    <linearGradient id="forest-green" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#65815a"/><stop offset="1" stop-color="#2e533c"/>
+    </linearGradient>
+    <linearGradient id="forest-gold" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#b58b4d"/><stop offset=".46" stop-color="#f0d498"/><stop offset="1" stop-color="#cda05e"/>
+    </linearGradient>
+    <linearGradient id="forest-cream" x1="0" y1="0" x2=".7" y2="1">
+      <stop stop-color="#f9e7bb"/><stop offset="1" stop-color="#dabe87"/>
+    </linearGradient>
+    <radialGradient id="forest-bauble" cx=".3" cy=".25" r=".85">
+      <stop stop-color="#bf7a60"/><stop offset=".55" stop-color="#954a43"/><stop offset="1" stop-color="#663239"/>
+    </radialGradient>
+    <pattern id="forest-picnic-stripe" patternUnits="userSpaceOnUse" width="72" height="72" patternTransform="rotate(-5)">
+      <rect width="72" height="72" fill="#edd4a1"/>
+      <path d="M0 7h72v22H0Z" fill="#a05c49" opacity=".7"/>
+      <path d="M0 35h72v6H0ZM0 49h72v3H0Z" fill="#f9e9c0"/>
+      <path d="M0 59h72v6H0Z" fill="#7b8052" opacity=".5"/>
+    </pattern>
+    <g id="forest-leaf">
+      <path d="M0 0C-25 35-23 87 1 126 30 83 29 29 0 0Z" fill="url(#gum-leaf-shade)"/>
+      <path d="M0 7Q9 64 1 116" fill="none" stroke="#a0a46e" stroke-width="2" opacity=".45"/>
+    </g>
+    <g id="forest-sprig">
+      <path d="M0 0q130-20 268 8" fill="none" stroke="#667044" stroke-width="5" stroke-linecap="round"/>
+      <use href="#forest-leaf" transform="translate(37 -4) rotate(23) scale(.8)"/>
+      <use href="#forest-leaf" transform="translate(78 -8) rotate(-20) scale(.95)"/>
+      <use href="#forest-leaf" transform="translate(120 -9) rotate(17)"/>
+      <use href="#forest-leaf" transform="translate(164 -6) rotate(-17) scale(.9)"/>
+      <use href="#forest-leaf" transform="translate(207 -1) rotate(18) scale(.82)"/>
+      <use href="#forest-leaf" transform="translate(246 5) rotate(-17) scale(.7)"/>
+    </g>
+    <g id="forest-star"><path d="m0-23 6 16 18 1L10 5l4 18L0 12l-14 11 4-18-14-11 18-1Z"/></g>
+    <g id="forest-lamp"><path d="M-5-5h10v8H-5Z" fill="#4f6240"/><ellipse cy="12" rx="7" ry="11" fill="#ffedbb"/><ellipse cx="-2" cy="9" rx="2" ry="5" fill="#fff8db" opacity=".75"/></g>
+    <g id="forest-fern">
+      <path d="M0 0q20-66 72-107" fill="none" stroke="#506d43" stroke-width="4" stroke-linecap="round"/>
+      <g fill="#4e6b43">
+        <path d="M8-25q-32-19-37-43 32 8 44 35Zm10-22q-26-25-25-49 27 14 32 41Zm15-23q-14-26-8-47 19 14 15 40Zm15-19q-6-20 2-36 12 13 6 30Z"/>
+        <path d="M8-25q30 2 48-15-31-12-43 7Zm10-22q31 6 50-9-25-16-43 1Zm15-23q25 8 43-3-19-17-36-4Zm15-19q18 8 31-1-13-12-23-5Z"/>
+      </g>
+    </g>
+  </defs>
+
+  <path d="M0 0h1920v1080H0Z" fill="url(#forest-light)"/>
+  <!-- Distant warm trunks and a broad glade keep the title band quiet. -->
+  <g fill="#9f9369" opacity=".2">
+    <path d="m349 0 12 393-29 415h48l28-409L393 0Zm186 0 8 422-17 388h30l15-391L570 0Zm842 0-16 425 21 379h32l-17-380 21-424Zm145 0-20 383 25 431h48l-28-433 23-381Z"/>
+  </g>
+  <ellipse cx="968" cy="450" rx="800" ry="620" fill="url(#glade-haze)"/>
+  <path d="M717 0 416 835h176L810 0Zm419 0 151 842h198L1213 0Z" fill="#fff0bf" opacity=".11"/>
+  <path d="M0 824q306-70 625-15c251 43 435-47 669-8 224 37 440-9 626-52v331H0Z" fill="url(#forest-floor)"/>
+  <path d="M1034 786c-47 91-113 131-175 173-48 33-61 78-52 121h353c-57-50-107-84-100-126 7-40 42-79 32-132Z" fill="#e4c48b" opacity=".65"/>
+  <path d="M0 970c282-93 485-47 695 110H0Zm1920-100c-243-14-407 54-544 210h544Z" fill="#64734b" opacity=".5"/>
+
+  <!-- Very tall pale-barked trees frame the sunlit opening. -->
+  <path d="M39 1080c75-246 77-525 61-776L73 0h150l-16 314c-12 235 14 508 87 766Z" fill="url(#pale-bark)"/>
+  <path d="M135 489q75-235 238-365M156 260Q206 89 411 29" fill="none" stroke="#b49a6d" stroke-width="39" stroke-linecap="round"/>
+  <path d="M119 0q32 236 17 431c-11 158-22 301-5 440m37-769q-18 160 7 281m-26 333 37 239" fill="none" stroke="#e8d1a0" stroke-width="14" opacity=".65"/>
+  <path d="M184 112q-11 93 8 150m-80 298-11 153m72-248 19 130M81 969l47-77m84 159-29-112" fill="none" stroke="#957d54" stroke-width="7" opacity=".6"/>
+  <path d="M1626 1080c77-247 100-517 84-751L1685 0h147l-12 325c-9 248 9 529 92 755Z" fill="url(#pale-bark)"/>
+  <path d="M1765 447Q1700 214 1512 91m238 151Q1684 72 1505 15" fill="none" stroke="#b49a6d" stroke-width="40" stroke-linecap="round"/>
+  <path d="M1743 8q37 222 18 420c-15 155-18 293 3 438m28-753q-11 153 7 282m-68 357-17 193" fill="none" stroke="#e8d1a0" stroke-width="14" opacity=".65"/>
+  <path d="M1785 80q-5 82 9 146m-61 297-10 132m66-183 17 108m-95 398 35-85m84 166-35-113" fill="none" stroke="#947b52" stroke-width="7" opacity=".6"/>
+  <path d="M0 0h34l8 590-29 490H0Zm1881 0h39v1080h-25l-22-497Z" fill="#476044"/>
+
+  <!-- Layered leafy crowns rise out of the frame, with no snow or winter scenery. -->
+  <path d="M0 0h695c-32 40-92 45-133 32-20 49-73 72-126 47-25 55-90 72-143 40-45 58-117 67-175 20-32 41-77 48-118 24Z" fill="#36543c"/>
+  <path d="M1920 0h-682c35 38 92 45 138 25 26 48 87 64 135 36 36 55 105 70 161 36 35 51 97 61 145 25 35 35 69 48 103 32Z" fill="#36543c"/>
+  <path d="M0 39c81 18 107 57 134 109 51-15 86 7 104 47 48-13 88 8 106 40 34-43 27-99-17-121C244 27 138 9 0 4Zm1920 4c-73 29-118 67-146 115-49-17-88 5-109 45-47-10-85 9-108 41-27-45-19-94 29-117 77-88 186-120 334-123Z" fill="#50704c"/>
+  <use href="#forest-sprig" transform="translate(-26 97) rotate(-9) scale(1.35)"/>
+  <use href="#forest-sprig" transform="translate(145 -31) rotate(20) scale(1.1)"/>
+  <use href="#forest-sprig" transform="translate(1948 110) rotate(188) scale(1.35)"/>
+  <use href="#forest-sprig" transform="translate(1818 -23) rotate(161) scale(1.1)"/>
+  <use href="#forest-sprig" transform="translate(68 530) rotate(-30) scale(.75)"/>
+  <use href="#forest-sprig" transform="translate(1878 583) rotate(191) scale(.72)"/>
+
+  <!-- Christmas festoons cross the high branches above the holding title. -->
+  <path d="M210 128Q949 360 1737 127" fill="none" stroke="#687248" stroke-width="4"/>
+  <use href="#forest-lamp" transform="translate(315 156) rotate(15)"/>
+  <use href="#forest-lamp" transform="translate(479 193) rotate(10)"/>
+  <use href="#forest-lamp" transform="translate(645 219) rotate(6)"/>
+  <use href="#forest-lamp" transform="translate(813 234) rotate(3)"/>
+  <use href="#forest-lamp" transform="translate(981 241)"/>
+  <use href="#forest-lamp" transform="translate(1147 232) rotate(-4)"/>
+  <use href="#forest-lamp" transform="translate(1312 214) rotate(-8)"/>
+  <use href="#forest-lamp" transform="translate(1475 186) rotate(-12)"/>
+  <use href="#forest-lamp" transform="translate(1637 151) rotate(-15)"/>
+  <path d="M294 264v101m1330-98v158M593 151v29m720-23v22" fill="none" stroke="#a5814d" stroke-width="3"/>
+  <rect x="277" y="361" width="34" height="18" rx="4" fill="url(#forest-gold)"/>
+  <circle cx="294" cy="434" r="63" fill="url(#forest-bauble)"/>
+  <path d="M238 416q56 32 112 0m-116 23q60 34 120 0m-112 22q56 32 112 0" fill="none" stroke="#dfbd83" stroke-width="3" opacity=".65"/>
+  <rect x="1605" y="421" width="38" height="21" rx="4" fill="url(#forest-gold)"/>
+  <circle cx="1624" cy="503" r="70" fill="url(#forest-gold)"/>
+  <path d="M1624 435v137m-29-128q-24 60 0 119m58-119q24 60 0 119" fill="none" stroke="#f4dda7" stroke-width="3" opacity=".65"/>
+  <use href="#forest-star" fill="#e2bf7f" transform="translate(593 187) rotate(-12) scale(.9)"/>
+  <use href="#forest-star" fill="#e9cb93" transform="translate(1313 186) rotate(13) scale(.8)"/>
+
+  <!-- A burgundy ribbon wraps the foreground tree, with tails off to the side. -->
+  <path d="M87 736q74 27 152-2l11 46q-81 28-174-1Z" fill="#8c4540"/>
+  <path d="M169 760c-67-7-91-48-64-64 26-16 58 25 64 64Zm0 0c67-7 91-48 64-64-26-16-58 25-64 64Z" fill="#a85b4b"/>
+  <path d="m159 758-43 97 35-12 16 24 19-104m-10-7 53 78-32-3-13 26-26-94" fill="#7b3a3c"/>
+  <ellipse cx="169" cy="759" rx="18" ry="14" fill="#bc7860"/>
+
+  <!-- Low picnic and gift stacks keep the centre of the glade unoccupied. -->
+  <path d="M281 935 857 883 1158 1080H142Z" fill="#526342" opacity=".24" transform="translate(8 8)"/>
+  <path d="M281 925 857 873 1158 1080H142Z" fill="url(#forest-picnic-stripe)"/>
+  <path d="m281 925 576-52 289 199" fill="none" stroke="#f5dfaf" stroke-width="6"/>
+  <g transform="rotate(-6 396 1006)">
+    <path d="M318 956v-40a76 76 0 0 1 152 0v40" fill="none" stroke="#987449" stroke-width="13"/>
+    <path d="M316 952v-36a78 78 0 0 1 156 0v36" fill="none" stroke="#dbbb7f" stroke-width="4"/>
+    <path d="M287 952h219l-16 143H304Z" fill="#bb935c"/>
+    <g fill="none" stroke="#8e6e43" stroke-width="2.5" opacity=".65">
+      <path d="M292 976h209m-206 24h204m-200 24h198m-195 24h192m-189 23h186M314 955l10 137m18-137 7 138m23-138 3 138m28-138-2 138m32-138-6 138m36-138-10 137"/>
+    </g>
+    <path d="M285 941q112-20 223 0v25q-111-20-223 0Z" fill="#dec18a"/>
+    <path d="M385 945h25v150h-25Z" fill="#8b4a40"/>
+    <path d="M398 990c-42-7-57-34-37-41 16-6 33 21 37 41Zm0 0c42-7 57-34 37-41-16-6-33 21-37 41Z" fill="#9c5647"/>
+    <ellipse cx="398" cy="990" rx="12" ry="9" fill="#b67557"/>
+  </g>
+  <g transform="rotate(5 1504 1000)">
+    <rect x="1392" y="909" width="223" height="211" rx="6" fill="url(#forest-green)"/>
+    <rect x="1380" y="895" width="247" height="34" rx="5" fill="#6b855c"/>
+    <path d="M1486 895h37v225h-37Z" fill="url(#forest-gold)"/>
+    <path d="M1392 1003h223v29h-223Z" fill="url(#forest-gold)"/>
+    <path d="M1504 896c-66-9-87-44-61-57 24-11 53 23 61 57Zm0 0c66-9 87-44 61-57-24-11-53 23-61 57Z" fill="#d6b375"/>
+    <path d="m1494 894-33 68 28-9 15 19 13-72" fill="#c49652"/>
+    <ellipse cx="1504" cy="895" rx="17" ry="12" fill="#efd198"/>
+  </g>
+  <g transform="rotate(-5 1747 1045)">
+    <rect x="1649" y="972" width="199" height="147" rx="5" fill="url(#forest-red)"/>
+    <rect x="1639" y="959" width="219" height="31" rx="4" fill="#af6753"/>
+    <path d="M1734 959h29v160h-29Z" fill="url(#forest-cream)"/>
+    <path d="M1649 1033h199v25h-199Z" fill="url(#forest-cream)"/>
+    <path d="M1749 960c-48-7-65-35-44-44 18-7 39 20 44 44Zm0 0c48-7 65-35 44-44-18-7-39 20-44 44Z" fill="#efd6a3"/>
+    <ellipse cx="1749" cy="960" rx="13" ry="10" fill="#f8e2b3"/>
+  </g>
+  <g transform="rotate(-4 1205 1066)">
+    <rect x="1119" y="1016" width="179" height="104" rx="5" fill="url(#forest-cream)"/>
+    <rect x="1110" y="1004" width="197" height="27" rx="4" fill="#f5dfb0"/>
+    <path d="M1195 1004h28v116h-28Z" fill="#54724b"/>
+    <path d="M1119 1055h179v23h-179Z" fill="#54724b"/>
+    <path d="M1209 1005c-42-6-57-30-39-38 16-7 35 18 39 38Zm0 0c42-6 57-30 39-38-16-7-35 18-39 38Z" fill="#5e7a50"/>
+    <ellipse cx="1209" cy="1005" rx="12" ry="9" fill="#819160"/>
+  </g>
+  <g transform="translate(774 1019) rotate(6)">
+    <ellipse cy="15" rx="101" ry="27" fill="#f0d6a1"/>
+    <ellipse cy="11" rx="84" ry="19" fill="#c9a56c"/>
+    <use href="#forest-star" fill="#deb375" transform="translate(-35 3) rotate(-12) scale(.8)"/>
+    <use href="#forest-star" fill="#e8c38a" transform="translate(8 8) rotate(18) scale(.75)"/>
+    <use href="#forest-star" fill="#d8a970" transform="translate(43 3) rotate(-8) scale(.65)"/>
+  </g>
+  <g transform="translate(980 1005) rotate(-7)">
+    <path d="M-28-65h55L20 39h-44Z" fill="#e9d3a4"/>
+    <path d="M-30-68h59v17h-59Z" fill="#56734b"/>
+    <path d="M-10-52v83" stroke="#fff0c4" stroke-width="4" opacity=".65"/>
+    <path d="M43-5h44v32a22 22 0 0 1-44 0Zm44 7h8a11 11 0 0 1 0 22h-8" fill="#ead2a1" stroke="#9e8050" stroke-width="2"/>
+  </g>
+
+  <use href="#forest-fern" transform="translate(28 1083) rotate(-24) scale(1.5)"/>
+  <use href="#forest-fern" transform="translate(68 1086) rotate(21) scale(1.25)"/>
+  <use href="#forest-fern" transform="translate(1889 1082) rotate(-88) scale(1.5)"/>
+  <use href="#forest-fern" transform="translate(1825 1086) rotate(-128) scale(1.25)"/>
+  <use href="#forest-star" fill="#ead098" transform="translate(561 850) rotate(-14) scale(.6)"/>
+  <use href="#forest-star" fill="#e9cc93" transform="translate(1311 879) rotate(17) scale(.55)"/>
+  <g fill="#f2ddb0" opacity=".6"><circle cx="681" cy="812" r="4"/><circle cx="1183" cy="840" r="3"/><circle cx="351" cy="827" r="4"/></g>
+</svg>

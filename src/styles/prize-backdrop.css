@@ -1,0 +1,117 @@
+.presentation-app {
+  --prize-focus: 0;
+  --impact-shake-x: 0px;
+  --impact-shake-y: 0px;
+}
+
+/* Shake foreground and room in screen pixels while retaining canvas fitting. */
+.presentation-app.risk-it-background > :is(.stage, .prize-backdrop, .hint) {
+  translate: var(--impact-shake-x) var(--impact-shake-y);
+}
+
+/* A little overscan keeps the screen covered at the peak of the impact. */
+.presentation-app.risk-it-background > .prize-backdrop-image {
+  inset: -8px;
+}
+
+/* Dim the viewport artwork below the lights and audience canvas. */
+.prize-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  background: #000;
+  opacity: calc(var(--prize-focus) * 0.72);
+  pointer-events: none;
+}
+
+/* Keep the selected artwork at full brightness on the featured prize slides. */
+.prize-backdrop-image {
+  background-image: var(--prize-backdrop-image);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 1;
+}
+
+/* Dim only the room; decision and outcome artwork stay on the stage above it. */
+.presentation-app:is(.vault-decision-background, .take-it-background, .risk-it-background) > .prize-backdrop-image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 42%);
+}
+
+@media (max-width: 800px) {
+  .prize-backdrop-image {
+    background-image: var(--prize-backdrop-mobile-image, var(--prize-backdrop-image));
+  }
+  .john-christmas-background > .prize-backdrop-image {
+    background-size: 100% 120%;
+    background-position: center bottom;
+  }
+  .vault-decision-background > .prize-backdrop-image {
+    background-position: 73% center;
+  }
+}
+
+.presentation-app.grand-prize-background > .stage {
+  --ink: #fff;
+  --muted: #f3f0eb;
+  --sky: #fff;
+}
+
+.presentation-app.john-christmas-background > .stage {
+  --ink: #352008;
+  --muted: #59412d;
+  --sky: #6b3215;
+}
+
+/* One GSAP progress value keeps the shade and text fade in step. */
+.presentation-app > .stage {
+  --ink: color-mix(in srgb, #2d2016, #fff calc(var(--prize-focus) * 100%));
+  --muted: color-mix(in srgb, #59412d, #f3f0eb calc(var(--prize-focus) * 100%));
+  --sky: color-mix(in srgb, #6b3215, #fff calc(var(--prize-focus) * 100%));
+  z-index: 5;
+  color: var(--ink);
+}
+
+.presentation-app .prize-round .accent {
+  color: color-mix(in srgb, var(--prize-accent), #fff calc(var(--prize-focus) * 100%));
+}
+
+.presentation-app .winner-entry-status.is-invalid {
+  color: color-mix(in srgb, #79321f, #ffb4a4 calc(var(--prize-focus) * 100%));
+}
+
+.presentation-app > .hint {
+  z-index: 5;
+  color: color-mix(in srgb, #59412d, #f3f0eb calc(var(--prize-focus) * 100%));
+}
+
+.presentation-app > .holding-screen {
+  z-index: 6;
+}
+
+/* Fast 7 originals and redraws retain the curtain scene beneath winner reveals. */
+.presentation-app.fast-seven-prize-background > .stage {
+  --ink: #352008;
+  --muted: #59412d;
+  --sky: #6b3215;
+}
+
+.fast-seven-prize-background > .winner-backdrop {
+  background: transparent;
+}
+
+/* Dim the curtain scene while keeping the foreground portrait at full brightness. */
+.fast-seven-prize-background .winner-backdrop-photo {
+  display: none;
+}
+
+.fast-seven-prize-background .winner-backdrop-shade {
+  background: rgb(0 0 0 / 65%);
+}
+
+.fast-seven-prize-background .winner-entry-status.is-invalid {
+  color: #79321f;
+}

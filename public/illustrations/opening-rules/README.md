@@ -1,0 +1,29 @@
+# Opening rules and prize introduction artwork
+
+The final anticipation slide uses [finale-matt-reindeer-formal-v3.png](finale-matt-reindeer-formal-v3.png), a 1536 × 1024 transparent illustration of Matt presenting in a navy three-piece suit beside a mature, broad-shouldered stag wearing a black tuxedo with emerald satin lapels and holding a gold horseshoe. Matt's facial proportions, beard and round glasses follow the user-supplied portrait, while the stag has a stronger muzzle and a composed expression. Both appear together in one foreground PNG; the emerald AV-stage background and live “THIS IS THE BIG ONE” heading remain separate. Generated with the built-in imagegen tool on 2026-12-03, retaining native RGBA pixels and alpha. [Exact likeness edit prompt](finale-matt-reindeer-formal-v3-prompt.txt). The [earlier formal version](finale-matt-reindeer-formal-v2.png), [casual version](finale-matt-reindeer-big-one.png) and their prompts remain as unused source history. The real reference portrait is not included in public assets.
+
+The first “Under the Christmas Tree” introduction uses [john-giveaway-offering-present.png](john-giveaway-offering-present.png), a 1536 × 1024 transparent illustration of Santa John offering a wrapped gift beside a filled velvet sack and unopened presents. The existing Christmas tree is layered behind it on the fireplace background. His likeness, glasses, Santa jacket, normal clothes and painted style follow the Sony artwork; no television or product branding appears in this gift scene. The later John giveaway reveal uses the Sony BRAVIA illustration and prize tag.
+
+[john-giveaway-reaching-sack.png](john-giveaway-reaching-sack.png) is a matching 1536 × 1024 alternate pose retained for reuse. Both were generated with the built-in imagegen tool on 2026-12-03. Their native RGBA pixels and alpha are preserved. The live introduction displays one John, using the offering pose. [Exact prompts and reference](john-giveaway-generation-prompts.txt).
+
+Seven separate transparent PNG assets were created on 2026-12-02 with the built-in `image_gen` tool after approval of the introduction concepts. They match the existing welcome screen's realistic festive style: emerald satin, thin gold edging, metallic bows, fine gift-wrap textures, and warm brass against the presentation's orange background. They contain no snow, frost, snowy scenery, or cold-weather setting.
+
+The seven cutout originals keep their native pixels and alpha transparency. These files are individual cutouts, not flattened screenshots or full-screen slide backgrounds. `src/data/openingRulesArtwork.js` supplies the native dimensions and `[left, top, width, height]` crop metadata. `OpeningIllustration.jsx` clips empty margins in CSS while leaving the PNG files unchanged.
+
+The gallery also uses [festive-christmas-card.png](festive-christmas-card.png), a separate opaque 1672 × 941 greeting-card image created with built-in imagegen on 2026-12-02. It matches the prize cards' dark green, gold and ivory styling and reads “Merry Christmas”. The same image fills both decorative spaces beside the central $450 card, in matching frames; it is not an additional prize. The PNG is used at its native aspect ratio. [Exact generation prompt](festive-christmas-card-prompt.txt).
+
+| File | Native pixels | CSS crop | Purpose |
+| --- | --- | --- | --- |
+| [emerald-ribbon.png](emerald-ribbon.png) | 2172 × 724 | `[22, 188, 2125, 366]` | Blank emerald satin title ribbon with gold trim; headings are live text |
+| [lottery-cage.png](lottery-cage.png) | 1254 × 1254 | `[34, 14, 1198, 1175]` | Brass lottery cage and numbered ball for the Fast 7 rule |
+| [brass-stopwatch.png](brass-stopwatch.png) | 1265 × 1244 | `[172, 5, 893, 1181]` | Realistic stopwatch for the 30-second decision rule |
+| [redraw-gift.png](redraw-gift.png) | 1302 × 1208 | `[188, 43, 976, 1126]` | Wrapped gift and looping redraw arrows |
+| [john-gifts.png](john-gifts.png) | 1254 × 1254 | `[62, 75, 1129, 1098]` | Premium wrapped gift cluster for John's prizes and corner accents |
+| [mystery-gift.png](mystery-gift.png) | 1484 × 1060 | `[39, 33, 1403, 980]` | Closed gift with a question-mark tag, concealing the grand-prize item and amount |
+| [john-full-tree-gifts.png](john-full-tree-gifts.png) | 1024 × 1536 | `[20, 10, 977, 1491]` | Full Christmas tree from gold star to base, with three gifts underneath, displayed as a smaller portrait illustration |
+
+The original prompts are recorded in [generation-prompts.txt](generation-prompts.txt). The active full-tree artwork was edited with the built-in imagegen tool using [john-full-tree-generation-prompt.txt](john-full-tree-generation-prompt.txt), preserving the earlier gifts' materials and colours. The earlier wide branch composition and its [prompt](john-tree-generation-prompt.txt) remain as unused source history. The portrait's native alpha is preserved; CSS limits the visible height to 920px on the presentation canvas and 280px on mobile so the complete tree fits. Generation is an authoring step, not a production dependency. The app preloads the active files during the welcome screen.
+
+The opening order is **Welcome → How to play → The Fast 7 → John's prizes → The Grand Prize introduction**. The seven enlarged prize cards reuse the existing images from `public/prizes/`; no replacement prize imagery was generated for the gallery. `src/styles/opening-slides.css` composes these assets with live headings, rules, labels, values, and presence instructions. The native background gradient and live type remain sharp on the shared 3840 × 2160 canvas, without stretching a low-resolution slide preview over the display.
+
+Only the opening section has been updated at this stage. Its displayed rules include the runsheet's timeout forfeiture warning; the later timer and decision model still require operator confirmation at zero. Automatic forfeiture and the other later-event rule changes remain separate work.

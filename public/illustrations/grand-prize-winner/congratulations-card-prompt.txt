@@ -1,0 +1,8 @@
+Built-in imagegen. Mode: reference-based generation.
+
+Use case: precise-object-edit.
+Asset type: separate flat landscape Congratulations keepsake card for the Grand Prize winner slide.
+Input image 1 is the approved full slide concept. Use the bottom-right burgundy Congratulations card as the precise design/style reference.
+Primary request: recreate ONLY that card, straight-on and perfectly rectangular, filling a landscape 1672:941 canvas edge to edge. Rich deep burgundy velvet interior with a soft darker vignette, delicate polished gold double-line border with elegant small decorative flourishes in all four corners. The only text, centred in generous clear space, is exactly "Congratulations!" in large flowing cream-gold cursive with a graceful thin gold swash underline.
+Composition: flat frontal card, no rotation, no perspective; edge-to-edge artwork, slim gold rim, no external tabletop, no background outside the card. Rich dimensional warm metallic surface style matching the approved concept.
+Constraints: spell Congratulations! exactly, no extra words or logos or confetti, no prize illustration, no people, no WINNER letters, no balloons. Preserve clean and legible cursive. Full opaque image.

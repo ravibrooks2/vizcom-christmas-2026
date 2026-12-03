@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="harbour-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ce8062"/><stop offset=".55" stop-color="#edb47b"/><stop offset="1" stop-color="#f7dda5"/>
+    </linearGradient>
+    <radialGradient id="sunset-glow">
+      <stop stop-color="#ffeac0" stop-opacity=".7"/><stop offset="1" stop-color="#ffe4aa" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="harbour-water" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#c4b181"/><stop offset=".42" stop-color="#9ca17b"/><stop offset="1" stop-color="#5f7c65"/>
+    </linearGradient>
+    <linearGradient id="sunset-reflection" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#f7db9d" stop-opacity=".65"/><stop offset=".55" stop-color="#ebcc90" stop-opacity=".25"/><stop offset="1" stop-color="#ebcc90" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cream-sail" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f9e9bf"/><stop offset="1" stop-color="#ddc28b"/>
+    </linearGradient>
+    <linearGradient id="burgundy-hull" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#a85a4f"/><stop offset="1" stop-color="#71383b"/>
+    </linearGradient>
+    <linearGradient id="evergreen-hull" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#56745a"/><stop offset="1" stop-color="#2d5140"/>
+    </linearGradient>
+    <linearGradient id="gold-ribbon" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#b78949"/><stop offset=".47" stop-color="#f1d49a"/><stop offset="1" stop-color="#cc9e5a"/>
+    </linearGradient>
+    <linearGradient id="jetty-timber" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#d4b17a"/><stop offset="1" stop-color="#9e784b"/>
+    </linearGradient>
+    <radialGradient id="ruby-bauble" cx=".3" cy=".25" r=".8">
+      <stop stop-color="#b86b58"/><stop offset=".55" stop-color="#914840"/><stop offset="1" stop-color="#633037"/>
+    </radialGradient>
+    <g id="harbour-light">
+      <path d="M-5-5h10v8H-5Z" fill="#5c6748"/><ellipse cy="11" rx="6" ry="9" fill="#ffedbc"/>
+      <ellipse cx="-2" cy="8" rx="2" ry="4" fill="#fff8df" opacity=".7"/>
+    </g>
+    <g id="harbour-star"><path d="m0-23 6 16 18 1L10 5l4 18L0 12l-14 11 4-18-14-11 18-1Z"/></g>
+    <g id="fir-sprig">
+      <path d="M0 0Q85-9 180 0" fill="none" stroke="#39563e" stroke-width="4" stroke-linecap="round"/>
+      <g fill="#36553e">
+        <path d="m15-2 26-28-10 27Zm22-2 28-34-10 33Zm23-2 29-35-10 35Zm25 0 30-35-10 35Zm25 0 29-31-10 32Zm25 2 28-25-10 27Z"/>
+        <path d="m15-2 26 25-10-26Zm22-2 28 30-10-31Zm23-2 29 34-10-34Zm25 0 30 34-10-34Zm25 0 29 32-10-31Zm25 2 28 27-10-25Z"/>
+      </g>
+      <path d="m39-4 21-24m3 23 20-24m5 24 21-24m4 25 20-22m-94 22 21 23m3-24 20 25m5-25 21 25m4-24 20 24" fill="none" stroke="#819164" stroke-width="1.6" opacity=".5"/>
+    </g>
+  </defs>
+
+  <path d="M0 0h1920v1080H0Z" fill="url(#harbour-sky)"/>
+  <ellipse cx="963" cy="156" rx="650" ry="360" fill="url(#sunset-glow)"/>
+  <circle cx="962" cy="145" r="88" fill="#f8dda2"/>
+
+  <!-- Quiet, distant working-harbour silhouettes suggest the west coast. -->
+  <g fill="#987b60" opacity=".5">
+    <path d="M0 255h417v17H0Zm1504-3h416v21h-416Z"/>
+    <path d="M43 254v-40l49-26 53 26v40Zm122 0v-47l58-24 60 24v47Zm137 0v-31l43-24 54 24v31Zm1237-2v-46l66-24 64 24v46Zm145 0v-50l66-25 67 25v50Zm142 0v-37l53-23 56 23v37Z"/>
+  </g>
+  <g fill="none" stroke="#8b745b" stroke-width="7" opacity=".5" stroke-linejoin="round">
+    <path d="M91 253 121 126h62l31 127M107 176h92M123 130 323 85v17l-141 52M291 101v74m-9 0h18M121 126 107 73m-5 0h47"/>
+    <path d="M1762 251V115h30v136M1775 119l-198 27v14l198-13 102-31M1595 153v67m-9 0h18M1792 115l75-35"/>
+  </g>
+  <g fill="#ac9170" opacity=".5">
+    <path d="m575 252 52-16 76 5 20 11Z"/>
+    <path d="m1295 252 65-19 89 10 19 9Z"/>
+  </g>
+  <path d="M0 274q368-7 707 0t656-1q289-7 557 1v806H0Z" fill="url(#harbour-water)"/>
+  <path d="M920 278h83l186 700H736Z" fill="url(#sunset-reflection)"/>
+  <path d="M0 278h1920" stroke="#f3d8a0" stroke-width="4" opacity=".5"/>
+  <g fill="none" stroke="#e9d6a1" stroke-linecap="round" opacity=".22">
+    <path d="M43 359h275m1254 16h249M104 447h259m1224 13h221M47 562h214m1407-34h192" stroke-width="3"/>
+    <path d="M526 800h227m408-26h206M419 899h202m491-54h258M718 967h196" stroke-width="4"/>
+  </g>
+  <g fill="none" stroke="#e9d6a1" stroke-width="3" opacity=".16">
+    <path d="M905 313h119m-130 24h140m-161 33h181m-198 38h215m-232 39h248m-266 43h285m-309 50h329m-349 52h368"/>
+  </g>
+
+  <!-- A festive little sailboat remains entirely to the left of the title. -->
+  <g>
+    <path d="M244 294v415" fill="none" stroke="#70644b" stroke-width="7" stroke-linecap="round"/>
+    <path d="M231 329 88 635h143Z" fill="url(#cream-sail)"/>
+    <path d="m256 364 127 271H256Z" fill="#eed4a0"/>
+    <path d="m231 329-18 288H108m148-253 17 253h93" fill="none" stroke="#c4a16b" stroke-width="2" opacity=".65"/>
+    <path d="M244 306 63 686m181-380 173 380" fill="none" stroke="#947e53" stroke-width="2"/>
+    <path d="m245 307 49 10-49 19Z" fill="#8c4541"/>
+    <path d="M94 624q142 87 293-1" fill="none" stroke="#5c6949" stroke-width="3"/>
+    <use href="#harbour-light" transform="translate(119 636) rotate(16)"/>
+    <use href="#harbour-light" transform="translate(172 653) rotate(10)"/>
+    <use href="#harbour-light" transform="translate(233 659)"/>
+    <use href="#harbour-light" transform="translate(294 654) rotate(-10)"/>
+    <use href="#harbour-light" transform="translate(351 637) rotate(-16)"/>
+    <path d="M61 685h364l-31 66q-156 47-301-3Z" fill="url(#burgundy-hull)"/>
+    <path d="M55 679h376l-8 20H63Z" fill="#ebd0a0"/>
+    <path d="M96 729q149 36 300-1" fill="none" stroke="#d2936c" stroke-width="4" opacity=".6"/>
+    <path d="m63 689 23 42m331-42-21 42" fill="none" stroke="#dfbe86" stroke-width="3"/>
+    <path d="M144 666v16m74-8v17m77-25v19" fill="none" stroke="#a18d5c" stroke-width="2"/>
+    <circle cx="144" cy="679" r="12" fill="#dab57a"/><circle cx="218" cy="688" r="12" fill="#a9574a"/><circle cx="295" cy="679" r="12" fill="#45664b"/>
+    <path d="M352 548 321 600h13l-31 41h98l-31-41h13Z" fill="#36573e"/>
+    <path d="M349 640h7v39h-7Z" fill="#896a43"/>
+    <use href="#harbour-star" fill="#f2d292" transform="translate(352 544) scale(.52)"/>
+    <g fill="#ddb575"><circle cx="347" cy="587" r="4"/><circle cx="365" cy="613" r="4"/><circle cx="332" cy="626" r="4"/></g>
+    <path d="M74 789h302m-266 22h209" fill="none" stroke="#c9c39a" stroke-width="4" opacity=".4"/>
+  </g>
+
+  <!-- A Christmas launch and its small tree sit along the other edge. -->
+  <g>
+    <path d="M1709 493v212" fill="none" stroke="#6d674b" stroke-width="5"/>
+    <path d="M1541 594q164 64 330 0" fill="none" stroke="#576747" stroke-width="3"/>
+    <use href="#harbour-light" transform="translate(1558 597) rotate(14)"/>
+    <use href="#harbour-light" transform="translate(1611 611) rotate(8)"/>
+    <use href="#harbour-light" transform="translate(1672 621) rotate(3)"/>
+    <use href="#harbour-light" transform="translate(1735 621) rotate(-3)"/>
+    <use href="#harbour-light" transform="translate(1795 612) rotate(-8)"/>
+    <use href="#harbour-light" transform="translate(1850 597) rotate(-14)"/>
+    <path d="m1710 496 40 10-40 15Z" fill="#b06b52"/>
+    <rect x="1585" y="624" width="185" height="91" rx="7" fill="#edd3a0"/>
+    <path d="M1569 612h216v21h-216Z" fill="#8d4840"/>
+    <rect x="1605" y="643" width="55" height="39" rx="4" fill="#57735a"/>
+    <rect x="1671" y="643" width="77" height="39" rx="4" fill="#57735a"/>
+    <path d="M1633 643v39m72-39v39" stroke="#cdb07b" stroke-width="3"/>
+    <path d="M1502 711h391l-43 71q-171 42-311-12Z" fill="url(#evergreen-hull)"/>
+    <path d="M1496 701h401l-8 23h-382Z" fill="#e9d09c"/>
+    <path d="M1546 758q145 35 296 7" fill="none" stroke="#a1ad7b" stroke-width="4" opacity=".55"/>
+    <g fill="#dcc28e"><circle cx="1576" cy="745" r="10"/><circle cx="1648" cy="755" r="10"/><circle cx="1722" cy="760" r="10"/><circle cx="1795" cy="756" r="10"/></g>
+    <path d="M1821 526 1786 582h15l-37 47h18l-30 41h139l-30-41h18l-37-47h14Z" fill="#36583f"/>
+    <path d="M1817 670h8v32h-8Z" fill="#8a6b45"/>
+    <use href="#harbour-star" fill="#f1d094" transform="translate(1821 520) scale(.58)"/>
+    <path d="M1797 588q24 15 48-1m-65 39q41 22 83 1" fill="none" stroke="#d6b875" stroke-width="3"/>
+    <g fill="#a95145"><circle cx="1812" cy="573" r="6"/><circle cx="1833" cy="611" r="6"/><circle cx="1793" cy="645" r="6"/></g>
+    <path d="M1519 837h337m-297 25h249" fill="none" stroke="#c5c29a" stroke-width="4" opacity=".4"/>
+  </g>
+
+  <!-- Subtle upper-corner decorations keep the central water open. -->
+  <use href="#fir-sprig" transform="translate(-15 20) rotate(21) scale(1.9)"/>
+  <use href="#fir-sprig" transform="translate(1935 24) rotate(160) scale(1.9)"/>
+  <path d="M183 49v72m1567-65v61" fill="none" stroke="#a27b4a" stroke-width="3"/>
+  <rect x="171" y="117" width="24" height="13" rx="3" fill="#c59a58"/>
+  <circle cx="183" cy="170" r="45" fill="url(#ruby-bauble)"/>
+  <path d="M142 159q41 24 82 0m-82 18q41 24 82 0" fill="none" stroke="#d7b681" stroke-width="3" opacity=".7"/>
+  <rect x="1736" y="113" width="28" height="14" rx="3" fill="#c59a58"/>
+  <circle cx="1750" cy="169" r="48" fill="url(#gold-ribbon)"/>
+  <path d="M1750 126v87m-18-80q-12 35 0 72m36-72q12 35 0 72" fill="none" stroke="#f4dca7" stroke-width="2" opacity=".7"/>
+  <use href="#harbour-star" fill="#f6dfb1" transform="translate(425 175) rotate(-12) scale(.75)"/>
+  <use href="#harbour-star" fill="#edd09b" transform="translate(1510 139) rotate(15) scale(.65)"/>
+
+  <!-- Mooring lines lead to a timber jetty and a stack of wrapped parcels. -->
+  <path d="M1514 716q-99 74-144 180" fill="none" stroke="#d8c18b" stroke-width="5"/>
+  <path d="M90 750q-54 77 6 169" fill="none" stroke="#c7b27a" stroke-width="4"/>
+  <g transform="translate(96 941) rotate(10)">
+    <path d="M0-47v-28" stroke="#907747" stroke-width="4"/>
+    <ellipse cy="8" rx="49" ry="54" fill="#9d5145"/>
+    <path d="M-47-6h94v24h-94Z" fill="#ead09c"/>
+    <path d="M-36-26q34-27 65-3" fill="none" stroke="#c48661" stroke-width="3" opacity=".7"/>
+    <path d="M-59 79H65" stroke="#b7ba8e" stroke-width="3" opacity=".4"/>
+  </g>
+  <path d="M1090 928 1920 842v238h-830Z" fill="url(#jetty-timber)"/>
+  <path d="M1090 928 1920 842v22l-830 89Z" fill="#e0c28a"/>
+  <g fill="none" stroke="#947144" stroke-width="3" opacity=".65">
+    <path d="m1110 976 810-86m-810 135 810-83m-810 134 810-79M1191 919v161m131-175v175m132-188v188m132-202v202m132-215v215m132-229v229"/>
+  </g>
+  <path d="M1090 1066h830v14h-830Z" fill="#7c6544" opacity=".4"/>
+  <path d="M1205 863h47v203h-47Z" fill="#546148"/>
+  <ellipse cx="1228" cy="863" rx="24" ry="10" fill="#83906a"/>
+  <path d="M1212 888h33m-33 10h33m-33 10h33" fill="none" stroke="#c4aa74" stroke-width="5"/>
+  <path d="M1228 900q-50 15-62 48t46 42c73 12 122-3 117-22-5-21-80-25-116-8-35 16-22 40 18 44" fill="none" stroke="#d8bc84" stroke-width="6" stroke-linecap="round"/>
+
+  <g transform="rotate(5 1576 985)">
+    <rect x="1471" y="884" width="212" height="227" rx="6" fill="url(#burgundy-hull)"/>
+    <rect x="1459" y="871" width="236" height="35" rx="5" fill="#b06a55"/>
+    <path d="M1560 871h37v240h-37Z" fill="url(#gold-ribbon)"/>
+    <path d="M1471 979h212v31h-212Z" fill="url(#gold-ribbon)"/>
+    <path d="M1578 873c-68-8-89-45-62-58 24-11 54 24 62 58Zm0 0c68-8 89-45 62-58-24-11-54 24-62 58Z" fill="#dfbb79"/>
+    <path d="m1568 871-29 56 25-6 14 18 12-62" fill="#c79650"/>
+    <ellipse cx="1578" cy="872" rx="16" ry="12" fill="#f0d294"/>
+  </g>
+  <g transform="rotate(-4 1768 1030)">
+    <rect x="1688" y="973" width="178" height="139" rx="5" fill="#ead2a1"/>
+    <rect x="1678" y="961" width="198" height="29" rx="4" fill="#f3dfb6"/>
+    <path d="M1760 961h29v151h-29Z" fill="#46684c"/>
+    <path d="M1688 1030h178v25h-178Z" fill="#46684c"/>
+    <path d="M1775 962c-47-7-64-34-44-43 18-8 39 20 44 43Zm0 0c47-7 64-34 44-43-18-8-39 20-44 43Z" fill="#52734f"/>
+    <ellipse cx="1775" cy="962" rx="13" ry="10" fill="#718458"/>
+  </g>
+  <g transform="rotate(-5 1376 1055)">
+    <rect x="1293" y="1003" width="174" height="111" rx="5" fill="url(#evergreen-hull)"/>
+    <rect x="1284" y="991" width="192" height="27" rx="4" fill="#65805d"/>
+    <path d="M1364 991h29v123h-29Z" fill="url(#gold-ribbon)"/>
+    <path d="M1293 1040h174v24h-174Z" fill="url(#gold-ribbon)"/>
+    <path d="M1379 992c-43-7-60-33-40-41 17-8 35 20 40 41Zm0 0c43-7 60-33 40-41-17-8-35 20-40 41Z" fill="#e2c181"/>
+    <ellipse cx="1379" cy="992" rx="12" ry="9" fill="#efcf92"/>
+  </g>
+  <use href="#fir-sprig" transform="translate(1659 1080) rotate(-25) scale(1.2)"/>
+  <use href="#fir-sprig" transform="translate(1922 1042) rotate(-164) scale(1.15)"/>
+  <use href="#harbour-star" fill="#e8c98e" transform="translate(1093 861) rotate(-14) scale(.6)"/>
+  <use href="#harbour-star" fill="#edd19d" transform="translate(493 911) rotate(11) scale(.65)"/>
+  <g fill="#ecd9ae" opacity=".65"><circle cx="1370" cy="797" r="4"/><circle cx="590" cy="839" r="3"/><circle cx="424" cy="858" r="4"/></g>
+</svg>

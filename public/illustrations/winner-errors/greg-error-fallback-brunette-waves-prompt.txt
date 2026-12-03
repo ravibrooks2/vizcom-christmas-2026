@@ -1,0 +1,10 @@
+Built-in imagegen supporting edit; blank speech bubble for live guard/fallback error wording.
+
+Use case: precise-object-edit.
+Asset type: transparent PNG supporting live error speech text in an existing Christmas lucky-draw app.
+Input image 1: EDIT TARGET. Preserve it exactly except the lettering inside the speech bubble.
+Primary request: REMOVE ALL LETTERING from INSIDE the single speech bubble and fill those letter shapes seamlessly with the surrounding ivory parchment texture, leaving a completely EMPTY speech bubble.
+Invariants: keep the exact same character identity, angry open-mouth shouting expression, brunette feathered shoulder-length wavy hairstyle, white collared button-up shirt, full waist-up torso, BOTH COMPLETE SHOULDERS and both arms, hands-on-hips pose, sizes, positions, crop, lighting, painted illustration style, bubble shape and tail, burgundy inner rim and antique-gold outer rim. Keep the canvas the same landscape proportions and the bubble in the exact same position. Do not shrink the bubble. Do not zoom, shift the figure, crop either shoulder, change his face, add hair or add another character.
+Text: NONE ANYWHERE. The bubble must be entirely blank. Remove ENTER A NUMBER FROM 01 TO 65 and every other letter or number. No placeholder words or symbols.
+Background: preserve genuine transparent alpha outside character and speech bubble and through gaps beside arms and hair. No solid background, gradient, vignette or fog. Preserve fine hair edges.
+

@@ -1,0 +1,7 @@
+Built-in imagegen.
+
+Use case: background-extraction.
+Asset type: transparent gold foil balloon WINNER heading for presentation.
+Input image: reference for exact all-gold WINNER letters style.
+Primary request: isolate and recreate ONLY the single word "WINNER" in the same luxurious all-gold inflated foil balloon letters as the reference. Exact spelling W I N N E R, one row, joyful slight uneven character angles, authentic balloon seams, small foil crinkles, warm gold highlights, sculpted volume. Gold only; no red, blue, orange or white letters.
+A tightly composed, very wide horizontal cutout, width about 3.4 times height, generously padded by a small transparent margin so no letter or highlight gets cut off. Genuine transparent background including letter holes. No floor, no shadow backdrop, no curtains, no starbursts, no strings, no other objects. NO 'GRAND PRIZE' and no other text. Full word visible and completely within canvas.

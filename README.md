@@ -1,0 +1,230 @@
+# Vizcom Christmas Lucky Draw
+
+A Vite + React presentation for the 2026 Vizcom Christmas draw and **The Fast 7 — Risk It or Take It**. Includes a combined Fast 7 game introduction and how-to-play slide, prize gallery, early $1,500 Crown Perth Grand Prize reveal, manual drawn-number entry, automatic 30-second decisions, immediate redraws, a grand finale, final results, and two holding slideshows. Prize artwork is loaded from `public/prizes/`.
+
+## Run locally
+
+```sh
+pnpm install
+pnpm dev
+```
+
+Use the URL printed by Vite. Keep the same port and browser profile during an event so saved winners remain available.
+
+```sh
+pnpm lint          # ESLint, including React hook rules
+pnpm test          # Draw flow and finale business rules
+pnpm build         # Production output in dist/
+pnpm preview       # Preview the production build
+pnpm photos:refresh # Regenerate photo settings after adding images
+```
+
+## Project structure
+
+```text
+public/
+  favicon.svg
+  prizes/                  Prize cards: prize-1.png through prize-7.png and grand-prize.png
+  photos/                  Original illustrations and event photos
+scripts/
+  build-game-instruction-cards.py  Build the A5 table card and 30-card A4 print pack
+  refresh-photos.mjs        Generate slideshow and numbered portrait settings
+src/
+  app/
+    App.jsx                Compose the current slide, winner entry, and holding screen
+  components/
+    PrizeIcon.jsx          Lucide icon mapping
+    PrizeImage.jsx         Base-aware prize artwork with accessible name and value
+    PrizeDetails.jsx       Shared prize label, title, and value
+    Reveal.jsx             Shared progressive reveal
+    SlideText.jsx          Shared intro, single-line heading, and caption
+    ChristmasCorners.jsx   Separate corner decorations and string-light layers
+    PrizeBackdrop.jsx      Plain black viewport shade while prize artwork is visible
+    WinnerPortrait.jsx     Portrait with image fallbacks
+    WinnerPhotoFrame.jsx   Balloon Celebration artwork around the winner photo
+    WinnerBackdrop.jsx     Dimmed, full-viewport winner portrait
+    WinnerSparks.jsx       Centered GSAP spark celebration behind revealed winners
+  data/
+    contestants.js         Editable numbered contestant roster
+    prizes.js              Prize copy, amounts, themes, and icons
+    slides.js              Slide order and introductory copy
+    presentationCopy.js    Shared redraw and finale-offer wording
+    gameShowCopy.js        Game title, slide rules, and approved printed table-card copy
+    photos.js              Base-aware image settings
+    grandPrizeArtwork.js   Native title dimensions and transparent crop metadata
+    openingRulesArtwork.js Native satin ribbon and realistic opening-rule PNG metadata
+    summerDrawArtwork.js   Native summer PNG dimensions and transparent crop metadata
+  lib/
+    formatCurrency.js      Shared AUD formatting
+  features/
+    draw/
+      components/          Intro, prize, and winner-entry UI
+      hooks/               Storage, keyboard controls, and slide measurements
+      model/               Pure draw reducer, validation, and navigation hints
+    finale/
+      components/          Game title, rules, gallery, decisions, outcomes, contenders, and finale
+      hooks/               Active-time decision clock and card decoration motion
+      model/               Decisions, locking, eligibility, replacements, and saved state
+    holding/
+      components/          Holding screen
+      hooks/               Preloaded photo crossfade and timer cleanup
+  styles/
+    index.css              Stylesheet import order
+    tokens.css             Shared colors
+    typography.css         Shared audience text sizes, fonts, and line heights
+    base.css               Reset, background, and app layout
+    presentation.css       Slide typography, prize layouts, and reveals
+    prize-cards.css        Shared desktop prize and image card dimensions
+    finale.css             Choice board and finale layouts
+    grand-prize-offer.css  Layered grand-prize title, artwork, and diamond glints
+    opening-slides.css     Satin ribbon rules, Fast 7 gallery, and early Grand Prize reveal
+    summer-slides.css      Summer artwork, rules, gallery, and timed decision layouts
+    holding.css            Holding screen and crossfades
+    winner-entry.css       Large inline winner number and validation feedback
+    winner-backdrop.css    Dark portrait background and readable winner text
+    winner-sparks.css      Stationary spark origin and particle styling
+    responsive.css         Viewport and reduced-motion overrides
+  main.jsx                 React entry point
+tests/                     Node's built-in test runner; no test framework needed
+```
+
+Components render UI from props. Draw rules live in pure model modules, and browser effects live in hooks. The app shell chooses the slide; it does not contain prize copy or eligibility rules.
+
+## Event sequence
+
+Immediately after the Grand Prize contenders and before the Grand Prize reveal, **THIS IS THE BIG ONE** builds anticipation with new painted poses of Matt in a tailored navy three-piece suit and the reindeer in a black tuxedo with emerald lapels holding a gold horseshoe. The headline fades in first, then both characters fade in together. The emerald AV-stage background has warm gold spotlights; no prize or caption appears on this slide. One manual Next opens the existing Grand Prize reveal. Holding mode and hidden tabs pause the entrance; reduced motion shows the finished composition immediately. The new transparent foreground and exact built-in imagegen prompt are saved in `public/illustrations/opening-rules/`.
+
+The first John introduction, “UNDER THE CHRISTMAS TREE”, shows Santa John offering a wrapped present beside a velvet gift sack, unopened gifts and the tree. The later “JOHN’S CHRISTMAS GIVEAWAYS” slide follows the thank-you teaser and reveals John with the Sony BRAVIA television and its prize tag. Both use the same fireplace background and shared ribbon entrance, retain their slide IDs and order, and wait for one manual Next. Both transparent John gift poses and their exact built-in imagegen prompts are retained in `public/illustrations/opening-rules/`.
+
+The Fast 7 game/rules, Fast 7 prize gallery, Under the Christmas Tree, early Grand Prize introduction, Grand Prize contenders and John's Christmas Giveaways share a GSAP ribbon entrance. The ribbon fades in at the centre of the viewport over 0.65 seconds, holds for 0.35 seconds, then moves and shrinks to its usual header position over 0.85 seconds. Only after it docks does the body appear: the gallery runs its original stagger and coffee-machine sway, while the other bodies and any header subtitle fade in over 0.65 seconds. Artwork dimensions and final layout remain unchanged. Holding mode and hidden tabs pause the same sequence; resizing refits its current phase, reduced motion shows the completed slide immediately, and navigation cancels the entrance cleanly. These slides still require only one manual advance.
+
+1. The existing welcome screen remains first; the Rocky video is played separately outside this presentation.
+2. **The Fast 7 — Risk It or Take It** combines the game introduction and how to play on one complete illustrated slide: a 30-second instruction, TAKE IT / RISK IT choices, and the timeout forfeiture and immediate-redraw warning. The draw rules and approved printed table cards are unchanged.
+3. **The Fast 7** gallery shares the combined introduction’s full-screen burgundy-red curtains. Prizes 1–3 sit across the top and 4–6 across the bottom, with the $450 coffee-machine card centred between them. The six $250 cards are 10% smaller; the coffee-machine card retains its size. Tighter columns and the outer pairs drawn toward the centre close the spacing around the featured card. All seven prize images retain their original proportions below the fixed ribbon. Prize cards rise and settle in a short GSAP stagger, with the coffee machine arriving last. Once every card has landed, only the $450 coffee-machine card sways slowly by ±1.5 degrees, easing into motion from its upright position. The six $250 cards remain still after their entrance. Holding mode and hidden tabs pause both the entrance and sway; reduced-motion preferences show the prizes immediately and keep them still.
+4. **John's prizes** gets a separate Under the Christmas Tree announcement with its tree-and-gifts artwork. These prizes are separate from the Fast 7 and do not grant Grand Prize entry.
+5. **The Grand Prize** reveals the actual **$1,500 Crown Perth Gift Card** at the start, with the end-of-night draw and must-be-present reminder.
+6. **Let’s begin** is a complete, manually advanced transition immediately before the first Amazon draw. The manager holds a microphone toward an AV reindeer in a black Vizcom polo, with the caption “MAY THE ODDS BE FESTIVE.” The transparent foreground and full-screen AV-stage background remain separate. Next skips directly to Amazon; Back returns through the transition.
+7. Each original prize draw introduces its prize and then shows the selected contestant in a neutral portrait. Next opens that person's decision slide and starts the 30-second countdown automatically. **TAKE IT** immediately records the final choice and shows the prize-won celebration; **RISK IT** immediately confirms Grand Prize entry with the existing ALL IN artwork. Continue after RISK IT redraws that same prize before moving on. At zero, the contestant forfeits both the prize and Grand Prize opportunity, and the presentation automatically opens that prize's replacement draw using its original slide presentation, without a timeout banner. A replacement winner automatically keeps the prize and receives no further decision. All seven Fast 7 rounds and their required redraws finish before the breather; the Grand Prize contenders and finale follow the break.
+8. After the intermission, the thank-you teaser introduces John's prize giveaways. Both announcements wait for manual navigation.
+9. **AI Competition Winner** follows John's giveaways as a single, manually advanced award announcement. The **Grand Prize contenders** board appears immediately afterward. It is read-only; **Space / →** or **Next** locks the completed board and advances to the finale anticipation slide once all seven decisions and required redraws are finished. The AI announcement does not draw or record a winner.
+10. The existing theatre-style Grand Prize artwork returns as an encore before the final draw. Confirmed RISK IT entrants compete for the Grand Prize, then the results and winner announcement complete the show. The encore still appears if everyone keeps their prize; the grand draw is skipped when there are no entrants.
+
+The opening slides share the welcome screen's realistic festive illustration style: emerald satin, metallic gold bows, textured wrapping, brass lottery and stopwatch artwork, and a warm orange background. Their ribbon headings stay at a common top position. Headings and rules remain live HTML/CSS for crisp display on the 4K presentation canvas. Native opening artwork, CSS crop metadata, and generation prompts are documented in `public/illustrations/opening-rules/README.md`. The original rules component remains available as `src/features/finale/components/EligibilityRulesBackupSlide.jsx`; earlier mystery-gift, portrait, and other unused assets remain available as backups. The Fast 7 cards use the original `public/prizes/` artwork, later decisions reuse the illustrations in `public/illustrations/summer-draw/`, and the finale encore retains its native 4K theatre background.
+
+## Printed table instruction cards
+
+The approved printed wording is the `tableCardCopy` export in `src/data/gameShowCopy.js`. The PDF generator imports that object through Node rather than keeping a second copy of the text. Slide wording uses `gameShowCopy`, `gameRules`, and `johnPrizesNote` in the same module.
+
+- `output/pdf/fast-7-table-card.pdf` is the single A5 master.
+- `output/pdf/fast-7-table-cards-30.pdf` contains exactly 30 cards: two A5 cards on each of 15 A4 landscape sheets, with a light centre cut guide.
+- Print the pack at **Actual size / 100%**, single-sided, then cut on the centre guide. It includes the 7:45 PM start time.
+- Regenerate with `python scripts/build-game-instruction-cards.py` (requires Node, ReportLab, pypdf, and the Windows Calibri/Georgia fonts). The script checks the shared wording and copy counts. Rendered QA previews and validation reports are in `tmp/pdfs/fast-7-table-cards/`.
+
+## Common edits
+
+- **Change a contestant:** edit `src/data/contestants.js`; retain two-digit keys such as `'01'`.
+- **Change a prize:** edit its record in `src/data/prizes.js`. Keep its `id` stable because saved results use it. Values are numbers in AUD.
+- **Replace prize artwork:** replace the matching PNG in `public/prizes/`. Each prize's `image` field in `src/data/prizes.js` maps its artwork; redraws reuse the original prize image. The grand prize image is also used on the finale offer.
+- **Change presentation order or intro copy:** edit `src/data/slides.js`. The combined game introduction and slide rules live in `src/data/gameShowCopy.js`; its `tableCardCopy` export is the approved printed wording. Redraw slides are generated from the original prize records; shared redraw and finale-offer wording live in `src/data/presentationCopy.js`.
+- **Adjust matching slide text together:** edit `src/styles/typography.css`. The `--slide-size-*` roles control headings, captions, labels, prize details, and card text; matching elements share the same setting. The enlarged text scale, font families, line heights, and responsive variants are defined in that file too. These settings apply to the audience slides, with the sidebar and host controls using their own styles.
+- **Keep titles on one line:** `SlideHeading` joins authored heading parts with spaces. The opening's heading and ribbon lettering are included in its approved welcome PNG, with the complete wording supplied as accessible alt text. The shared `useSingleLineHeading` hook keeps other headings at their configured font size when they fit and reduces it only when the available row is too narrow; it also handles resizing and web-font loading. Prize, finale, and holding titles follow the single-line rule. Caption line breaks remain controlled by their copy.
+- **Resize the prize and image cards together:** edit `--prize-card-scale` in `src/styles/prize-cards.css`. It changes both card dimensions on the desktop presentation canvas. The current value of approximately 1.732 gives three times the previous card area; typography uses its separate settings.
+- **Change colors or layout:** use the relevant file in `src/styles/`. The order in `index.css` preserves the responsive overrides.
+- **Add photos:** copy files into `public/photos/`, then run `pnpm photos:refresh`. See `public/photos/README.md` for numbered portrait filenames.
+
+The number drawn at the event is entered manually. Each attendee gets only one Fast 7 opportunity, including replacement draws; an original contestant who keeps, risks, or times out cannot be selected again. Only confirmed RISK IT contestants enter the Grand Prize draw. A timeout forfeits that opportunity, and replacement winners must keep their prize. John's three TBA awards remain separate; everyone remains eligible for them, and earlier saved assignments remain in the history.
+
+Desktop slides share a 3840 × 2160 presentation canvas matching the event display. The entire canvas scales to fit the browser, keeping text, line breaks, images, and spacing in the same proportions on laptops and large screens, including when browser or OS display scaling differs. Complete slide content includes hidden reveals so later beats keep their position. Narrow mobile layouts retain scrolling.
+
+The opening slide uses the approved illustrated welcome composition in `public/illustrations/opening/vizcom-christmas-welcome.png`. Four team members stand together behind differently coloured presents with matching cream lettering printed across the wrapping to read “Vizcom Christmas”. “Welcome to the” appears above, the green-and-gold ribbon below says “Lucky Draw”, and the outer gift tags say “All prizes must go”. All wording and artwork appear together immediately; Next opens the combined Fast 7 game introduction and how-to-play slide; the following manual step opens the prize gallery. The complete wording is retained in the image's accessible heading. `opening-slide.css` centres the composition, preserves its proportions, and frames only transparent side padding so it fills narrow screens. The original triangular Christmas emblem remains on the light string. Earlier portraits, ribbon and notice assets remain as source artwork. Asset details and the exact built-in imagegen prompt are in `public/illustrations/opening/README.md`.
+
+Christmas decorations use separate fixed viewport layers of transparent elements: warm string lights from `public/photos/placeholder-02.svg`, perimeter stars and dots from `placeholder-03.svg`, and ten distinct illustrated PNG presents from `public/illustrations/presents/`. The lights span the screen with their centre attachment above the visible edge; individual bulbs keep their proportions on wide displays. Five presents occupy fixed slots in each bottom corner, with their visible bases aligned to the viewport's bottom edge. Their rich wrapping, dimensional bows, and ivory outlines match the finale card stickers. The presents are static, with individually fixed colours, sizes, and positions across all slides, reveals, and reloads. Transparent PNG padding is corrected by each asset's baseline offset without changing the artwork. Artwork scales with both viewport dimensions while staying anchored to the actual screen edges on widescreen monitors; mobile layouts use smaller artwork. The presentation's existing gradient remains visible between decorations. Where these legacy decorations are enabled, gifts, stars, and dots dim beneath the prize shade, and winner reveals or holding slideshows hide the corner layer. The independent `ChristmasLights` layer stays above the shade and winner backdrop where enabled. Fast 7 originals and redraws hide both legacy layers throughout every phase; dedicated-background slides and holding screens also hide them. Present asset details and generation prompts are in `public/illustrations/presents/README.md`; extracted SVG accent and light details remain in `public/illustrations/festive/README.md`.
+
+The six pennant flags flap with GSAP around their top-edge cable attachments. A 5–6-degree sway runs over 2.1–2.8-second half-cycles, with a faster 16–20-degree forward/back flap and 7–9-degree twist layered over it. Slightly different phases and timings suggest a light breeze. Their positions between bulbs stay fixed; the animation pauses while the lights are hidden or the browser tab is inactive, and reduced-motion preferences keep the flags still.
+
+The ten former holding illustrations, `public/photos/placeholder-03.png` through `placeholder-12.png`, remain as project assets and are no longer loaded or displayed by the presentation. After the intermission, Next opens the thank-you teaser directly. Manual H pauses use a text-only holding screen; real event-photo slideshows remain available after the completed results. Each PNG is an approved upscaled 3840 × 2160 export from a 1672 × 941 ImageGen original, with Lanczos3 resampling, restrained sharpening, and lossless RGB encoding. Untouched originals and the exact prompts remain outside the public build in `artwork/holding/`; see `artwork/holding/README.md` for the gallery and export instructions. The original SVGs remain as source artwork and for the separate decorative accents, but `photos:refresh` excludes them from the slideshow and prefers a PNG when custom illustration formats share the same stem. Real event photos and contestant portraits remain separate; see `public/photos/README.md`.
+
+All seven Fast 7 originals and their redraws use the same full-screen burgundy curtains and pale parchment as the combined game/rules slide, including test mode. Revealed contestant and winner portraits sit above a 65% black shade over that scene. The original contestant's name and number appear as live cream text inside the existing emerald ribbon above their portrait. Prize entrance and number entry retain the bright parchment. The legacy corner presents and string lights hide, and the enlarged background portrait stays suppressed while the foreground portrait, winner frame, and confirmed-winner sparks retain their existing behaviour. The shade hides when editing the number or entering holding mode.
+
+The Grand Prize draw keeps its existing black-shade and white-text treatment. The early Grand Prize reveal and finale offer use a dark plum theatre background with warm corner spotlights, atmospheric haze, and a pool of light beneath the prize; its string lights and Christmas corner decorations hide. `public/backgrounds/grand-prize-theatre-4k.webp` is a native 3840 × 2160 lossless render of the resolution-independent `grand-prize-theatre.svg` master. The app preloads and decodes it during the opening. Regenerate both files with `node scripts/render-grand-prize-theatre.mjs` (requires Sharp; an optional node_modules directory argument supports bundled tools). The imagegen background reference was only 1672 × 941 and is not used at runtime. Earlier gold-particle-wave assets and their generation scripts remain unused source history.
+
+The grand-prize offer has a separate transparent PNG title reading “THE GRAND PRIZE”, with sculpted ivory lettering, red sides, and a crown. The rules subtitle is omitted so the emcee can explain the offer. Two cream diamond glints and a champagne luminous border frame the original Crown Perth prize artwork, without curtains. The crowned title fits above the prize; the gift-card image uses the same size and position as the ordinary pending-prize spotlight, measured from an invisible, noninteractive copy of the Coles / Myer slide layout. `FinaleOfferSlide.jsx` and `grand-prize-offer.css` compose the visible layers. The title retains its original 2172 × 724 RGBA pixels; crop metadata `[46, 57, 2101, 572]` in `grandPrizeArtwork.js` clips transparent margins through CSS. Artwork provenance, native dimensions, and exact prompts are documented in `public/illustrations/grand-prize/README.md`.
+
+Confirmed TAKE IT outcomes, replacement winners, and the Grand Prize winner use the same centred Balloon Celebration: blue, orange, and red foil letters spelling “WINNER” above the portrait, matching balloon clusters at opposite corners, and curled paper streamers along the sides. Small prize and Merry Christmas cards overlap the lower edge. A rotating blue, orange, red, and warm-ivory gradient border adds a luminous rim and restrained glow. Awarded prizes no longer have a side-by-side prize/winner view or a winner-docking step, including when revisited with Back. These transparent PNGs were created with the built-in imagegen tool; original alpha pixels, CSS crop metadata, and exact prompts in `balloon-generation-prompts.txt` are documented in `public/illustrations/winner-frame/README.md`. The gold laurel and vintage SVGs remain unused artwork history.
+
+Each pending original, returned, and grand prize enters as one sequence: its title starts fading in at the final top position after 300 ms, takes 650 ms to fade in, then the enlarged, centred artwork slides up from below the screen 150 ms after the text completes (1,100 ms after arrival), landing with a small, damped bounce, without another Next. The image stays centred until Next, Space, or Right Arrow; there is no timed advance to winner entry. Continuing moves the prize to its normal panel position and size over 0.8 seconds, then waits 100 ms before showing the number selector. The winning-number field focuses and selects itself as soon as it becomes visible, so the coordinator can type immediately. Back from number entry or an active docking move cancels it and restores the centred prize; Back from that prize entrance returns to the previous section. Holding and hidden tabs pause the entrance delay, fades, and active docking move.
+
+Announcing an original selected number gives the contestant a neutral, centred portrait with their name and number centred above it. Next goes directly to that person's decision slide and starts the automatic 30-second clock. TAKE IT earns the Balloon Celebration on its outcome slide. RISK IT centres a cream-and-gold entry card containing the contestant’s live name and number above separate “GRAND PRIZE ENTRY CONFIRMED” artwork, retaining the ALL IN decorations around the card. Space or Right Arrow advances to the same prize’s replacement draw. Replacement and Grand Prize winners receive the same centred celebration and continue directly onward. Once a decision is confirmed, navigation skips the original contestant page and uses the outcome and required redraw instead. Timed-out contestant and outcome pages are skipped entirely in both directions, while any replacement winner celebration stays in the presentation history. Revisiting never reopens or changes a finished choice.
+
+The RISK IT confirmation PNG drops from above the viewport with an accelerating 0.5-second GSAP fall, a sharp impact and a tiny settling movement. At impact the entire presentation, including the background, shakes briefly with diminishing movement before returning exactly to zero. A single brief burst of 32 gold, cream, burgundy, emerald and blue confetti pieces pops from the badge, falls and fades within about 0.8 seconds. The shake uses independent screen-pixel translation, preserving the canvas's centring and scale; slight background overscan prevents exposed edges. The shared sequence plays once on arrival, waits for its image to load, and pauses in holding mode or while the tab is hidden. Reduced motion shows the final position immediately without shaking or confetti. Navigation remains unchanged, and the hook owns and reverts its timeline on exit.
+
+Click a visible prize image or winner photo to open a large, centred preview. Click the enlarged image or its backdrop, or press Escape, to close the preview and return to the same slide and reveal. Previewing images leaves the draw results intact. Background clicks do not advance the presentation; Space and the arrow keys retain their slide-navigation controls when the preview is closed.
+
+After a risked or forfeited prize is redrawn, the replacement round's celebration displays its actual recipient. The original contestants remain recorded in `winners` and `finale.originalWinners` for eligibility, final choices, and the Grand Prize draw. Replacement awards stay in `finale.replacements`, so skipping obsolete presentation pages preserves the full saved draw history.
+
+Prize slides use equally sized prize and photo panels. Neutral original candidates include their name, number, and decision status; confirmed winner frames keep the existing caption-free treatment. Before confirmation, the photo panel shows the winning number in large type as the coordinator enters it. Pressing Enter settles both reels on a matching pair of crystal Vizcom logo PNGs, sized to fit each reel, holds briefly, then confirms the entered number and starts the existing two-second foreground-reveal delay. Fast 7 originals and redraws keep the curtain/parchment background visible; the Grand Prize draw retains its low-opacity portrait background and black overlay. The celebration symbol uses the semantic `FINAL_SYMBOL` token in `src/features/draw/model/winnerNumberSlots.js` to select the crystal Vizcom logo PNG; reduced motion shows the same pair without spinning. Spinning reels blend 20 low-opacity vector exposures across about 60ms of travel, creating motion blur from overlapping positions. During the fast spin the current numeral has the same low opacity as the trailing copies. The exposure spacing and opacity collapse into one crisp numeral as each reel slows, and reduced motion shows only that crisp copy. The shared `WinnerSlotReel` component reuses one vector strip per reel rather than duplicating every numeral in HTML. Numeric previews start both reels immediately with blur already applied; the second takes 160ms longer to land, preserving the stagger without a stationary waiting period. A single typed digit retains its 450ms debounce. The Vizcom logo confirmation keeps its original timing. The foreground portrait starts revealing after those two seconds. Original candidates appear without the winner frame; replacement and Grand Prize winners receive the foil WINNER lettering, balloons, and streamers with their portrait. On the Grand Prize draw, the portrait backdrop disappears when returning to an earlier reveal, editing the number, or leaving the prize slide; its prize shade remains while artwork is visible. Fast 7 originals and redraws retain their curtain/parchment background instead. Original selected contestants use a neutral portrait until their decision; WINNER artwork and sparks are reserved for confirmed prize winners. The contestant name remains available to screen readers, the contenders board, and results. Shared `SlideText` and `PrizeDetails` components keep repeated slide markup consistent; currency values use one AUD formatter.
+
+Fast 7 prize images have a rotating antique-brass and gold border with a crisp rim and a small champagne glow. On desktop, the docked prize sits 112 canvas pixels closer to the centre while the winner stays in place and its decorations layer above the prize. The border sits outside the artwork without changing panel dimensions. GSAP completes one rotation every five seconds, preserves its phase during reveals and number entry, pauses while the image or tab is hidden, and leaves a static gradient for reduced-motion preferences. The grand-prize offer, grand draw, and enlarged grand-prize preview use a gold palette with three rotating light highlights spaced 120 degrees apart, completing a full turn in 2.5 seconds. The offer uses a finer champagne rim and softer warm spill to match its theatre lighting; the grand draw and enlarged preview retain their thicker rim and brighter halo. Revealed winner photos use the same five-second rotation with a blue, orange, red, and warm-ivory gradient, an 8px rim, and a restrained outer glow; their border appears with the delayed photo reveal and is absent during number entry. Shared styling lives in `src/styles/prize-cards.css`, offer-specific styling in `grand-prize-offer.css`, and playback in `usePrizeBorderMotion.js`.
+
+Presentation motion uses GSAP. Every original prize, redraw, and grand-prize intro starts at its final position and fades in; its heading also uses a fade without vertical movement. `useSlideMotion.js` shares a 0.65-second duration and easing with the other reveals. The delayed, enlarged prize artwork uses a GSAP slide-up entrance with a small overshoot and decreasing rebounds, at full opacity throughout the move; completed prize and winner pairs appear immediately when revisited. Non-prize intros retain their centered transition. Layout measures their intro offset independently, so animations stay aligned when the display changes. The approved welcome composition appears complete on arrival; Home and Reset return to it. The Fast 7 game introduction and rules follow together on one complete slide. Confirmed prize winners have a slower, continuous white-and-gold spark effect inspired by the [CSS sparkler reference](https://codepen.io/johnnyfekete/pen/WNGgbjx), with its origin fixed at the center of the viewport and no light glow. Rays travel beyond the actual screen edge in every direction, filling wide and high-resolution displays. Sparks sit above the curtain/parchment on Fast 7 prize slides, or above the darkened portrait on the Grand Prize draw, and behind all slide content; they stop when editing, reversing the reveal, navigating away, or entering holding mode. Decorative motion respects reduced-motion preferences, pauses when the tab is hidden, and cleans up on navigation.
+
+The winning-number cabinet is dressed with transparent evergreen garland and red/champagne gift PNGs from the approved Christmas mockup. A separate, non-interactive artwork layer keeps the live reels, label and status clear, reserves space for the crown and presents, and scales within the existing prize panel. Decorations are preloaded during the welcome screen and hidden in the inactive entry state. Asset details are in `public/illustrations/winner-slots/christmas-decorations.md`; the approved concept and exact built-in ImageGen prompts are in `artwork/winner-slot-christmas/`.
+
+TAKE IT celebrations match the portrait size of the initial drawn-number reveal using the same viewport margins and frame proportions. WINNER balloon lettering is centred above the portrait, and the prize and Christmas cards sit together at the lower-right corner. The green ribbon and visible name are omitted; the contestant's name remains available to screen readers. The fullscreen composition bypasses the opening-slide body fitter so resizing cannot shrink the portrait a second time. Headered redraw celebrations retain their existing layout.
+
+Every emerald ribbon shares one settled size: 2,200 pixels on the desktop design canvas, with a common viewport-based width and height cap on phones. The lucky-draw name ribbon compensates for the portrait's spotlight and slide scales, preserving the photo layout while matching the opening, gallery, Christmas introduction, Grand Prize and decision headers. Names still fit within the ribbon's centre panel. Ribbon entrance motion keeps its existing temporary animation scale.
+
+Winner celebrations bring the prize and Christmas cards up from below the screen with a short stagger, while the WINNER balloon lettering drops into its position from above. The corner balloon clusters sway gently with different phases. Motion pauses during holding screens and hidden tabs, cleans up on navigation, and shows the final arrangement immediately for reduced-motion preferences.
+
+## Presentation controls
+
+After the Grand Prize contenders are locked, Next cues the Christmas illustration holding slideshow. Press **H**, **Esc** or **Resume** to reveal the warm charcoal **A special thank you to…** teaser. Its background image is separate from the live cursive heading, which uses the bundled Pinyon Script font, fades in and stays on screen until the presenter advances. The slide contains no identifying details or timed reveals. One **Next** goes directly to **A few more prizes from John.** without a second holding screen.
+
+Pending decision slides use a full-screen Christmas vault background with separate transparent choice and timer frames. The centred timer contains the contestant’s name. The vault background is limited to unconfirmed decisions and is hidden during holding mode. TAKE IT outcomes use `public/backgrounds/take-it-christmas-lounge.png`; RISK IT outcomes use `public/backgrounds/risk-it-christmas-vault.png`, with cream and gold copy for contrast on emerald. Both are separate background layers beneath the live ribbon, portraits, prize details and controls. TIME’S UP retains its existing design. All backgrounds hide during holding mode and are preloaded during the welcome screen. The selected backgrounds were generated with built-in ImageGen; all four concepts and their exact prompts remain in `artwork/outcome-background-concepts-v1/`.
+
+Each original contestant's decision slide shows both choices and starts its **30-second countdown automatically** on arrival. Click **TAKE IT**, or press **K / 1**, to keep the guaranteed prize. Click **RISK IT**, or press **R / 2** (**G** also works), to surrender it for Grand Prize entry. These actions commit the final answer immediately and open the matching outcome; there is no separate highlight or confirmation step. Decision shortcuts work when focus is on the presentation stage rather than an input or button. **Next** is blocked while the decision is pending. After TAKE IT, continue to the next round; after RISK IT, Space or Right Arrow opens that same prize's replacement draw. TIME’S UP retains its redraw button, and TAKE IT retains its continue button.
+
+At **00:00**, the app automatically records TIME'S UP, forfeits the prize and Grand Prize opportunity, and goes directly to that prize's replacement draw. All seven timeout replacements reuse their canonical original prize record through the shared presentation selector: original headings, copy, artwork and prize numbering, without a separate timeout banner or altered grid. The replacement round retains its separate identity and award state; RISK IT redraw presentation is unchanged. The replacement drawn keeps the prize automatically; the award and original decision are final. Holding mode and hidden browser tabs suspend active elapsed time. Leaving an unfinished decision pauses its clock; returning resumes the remaining time automatically. There are no manual reveal/start/pause decision shortcuts, and going Back cannot change a committed answer.
+
+The Grand Prize contenders board shows **only confirmed RISK IT entrants**, using the same authoritative shortlist as the Grand Prize draw. Kept prizes, forfeited opportunities, provisional choices and replacement winners do not create cards. Large gold-framed portraits sit on the selected emerald Finalists’ Stage background, with live names, draw numbers, one entry-confirmed badge each and a dynamic contender count. There are no card toggles, confirmation buttons, or 1–7 summary shortcuts. Ordinary **Space / → / Next** navigation locks the completed board and advances in one step after all seven decisions and required redraws are complete. Decisions cannot be unlocked or reinstated. A new draw requires Reset.
+
+`contenders-stage.css` adapts the portrait cards to one through seven entrants: up to three share one centred row, four use two rows of two, five or six use three columns, and seven use four cards above three centred cards. The presentation fitter keeps the complete composition on screen; narrow screens use a scrolling single column. A zero-entry state explains that nobody opted in. The chosen background is preloaded during the opening; all four generated background options and their prompts remain in `public/backgrounds/grand-prize-contenders/`. The earlier decorative artwork remains available for the RISK IT outcome and as backups. The isolated preview at `output/qa/contenders-stage-preview.html` exercises every count with the longest roster names and uses the production component and canvas fitter without changing event results.
+
+On progressive non-prize slides, additional text reveals automatically after 1,200 ms per step. The welcome composition, Let’s begin transition, and decision/outcome slides use their authored immediate layout; the six ribbon introduction slides use the sequenced entrance described above. Let’s begin waits for manual navigation and has no automatic text reveal or countdown. Pending prize slides instead bundle their title and artwork into one entrance and use no automatic text timer. The finale Grand Prize encore starts with its crowned title enlarged and centred in the audience canvas, fading in over 0.65 seconds. After a further 1.8-second hold, a smooth 1.1-second GSAP move slides the title up and shrinks it into the space above the prize while the prize image slides up from below the viewport. The gift-card image keeps its ordinary-prize spotlight dimensions and position. Next can start the move early; the following advance opens the grand-prize draw, or results if there are no entrants. Back restores the centred title and its automatic entrance; revisiting from the grand draw opens the completed composition. Holding screens and hidden tabs pause active motion, and the title hold restarts on return. Reduced motion skips the fade and movement while retaining the reading hold. Other automatic timers stop before new sections, winner entry, and winner confirmation. Back through other non-prize slides moves one reveal at a time and starts a fresh 1,200 ms delay. Holding screens, winner entry, and hidden browser tabs pause automatic text reveals; returning starts a fresh delay. Timing and text-only reveal boundaries are shared in `src/features/draw/model/autoReveal.js`.
+
+The intermission follows all seven Fast 7 prize rounds, including required redraws. A painted Christmas courtyard party, grazing platter and drinks frame the invitation to grab food, enjoy a drink and have a chat, with **More prizes still to come** beneath the countdown. The **20:00** timer starts on arrival and keeps the same deadline through holding mode, hidden tabs and returning to the slide. At zero, the timer and food invitation give way to **BREAK COMPLETE — Starting soon** on both the slide and holding screen, leaving the presenter to advance. Resetting the draw or starting a new presentation preview gives the next break a fresh timer. The approved scene stays visible when holding mode starts after the final caption finishes fading and a further **15-second pause**; no generic slideshow illustrations appear. Advancing to another slide cancels that holding delay; hiding the browser tab restarts the delay when visible again. **H** or **Escape** resumes the intermission, and **Next** continues to the thank-you teaser. The automatic holding transition runs once per visit to this slide; returning from another slide gives it a fresh pause. Other slides retain their existing manual holding controls.
+
+Press **Shift+T** to show or hide the test-mode controls. A large **TEST MODE** banner labels the sidebar. Winner entry appears inside the sidebar while test mode is on, with the typed number mirrored in the photo panel. Toggling the sidebar preserves the current slide, reveal, entered number, and results. Test mode starts off after a reload, and resetting the draw leaves the controls sidebar open.
+
+For a management presentation, select **Start presentation preview** at the top of the sidebar. It starts at the opening with seven different, randomly preselected original contestants through the **$450 DeLonghi Coffee Machine**. Their original prize slides show neutral candidate portraits, rather than completed winner celebrations, without requiring number entry. Their decisions remain pending, the contenders board is unlocked, and no replacement or Grand Prize winner is assigned. Continue through the automatic timed decisions, record TAKE IT or RISK IT normally, and enter replacement winners when required. **Finale / next draw** jumps to the review board; it cannot invent or toggle decisions. Hide the controls with **Shift+T** while presenting; the preview remains active. **Restart with new winners** creates another fresh preview, while **Clear preview draw** clears only the rehearsal. **Return to saved draw** restores the original draw and its exact presentation position. Preview changes stay in memory and never overwrite saved event results; reloading exits the preview and restores the saved draw at the opening.
+
+| Control | Action |
+| --- | --- |
+| Shift+T | Show or hide the test-mode controls sidebar |
+| Space, Right Arrow, Page Down | Next reveal or slide; blocked during a pending decision |
+| Left Arrow, Page Up | Previous reveal or slide; committed decisions stay final |
+| Click a prize image or contestant photo | Open a large, centred image preview |
+| Click the enlarged image or its backdrop, Escape in preview | Close the preview and return to the same slide |
+| W | Open drawn-number entry for the current unassigned prize |
+| Enter in winning-number field | Confirm a valid drawn number and reveal the portrait |
+| Escape in winning-number field | Cancel entry |
+| Home | Opening slide |
+| End | Contenders board or next outstanding finale round |
+| K or 1 on a decision slide | Commit TAKE IT immediately |
+| R, 2, or G on a decision slide | Commit RISK IT immediately |
+| H | Pause or resume the presentation |
+| T while holding | Hide or show holding-screen text |
+| Escape while holding | Resume the presentation |
+| Ctrl+Alt+R | Clear the draw and return to the opening slide |
+
+After all awards are complete, advancing from the results starts the real-photo slideshow. Reset starts a new draw immediately; it clears final choices as well as awards in the active live or preview session.
+
+## Saved results and deployment
+
+Drawn numbers and final TAKE IT, RISK IT, or TIME'S UP decisions use the existing `vizcom-lucky-draw-*-2026` localStorage keys. Each commitment records the original prize, contestant number, and choice immediately; active countdowns stay in memory. Reloading restores awards and final decisions, with the presentation starting at the opening slide. Original selections with recorded decisions and completed replacement awards cannot be changed. Earlier locked saves remain compatible: their kept and surrendered prizes reconstruct final decisions without losing replacement or Grand Prize awards.
+
+Storage belongs to the browser origin: moving from a local HTML file to Vite, changing ports, or using a different domain does not transfer saved results. The app continues in memory if storage is blocked.
+
+Presentation previews use a separate in-memory draw. Their random winners, choices, redraws, resets, and grand-prize result do not change these saved results.
+
+Deploy `dist/` after `pnpm build`. Set Vite's `base` in `vite.config.js` when hosting under a subdirectory; photo URLs and favicon honor that setting. Event photos copied into `public/` are included in the production output.

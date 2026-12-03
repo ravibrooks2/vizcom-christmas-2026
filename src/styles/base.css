@@ -1,0 +1,99 @@
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #FDC830; /* Fallback for old browsers */
+  background: -webkit-linear-gradient(left, #F37335, #FDC830);
+  background: linear-gradient(to right, #F37335, #FDC830);
+  color: var(--ink);
+  font-family: "Inter", system-ui, sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Soft warm glows sit behind the slides; only opacity and transform animate. */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: -15%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+body::before {
+  background: radial-gradient(
+    ellipse at 24% 26%,
+    rgb(255 240 160 / 65%) 0%,
+    rgb(255 223 111 / 26%) 24%,
+    rgb(253 200 48 / 0%) 52%
+  );
+  opacity: 0.55;
+  animation: ambient-glow 14s ease-in-out infinite alternate;
+}
+
+body::after {
+  background: radial-gradient(
+    ellipse at 78% 82%,
+    rgb(255 173 66 / 65%) 0%,
+    rgb(255 192 77 / 28%) 22%,
+    rgb(243 115 53 / 0%) 50%
+  );
+  opacity: 0.5;
+  animation: ambient-glow 18s ease-in-out -7s infinite alternate-reverse;
+}
+
+@keyframes ambient-glow {
+  from {
+    opacity: 0.4;
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  to {
+    opacity: 0.8;
+    transform: translate3d(3%, 2%, 0) scale(1.08);
+  }
+}
+
+.stage,
+.holding-screen,
+.hint {
+  z-index: 2;
+}
+
+.stage {
+  container: presentation / size;
+  position: fixed;
+  inset: 0;
+}
+
+/* Keyboard navigation focuses the canvas; only its controls need a focus ring. */
+.stage:focus {
+  outline: none;
+}
+
+/* Compose every desktop slide on the event display's 16:9 canvas. */
+@media (min-width: 801px) {
+  .stage {
+    inset: auto;
+    top: 50%;
+    left: 50%;
+    width: 3840px;
+    height: 2160px;
+    transform: translate(-50%, -50%) scale(var(--presentation-viewport-scale, 1));
+  }
+}
+
+#root {
+  min-height: 100svh;
+}

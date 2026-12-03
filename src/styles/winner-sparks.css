@@ -1,0 +1,35 @@
+/* The emitter never transforms: every streak starts from the viewport's center. */
+.winner-sparks {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.winner-sparks-emitter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+}
+
+.winner-spark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: clamp(72px, var(--spark-length), 360px);
+  height: clamp(2px, var(--spark-thickness), 10px);
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, var(--spark-color) 68%, #fffaf0 86%, transparent);
+  opacity: 0;
+  transform-origin: 0 50%;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .winner-sparks {
+    display: none;
+  }
+}

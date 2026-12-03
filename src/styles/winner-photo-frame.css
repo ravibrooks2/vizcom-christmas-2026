@@ -1,0 +1,81 @@
+/* Width-relative envelope shared by slides, hero fitting, and image inspection. */
+.prize-round,
+.image-spotlight {
+  --winner-frame-left: 0.09;
+  --winner-frame-right: 0.09;
+  --winner-frame-top: 0.18;
+  --winner-frame-bottom: 0.09;
+}
+
+.winner-photo-border {
+  position: absolute;
+  z-index: 3;
+  height: auto;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.winner-photo-border img {
+  position: absolute;
+  left: var(--art-left);
+  top: var(--art-top);
+  display: block;
+  width: var(--art-width);
+  max-width: none;
+  height: auto;
+}
+
+.winner-photo-border.is-mirrored img {
+  transform: scaleX(-1);
+}
+
+.winner-photo-border--letters {
+  left: 20%;
+  bottom: calc(100% + 1cqi);
+  width: 60%;
+}
+
+.winner-photo-border--upper-left {
+  left: -9%;
+  top: -10.5cqi;
+  width: 16%;
+}
+
+.winner-photo-border--lower-right {
+  right: -9%;
+  bottom: -9cqi;
+  width: 14.5%;
+}
+
+.winner-photo-border--streamers-left {
+  left: -8%;
+  top: 52%;
+  width: 5.5%;
+}
+
+.winner-photo-border--streamers-right {
+  right: -7.5%;
+  top: 20%;
+  width: 5%;
+}
+
+@container presentation (min-width: 801px) {
+  .prize-round .slide-heading {
+    margin-block-end: calc((100cqi - var(--prize-card-gap, 48px)) * var(--winner-frame-top) / 2);
+  }
+
+  .prize-round :is(.prize-card-placement, .winner) {
+    margin-block-end: calc((100cqi - var(--prize-card-gap, 48px)) * var(--winner-frame-bottom) / 2);
+  }
+}
+
+@container presentation (max-width: 800px) {
+  .prize-round .slide-content {
+    padding-inline: calc(100cqi * max(var(--winner-frame-left), var(--winner-frame-right)));
+  }
+
+  .prize-round .winner {
+    margin-block-start: calc(100cqi * var(--winner-frame-top));
+    margin-block-end: calc(100cqi * var(--winner-frame-bottom));
+  }
+}

@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="180" viewBox="0 0 1920 180" preserveAspectRatio="xMidYMin meet">
+  <title>Warm Christmas string lights</title>
+  <desc>Transparent raised-center cable with seventeen warm glowing bulbs, adapted from local placeholder-02.svg; center bulbs are clipped by the viewport.</desc>
+  <defs>
+    <radialGradient id="glow">
+      <stop stop-color="#ffe5a1" stop-opacity=".5" />
+      <stop offset="1" stop-color="#ffe5a1" stop-opacity="0" />
+    </radialGradient>
+    <g id="bulb">
+      <circle cy="6" r="23" fill="url(#glow)" />
+      <path d="M0-4v6" stroke="#5c4d35" stroke-width="3" />
+      <ellipse cy="7" rx="5" ry="7" fill="#ffe5a1" />
+    </g>
+  </defs>
+  <path d="M-40 42Q440 260 960 -64Q1460 260 1960 39" fill="none" stroke="#654c38" stroke-width="4" />
+  <g>
+    <use href="#bulb" transform="translate(40 78.470069)" />
+    <use href="#bulb" transform="translate(153 111.385038)" />
+    <use href="#bulb" transform="translate(270 129.901069)" />
+    <use href="#bulb" transform="translate(389 132.955170)" />
+    <use href="#bulb" transform="translate(507 120.718740)" />
+    <use href="#bulb" transform="translate(625 93.707707)" />
+    <use href="#bulb" transform="translate(742 52.737236)" />
+    <use href="#bulb" transform="translate(858 -1.457842)" />
+    <use href="#bulb" transform="translate(975 -50.402625)" />
+    <use href="#bulb" transform="translate(1092 16.039920)" />
+    <use href="#bulb" transform="translate(1209 67.561455)" />
+    <use href="#bulb" transform="translate(1327 104.410495)" />
+    <use href="#bulb" transform="translate(1445 126.082375)" />
+    <use href="#bulb" transform="translate(1563 132.577095)" />
+    <use href="#bulb" transform="translate(1680 124.032000)" />
+    <use href="#bulb" transform="translate(1797 100.565895)" />
+    <use href="#bulb" transform="translate(1910 63.737500)" />
+  </g>
+</svg>

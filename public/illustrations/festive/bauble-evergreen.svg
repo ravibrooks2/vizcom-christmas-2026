@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="229" height="381" viewBox="1565 -4 229 381">
+  <title>bauble evergreen</title>
+  <desc>Transparent decoration extracted from the local placeholder-03.svg illustration.</desc>
+  <defs>
+    <linearGradient id="gold-ribbon" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#b58442" />
+      <stop offset=".45" stop-color="#f0d294" />
+      <stop offset="1" stop-color="#cc9f57" />
+    </linearGradient>
+    <radialGradient id="green-bauble" cx=".3" cy=".25" r=".85">
+      <stop stop-color="#6a8160" />
+      <stop offset=".55" stop-color="#355947" />
+      <stop offset="1" stop-color="#203e33" />
+    </radialGradient>
+  </defs>
+  <path d="M1681 0v139" fill="none" stroke="#8b653e" stroke-width="3" />
+  <g transform="rotate(8 1681 251)">
+    <rect x="1655" y="137" width="52" height="24" rx="5" fill="url(#gold-ribbon)" />
+    <path d="M1671 137v-10a10 10 0 0 1 20 0v10" fill="none" stroke="#a4753f" stroke-width="4" />
+    <circle cx="1681" cy="263" r="112" fill="url(#green-bauble)" />
+    <path d="M1580 246q101-65 202 0M1572 272q109-65 218 0M1580 298q101-65 202 0" fill="none" stroke="#e6c68a" stroke-width="4" opacity=".65" />
+    <ellipse cx="1640" cy="203" rx="27" ry="12" fill="#f5dda8" opacity=".2" transform="rotate(-35 1640 203)" />
+  </g>
+</svg>

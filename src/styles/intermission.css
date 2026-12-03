@@ -1,0 +1,245 @@
+/* A summer Christmas party replaces the generic presents-and-gradient break. */
+#intermission {
+  isolation: isolate;
+}
+
+#intermission .intermission-content {
+  z-index: 2;
+  width: 76%;
+  max-width: 2900px;
+  padding-bottom: 150px;
+}
+
+.intermission-scene {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.intermission-background-image,
+.intermission-scene-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.intermission-background-image {
+  object-fit: cover;
+}
+
+.intermission-scene-shade {
+  background: radial-gradient(ellipse at 50% 44%, rgb(3 27 22 / 58%), rgb(5 30 23 / 15%) 58%, transparent 82%);
+}
+
+.intermission-food,
+.intermission-drinks {
+  position: absolute;
+  z-index: 1;
+  bottom: -3%;
+  display: block;
+  width: 34%;
+  height: auto;
+  filter: drop-shadow(0 18px 24px rgb(0 0 0 / 35%));
+}
+
+.intermission-food {
+  left: -2%;
+}
+
+.intermission-drinks {
+  right: -1%;
+  width: 29%;
+}
+
+.intermission-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 54px;
+  width: 100%;
+  color: #fff6dd;
+  text-align: center;
+  text-shadow: 0 5px 20px rgb(0 0 0 / 45%);
+}
+
+.intermission-invitation {
+  margin: 0;
+  font-family: var(--slide-font-display);
+  font-size: 96px;
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.intermission-return {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  max-width: 100%;
+  margin: 0;
+  padding: 48px 126px 60px;
+  border: 3px solid #d8b36e;
+  border-radius: 36px;
+  background: linear-gradient(145deg, rgb(21 60 45 / 94%), rgb(5 33 26 / 96%));
+  box-shadow: inset 0 0 0 12px rgb(232 204 139 / 5%), 0 18px 55px rgb(0 0 0 / 26%);
+  color: #f5d69a;
+  font-family: Georgia, 'Times New Roman', serif;
+  text-shadow: 0 4px 2px #2a2316;
+}
+
+.intermission-return-lead {
+  font-family: var(--slide-font-display);
+  font-size: 78px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.1;
+}
+
+.intermission-return-duration {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  line-height: 0.95;
+}
+
+.intermission-return-number {
+  min-width: 5ch;
+  font-family: var(--slide-font-mono);
+  font-size: 298px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.045em;
+}
+
+.intermission-return-unit {
+  font-family: var(--slide-font-display);
+  font-size: 44px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+.intermission-complete-copy {
+  font-family: var(--slide-font-display);
+  font-size: 180px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.intermission-next {
+  margin: 0;
+  color: #ffe8b3;
+  font-family: var(--slide-font-display);
+  font-size: 76px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.015em;
+}
+
+.intermission-glint {
+  position: absolute;
+  width: 12px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffe5a0;
+  box-shadow: 0 0 12px 4px #ffd89050;
+  animation: intermission-twinkle 4s ease-in-out infinite alternate;
+}
+
+.intermission-glint--one { top: 12%; left: 26%; }
+.intermission-glint--two { top: 9%; right: 32%; animation-delay: -2s; }
+.intermission-glint--three { top: 19%; right: 13%; animation-delay: -1s; }
+
+@keyframes intermission-twinkle {
+  from { opacity: 0.25; }
+  to { opacity: 0.9; }
+}
+
+/* Holding mode retains the same break scene and return instructions. */
+.holding-screen.is-intermission {
+  --slide-font-display: 'Space Grotesk', sans-serif;
+  padding: 0;
+  background: #09291f;
+}
+
+.intermission-holding-content {
+  position: relative;
+  z-index: 2;
+  width: min(76vw, 135vh);
+  padding-bottom: 7vh;
+}
+
+.intermission-holding-content .intermission-message { gap: 2.5vh; }
+.intermission-holding-content .intermission-invitation { font-size: min(2.5vw, 4.5vh); }
+.intermission-holding-content .intermission-return { gap: 1vh; padding: 2.2vh 3.3vw 2.8vh; border-width: max(1px, 0.08vw); border-radius: 1vw; box-shadow: inset 0 0 0 0.3vw rgb(232 204 139 / 5%), 0 0.5vw 1.5vw rgb(0 0 0 / 26%); text-shadow: 0 0.1vw 0.05vw #2a2316; }
+.intermission-holding-content .intermission-return-lead { font-size: min(2vw, 3.6vh); }
+.intermission-holding-content .intermission-return-duration { gap: 0.5vh; }
+.intermission-holding-content .intermission-return-number { font-size: min(7.76vw, 13.8vh); }
+.intermission-holding-content .intermission-return-unit { font-size: min(1.15vw, 2.05vh); }
+.intermission-holding-content .intermission-complete-copy { font-size: min(4.7vw, 8.3vh); }
+.intermission-holding-content .intermission-next { font-size: min(1.98vw, 3.5vh); }
+.is-intermission.text-hidden .intermission-holding-content { display: none; }
+
+@media (max-width: 800px) {
+  #intermission { padding: 60px 20px 40px; }
+  #intermission .intermission-content { width: 100%; padding-bottom: 100px; }
+  .intermission-message { gap: 28px; }
+  .intermission-invitation { font-size: clamp(21px, 4.6vw, 36px); line-height: 1.35; }
+  .intermission-return { gap: 14px; padding: 25px 26px 30px; border-width: 2px; border-radius: 20px; }
+  .intermission-return-lead { font-size: clamp(18px, 4.2vw, 32px); letter-spacing: 0.12em; }
+  .intermission-return-duration { gap: 16px; }
+  .intermission-return-number { font-size: clamp(82px, 20vw, 150px); }
+  .intermission-return-unit { font-size: clamp(12px, 3vw, 21px); }
+  .intermission-next { font-size: clamp(18px, 4vw, 30px); }
+  .intermission-food { width: 57%; left: -7%; bottom: -1%; }
+  .intermission-drinks { width: 48%; right: -5%; bottom: -1%; }
+  .intermission-glint { width: 5px; }
+  .intermission-holding-content { width: calc(100% - 40px); padding-bottom: 100px; }
+  .intermission-holding-content .intermission-message { gap: 28px; }
+  .intermission-holding-content .intermission-invitation { font-size: clamp(21px, 4.6vw, 36px); }
+  .intermission-holding-content .intermission-return { gap: 14px; padding: 25px 26px 30px; border-width: 2px; border-radius: 20px; }
+  .intermission-holding-content .intermission-return-lead { font-size: clamp(18px, 4.2vw, 32px); }
+  .intermission-holding-content .intermission-return-duration { gap: 16px; }
+  .intermission-holding-content .intermission-return-number { font-size: clamp(82px, 20vw, 150px); }
+  .intermission-holding-content .intermission-return-unit { font-size: clamp(12px, 3vw, 21px); }
+  .intermission-holding-content .intermission-next { font-size: clamp(18px, 4vw, 30px); }
+  .intermission-complete-copy,
+  .intermission-holding-content .intermission-complete-copy { font-size: clamp(28px, 7vw, 52px); }
+}
+
+@media (max-width: 800px) and (max-height: 540px) {
+  #intermission { padding: 24px 20px; }
+  #intermission .intermission-content,
+  .intermission-holding-content { padding-bottom: 20px; }
+  .intermission-message,
+  .intermission-holding-content .intermission-message { gap: 14px; }
+  .intermission-invitation,
+  .intermission-holding-content .intermission-invitation { font-size: clamp(17px, 5vh, 24px); line-height: 1.2; }
+  .intermission-return,
+  .intermission-holding-content .intermission-return { gap: 6px; padding: 12px 30px 16px; border-radius: 14px; }
+  .intermission-return-lead,
+  .intermission-holding-content .intermission-return-lead { font-size: 18px; }
+  .intermission-return-duration,
+  .intermission-holding-content .intermission-return-duration { gap: 15px; }
+  .intermission-return-number,
+  .intermission-holding-content .intermission-return-number { font-size: 20vh; }
+  .intermission-return-unit,
+  .intermission-holding-content .intermission-return-unit { font-size: 3vh; }
+  .intermission-next,
+  .intermission-holding-content .intermission-next { font-size: clamp(16px, 4.8vh, 22px); }
+  .intermission-food { width: 34%; }
+  .intermission-drinks { width: 28%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intermission-glint { animation: none; }
+}

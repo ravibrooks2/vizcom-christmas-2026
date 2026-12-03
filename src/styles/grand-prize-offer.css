@@ -1,0 +1,130 @@
+/* A separate title layer keeps the grand-prize artwork crisp on the 4K canvas. */
+.stage .view.finale-offer .grand-prize-offer {
+  --slide-fit-offset: inherit;
+  width: 100%;
+  max-width: none;
+  gap: clamp(48px, calc(4 * var(--slide-vh)), 100px);
+}
+
+.grand-prize-offer-heading {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, calc(1.2 * var(--slide-vh)), 28px);
+  width: min(100%, 1900px);
+  min-width: 0;
+  opacity: 0;
+  transform-origin: center;
+}
+
+/* Reserve the complete final layout while the prize waits below the viewport. */
+.grand-prize-offer[data-offer-beat="0"] .offer-prize-image {
+  visibility: hidden;
+}
+
+.grand-prize-offer-title {
+  width: 100%;
+  margin: 0;
+  font-size: inherit;
+  line-height: 1;
+}
+
+.grand-prize-offer-title-art {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 2101 / 572;
+  overflow: hidden;
+}
+
+.grand-prize-offer-title-art img {
+  position: absolute;
+  left: var(--grand-title-left);
+  top: var(--grand-title-top);
+  display: block;
+  width: var(--grand-title-width);
+  max-width: none;
+  height: auto;
+}
+
+.stage .grand-prize-offer .offer-prize-image {
+  --prize-border-width: 10px;
+  --prize-glow-blur: 28px;
+  --prize-glow-core: rgb(255 255 232 / 95%);
+  --prize-glow-near: rgb(255 214 136 / 70%);
+  --prize-glow-far: rgb(255 156 71 / 35%);
+  flex: 0 0 auto;
+  width: min(100%, 2630px);
+  max-width: 2630px;
+  aspect-ratio: 1672 / 941;
+  border: 0;
+  background: #10070d;
+}
+
+.grand-prize-offer .offer-prize-photo {
+  height: 100%;
+  object-fit: contain;
+}
+
+.grand-prize-glint {
+  position: absolute;
+  z-index: 3;
+  display: block;
+  width: clamp(64px, calc(4 * var(--slide-vw)), 154px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 0 14px #ffb45a) drop-shadow(0 0 40px rgb(255 181 91 / 65%));
+}
+
+.grand-prize-glint::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #fffbe9;
+  clip-path: polygon(50% 0, 57% 42%, 100% 50%, 57% 58%, 50% 100%, 43% 58%, 0 50%, 43% 42%);
+}
+
+.grand-prize-glint--upper {
+  top: 32%;
+  left: -2.3%;
+}
+
+.grand-prize-glint--lower {
+  right: -13%;
+  bottom: 7%;
+}
+
+@container presentation (max-width: 800px) {
+  .stage .finale-offer {
+    padding: clamp(32px, 8vh, 64px) 28px 64px;
+  }
+
+  .stage .view.finale-offer .grand-prize-offer {
+    gap: clamp(40px, 7vh, 64px);
+  }
+
+  .grand-prize-offer-heading {
+    gap: 16px;
+  }
+
+  .stage .grand-prize-offer .offer-prize-image {
+    --prize-border-width: 4px;
+    --prize-glow-blur: 14px;
+    padding: 0;
+  }
+
+  .grand-prize-glint {
+    width: 30px;
+    filter: drop-shadow(0 0 6px #ffb45a) drop-shadow(0 0 16px rgb(255 181 91 / 65%));
+  }
+
+  .grand-prize-glint--upper {
+    top: 32%;
+    left: -12px;
+  }
+
+  .grand-prize-glint--lower {
+    right: -7%;
+  }
+}
