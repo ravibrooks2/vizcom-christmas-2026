@@ -4,12 +4,12 @@ import { grandPrize } from '../../../data/prizes.js'
 import { grandPrizeTitleArtwork } from '../../../data/grandPrizeArtwork.js'
 import '../../../styles/grand-prize-offer.css'
 
-export function FinaleOfferSlide({ beat, onExpandPrize }) {
+export function FinaleOfferSlide({ slide, beat, onExpandPrize }) {
   const [left, top, width, height] = grandPrizeTitleArtwork.crop
   return (
     <div className="slide-content grand-prize-offer" data-offer-beat={beat}>
       <header className="grand-prize-offer-heading">
-        <h2 id="finale-offer-heading" className="grand-prize-offer-title">
+        <h2 id={`${slide?.id || 'finale-offer'}-heading`} className="grand-prize-offer-title">
           <span className="visually-hidden">{finaleOfferCopy.heading.join(' ')}</span>
           <span className="grand-prize-offer-title-art" aria-hidden="true"
             style={{ aspectRatio: `${width} / ${height}`,

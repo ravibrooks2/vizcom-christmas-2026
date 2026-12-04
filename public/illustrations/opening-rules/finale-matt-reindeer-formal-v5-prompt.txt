@@ -1,0 +1,14 @@
+Mode: built-in image_gen.imagegen; targeted background-extraction and suit-colour edit; transparent_background=true.
+Image 1 edit target: finale-matt-reindeer-formal-v4.png, using the previously approved likeness and muscular builds.
+Output: finale-matt-reindeer-formal-v5.png, native 1536 x 1024 RGBA pixels and alpha retained without postprocessing. Matt's jacket, waistcoat and trousers are black.
+Alpha verification: the formerly hazy top-center gap (704,0)-(784,160) is now entirely alpha=0; sampled (768,0), (760,100), (512,0), (1024,40) are alpha=0. Other clear exterior regions contain only isolated alpha=1 quantization specks, none above 1/255 opacity; no broad visible haze. Previous versions retained as history.
+
+Use case: background-extraction / precise-object-edit.
+Image 1 is the EDIT TARGET. The user has approved these exact two characters and their current likeness, hair, expression, muscular athletic builds, pose, proportions and formal styling. Preserve those exactly.
+
+Make ONLY these two changes:
+1. Remove EVERY trace of the background and make a clean, professional transparent cutout. The current image has unwanted translucent grey, white, gold and brown haze behind and between the figures. Erase all of it to alpha=0, including the top-center grey-white patch, the gaps between antlers, the entire space between the characters, the spaces beside and beneath their legs, and all space around the open hand and microphone. This must be true empty transparent alpha, not a painted checkerboard, black field, white backdrop or partially transparent fog. Retain clean detailed antler/hair/fur/clothing edges, but NO broad glow, halo, mist, vignette, spotlight cone, diffuse shadow, floor, background or atmospheric pixels anywhere outside the actual character silhouettes. Do not simulate transparency visually. The stage lighting/background will be supplied separately in the presentation.
+2. Change only Matt's navy suit to a rich BLACK suit: black jacket, black waistcoat and black full-length trousers with realistic soft charcoal fabric highlights. Keep his emerald tie, white shirt, ivory pocket square, black Oxford shoes, microphone, glasses and exact face from this image.
+
+Everything else must remain exactly as approved: Matt on the right with this face and swept-back hair, muscular lean body and presenting hand; masculine muscular lean stag on the left in his existing black/emerald tuxedo, black bow tie and gold horseshoe; existing antlers and small fairy lights; all anatomy, faces, poses, framing, scale, positions, detailed rendering and warm surface illumination. Both full bodies and every antler/hand/hoof/shoe entirely contained in the same 1536x1024 landscape canvas. No new props or text. Output RGBA PNG with truly empty transparent exterior and gaps.
+

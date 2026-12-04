@@ -17,5 +17,5 @@ export const openingRulesArtwork = {
   decisionVaultRisk: { file: 'decision-vault-risk-it-frame.png', width: 2172, height: 724 },
   riskEntryConfirmed: { file: 'risk-entry-confirmed.png', width: 2172, height: 724, crop: [30, 122, 2113, 489] },
   letsBeginReindeer: { file: 'lets-begin-av-reindeer-manager-excited-v2.png', width: 1536, height: 1024 },
-  finaleAnticipation: { file: 'finale-matt-reindeer-formal-v3.png', width: 1536, height: 1024 },
+  finaleAnticipation: { file: 'finale-matt-reindeer-formal-v5.png', width: 1536, height: 1024 },
 }

@@ -79,6 +79,87 @@ function assertNumericLoop(animation) {
 
 const complete = (animations) => animations.forEach(animation => animation.complete())
 
+test('preview readiness reports the current raw input only after both reels stop', (t) => {
+  const animations = mockAnimation(t)
+  const readiness = []
+  const cancel = animateWinnerNumberCounter(fakeDisplay(), '42', fakeCounter(), {
+    motionQuery: fakePreference(), onPreviewChange: (value) => readiness.push(value),
+  })
+  t.after(cancel)
+  assert.deepEqual(readiness, [null])
+  animations[0].complete()
+  assert.deepEqual(readiness, [null])
+  animations[1].complete()
+  assert.deepEqual(readiness, [null, '42'])
+  complete(animations)
+  assert.deepEqual(readiness, [null, '42'])
+})
+
+test('cancelled previews cannot show a previous reaction after editing', (t) => {
+  const animations = mockAnimation(t)
+  const readiness = []
+  const display = fakeDisplay(), counter = fakeCounter()
+  const options = { motionQuery: fakePreference(), onPreviewChange: (value) => readiness.push(value) }
+  const cancelOld = animateWinnerNumberCounter(display, '42', counter, options)
+  cancelOld()
+  const cancelNew = animateWinnerNumberCounter(display, '61', counter, options)
+  t.after(cancelNew)
+  complete(animations.slice(0, 2))
+  assert.deepEqual(readiness, [null, null])
+  complete(animations.slice(2))
+  assert.deepEqual(readiness, [null, null, '61'])
+})
+
+test('reduced-motion preview readiness retains the reel stagger and never awards', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  const readiness = [], onComplete = t.mock.fn()
+  const cancel = animateWinnerNumberCounter(fakeDisplay(), '5', fakeCounter(), {
+    motionQuery: fakePreference(true), onPreviewChange: (value) => readiness.push(value), onComplete,
+  })
+  t.after(cancel)
+  t.mock.timers.tick(WINNER_NUMBER_DEBOUNCE_MS)
+  t.mock.timers.tick(WINNER_NUMBER_REEL_DELAY_MS - 1)
+  assert.deepEqual(readiness, [null, null])
+  t.mock.timers.tick(1)
+  assert.deepEqual(readiness, [null, null, '5'])
+  assert.equal(onComplete.mock.callCount(), 0)
+})
+
+test('live motion changes clear a completed reaction until the refreshed preview finishes', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  const animations = mockAnimation(t), readiness = [], display = fakeDisplay()
+  const preference = fakePreference()
+  const cancel = animateWinnerNumberCounter(display, '42', fakeCounter(), {
+    motionQuery: preference, onPreviewChange: value => readiness.push(value),
+  })
+  t.after(cancel)
+  complete(animations)
+  assert.deepEqual(readiness, [null, '42'])
+  preference.setMatches(true)
+  assert.equal(slotValue(display), null)
+  assert.equal(display.placeholder.textContent, '40')
+  assert.deepEqual(readiness, [null, '42', null])
+  complete(animations)
+  assert.deepEqual(readiness, [null, '42', null], 'Cancelled animation callbacks cannot restore readiness')
+  t.mock.timers.tick(WINNER_NUMBER_REEL_DELAY_MS)
+  assert.equal(slotValue(display), '42')
+  assert.deepEqual(readiness, [null, '42', null, '42'])
+})
+
+test('empty rolling, malformed input, inactive entry and final logos never report numeric readiness', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  const animations = mockAnimation(t), readiness = []
+  for (const [value, extra] of [['', {}], ['abc', {}], ['42', { active: false }], ['42', { settling: true }]]) {
+    const cancel = animateWinnerNumberCounter(fakeDisplay(), value, fakeCounter(), {
+      motionQuery: fakePreference(), onPreviewChange: (value) => readiness.push(value), ...extra,
+    })
+    complete(animations)
+    t.mock.timers.tick(2000)
+    cancel()
+  }
+  assert.ok(readiness.every(value => value === null))
+})
+
 test('the shared reel layout keeps numeric previews and a final Vizcom logo after the numeric cycles', () => {
   assert.equal(SYMBOLS.length, 31)
   assert.equal(SYMBOLS.slice(0, 30).join(''), '012345678901234567890123456789')

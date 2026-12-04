@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { grandPrize, prizes } from '../data/prizes.js'
 import { grandWinnerBackgroundUrl, grandWinnerAssetUrls } from '../data/grandWinnerArtwork.js'
+import { winnerSuccessArtworks, grandWinnerSuccessArtwork } from '../features/draw/model/winnerSuccessArtwork.js'
 import { holdingPhotos } from '../data/photos.js'
 import { winnerSlotArtworkUrl, winnerSlotDecorations } from '../data/winnerSlotArtwork.js'
 import { ChristmasCorners, ChristmasLights } from '../components/ChristmasCorners.jsx'
@@ -16,7 +17,6 @@ import { optInDecorations } from '../data/optInDecorations.js'
 import { FinaleResultsSlide } from '../features/finale/components/FinaleResultsSlide.jsx'
 import { FinaleOfferSlide } from '../features/finale/components/FinaleOfferSlide.jsx'
 import { FinaleAnticipationSlide } from '../features/finale/components/FinaleAnticipationSlide.jsx'
-import { MysteryTeaserSlide } from '../features/finale/components/MysteryTeaserSlide.jsx'
 import { LetsBeginSlide } from '../features/finale/components/LetsBeginSlide.jsx'
 import { GameTitleSlide } from '../features/finale/components/GameTitleSlide.jsx'
 import { DecisionOutcomeSlide } from '../features/finale/components/DecisionOutcomeSlide.jsx'
@@ -57,8 +57,10 @@ const riskItBackgroundUrl = `${import.meta.env.BASE_URL}backgrounds/risk-it-chri
 const letsBeginBackgroundUrl = `${import.meta.env.BASE_URL}backgrounds/lets-begin-av-stage.png`
 const aiAwardBackgroundUrl = `${import.meta.env.BASE_URL}backgrounds/ai-competition-av-stage.png`
 const aiAwardForegroundUrl = `${import.meta.env.BASE_URL}illustrations/ai-competition/ai-av-award-mascot.png`
+const resultsCelebrationBackgroundUrl = `${import.meta.env.BASE_URL}backgrounds/finale-winners-celebration.png`
+const resultsTitleUrl = `${import.meta.env.BASE_URL}illustrations/finale/thats-a-wrap.png`
 const contendersBackgroundUrl = `${import.meta.env.BASE_URL}backgrounds/grand-prize-contenders/01-finalists-stage.png`
-const intermissionBackgroundUrl = `${import.meta.env.BASE_URL}illustrations/intermission/break-party-background.png`
+const intermissionBackgroundUrl = `${import.meta.env.BASE_URL}illustrations/intermission/break-party-background-management.png`
 const johnChristmasBackgroundUrl = `${import.meta.env.BASE_URL}backgrounds/under-the-christmas-tree-fireplace.png`
 const johnChristmasPortraitBackgroundUrl = `${import.meta.env.BASE_URL}backgrounds/under-the-christmas-tree-fireplace-portrait.png`
 const grandPrizeTitleUrl = `${import.meta.env.BASE_URL}illustrations/grand-prize/grand-prize-title.png`
@@ -75,9 +77,11 @@ export default function App() {
     // Retain decoded artwork so reel symbols, decorations and finale cards are ready to show.
     const images = [winnerSlotArtworkUrl, grandPrizeBackgroundUrl, fastSevenBackgroundUrl, decisionVaultBackgroundUrl, takeItBackgroundUrl, riskItBackgroundUrl, letsBeginBackgroundUrl, contendersBackgroundUrl,
       johnChristmasBackgroundUrl, johnChristmasPortraitBackgroundUrl, intermissionBackgroundUrl, thankYouArtworkUrl, aiAwardBackgroundUrl, aiAwardForegroundUrl,
+      resultsCelebrationBackgroundUrl, resultsTitleUrl,
       `${import.meta.env.BASE_URL}illustrations/intermission/break-food-platter.png`,
       `${import.meta.env.BASE_URL}illustrations/intermission/break-drinks.png`,
       grandPrizeTitleUrl, `${import.meta.env.BASE_URL}${grandPrize.image}`, ...grandWinnerAssetUrls,
+      ...[...winnerSuccessArtworks, grandWinnerSuccessArtwork].map(({ src }) => `${import.meta.env.BASE_URL}${src}`),
       `${import.meta.env.BASE_URL}illustrations/opening-rules/festive-christmas-card.png`,
       ...Object.values(winnerSlotDecorations).map(({ src }) => src),
       ...optInDecorations.map(({ src }) => src),
@@ -174,6 +178,7 @@ export default function App() {
   const intermissionBackground = slide.id === 'intermission' && !state.holdingMode
   const thankYouBackground = slide.type === 'thank-you' && !state.holdingMode
   const aiAwardBackground = slide.type === 'ai-award' && !state.holdingMode
+  const resultsCelebrationBackground = slide.type === 'results' && !state.holdingMode
   let slideBackgroundUrl
   if (theatreBackground) slideBackgroundUrl = grandPrizeBackgroundUrl
   else if (johnChristmasBackground) slideBackgroundUrl = johnChristmasBackgroundUrl
@@ -187,6 +192,7 @@ export default function App() {
   else if (intermissionBackground) slideBackgroundUrl = intermissionBackgroundUrl
   else if (thankYouBackground) slideBackgroundUrl = thankYouArtworkUrl
   else if (aiAwardBackground) slideBackgroundUrl = aiAwardBackgroundUrl
+  else if (resultsCelebrationBackground) slideBackgroundUrl = resultsCelebrationBackgroundUrl
   const prizeHighlighted = !state.holdingMode && (
     (slide.type === 'prize' && !winnerCelebration && (state.beat >= 2 || Boolean(winnerEntry))) ||
     (slide.type === 'offer' && state.beat >= 1)
@@ -195,7 +201,6 @@ export default function App() {
   switch (slide.type) {
     case 'thank-you': content = <ThankYouSlide slide={slide} />; break
     case 'game-title': content = <GameTitleSlide slide={slide} beat={state.beat} />; break
-    case 'mystery': content = <MysteryTeaserSlide slide={slide} beat={state.beat} onExpandPrize={expandPrize} />; break
     case 'lets-begin': content = <LetsBeginSlide slide={slide} beat={state.beat} />; break
     case 'finale-anticipation': content = <FinaleAnticipationSlide slide={slide} holding={Boolean(state.holdingMode)} />; break
     case 'rules': content = <EligibilityRulesSlide slide={slide} beat={state.beat} />; break
@@ -227,7 +232,7 @@ export default function App() {
         {slide.isGrand && <GrandFinaleShortlist entries={entries} beat={state.beat} />}
       </PrizeSlide>
       break
-    case 'offer': content = <FinaleOfferSlide beat={state.beat} onExpandPrize={expandPrize} />; break
+    case 'offer': content = <FinaleOfferSlide slide={slide} beat={state.beat} onExpandPrize={expandPrize} />; break
     case 'choices':
       content = <FinaleChoicesSlide prizes={prizes} winners={state.winners} snapshot={state.finale}
         entries={entries} returnedPrizes={returnedPrizes}
@@ -235,20 +240,20 @@ export default function App() {
       break
     case 'results':
       content = <FinaleResultsSlide prizes={prizes} winners={state.winners} snapshot={state.finale}
-        entries={entries} isComplete={isComplete} />
+        entries={entries} isComplete={isComplete} holding={Boolean(state.holdingMode)} />
       break
     default: content = slide.id === 'intermission'
       ? <IntermissionSlide slide={slide} beat={state.beat} remainingMs={breakRemainingMs} />
       : <IntroSlide slide={slide} beat={state.beat} />
   }
 
-  return <div className={`presentation-app${testMode ? ' test-mode' : ''}${winnerRevealed ? ' winner-revealed' : ''}${prizeHighlighted ? ' prize-highlighted' : ''}${theatreBackground ? ' grand-prize-background' : ''}${johnChristmasBackground ? ' john-christmas-background' : ''}${fastSevenBackground ? ' fast-seven-background' : ''}${fastSevenPrizeBackground ? ' fast-seven-prize-background' : ''}${vaultDecisionBackground ? ' vault-decision-background' : ''}${grandWinnerBackground ? ' grand-winner-background' : ''}${takeItBackground ? ' take-it-background' : ''}${riskItBackground ? ' risk-it-background' : ''}${letsBeginBackground ? ' lets-begin-background' : ''}${contendersStageBackground ? ' contenders-stage-background' : ''}${thankYouBackground ? ' thank-you-background' : ''}${aiAwardBackground ? ' ai-award-background' : ''}${summerSlide ? ' summer-presentation' : ''}`}>
+  return <div className={`presentation-app${testMode ? ' test-mode' : ''}${winnerRevealed ? ' winner-revealed' : ''}${prizeHighlighted ? ' prize-highlighted' : ''}${theatreBackground ? ' grand-prize-background' : ''}${johnChristmasBackground ? ' john-christmas-background' : ''}${fastSevenBackground ? ' fast-seven-background' : ''}${fastSevenPrizeBackground ? ' fast-seven-prize-background' : ''}${vaultDecisionBackground ? ' vault-decision-background' : ''}${grandWinnerBackground ? ' grand-winner-background' : ''}${takeItBackground ? ' take-it-background' : ''}${riskItBackground ? ' risk-it-background' : ''}${letsBeginBackground ? ' lets-begin-background' : ''}${contendersStageBackground ? ' contenders-stage-background' : ''}${thankYouBackground ? ' thank-you-background' : ''}${aiAwardBackground ? ' ai-award-background' : ''}${resultsCelebrationBackground ? ' finale-results-background' : ''}${summerSlide ? ' summer-presentation' : ''}`}>
     <PrizeBackdrop visible={prizeHighlighted} image={slideBackgroundUrl}
       mobileImage={johnChristmasBackground ? johnChristmasPortraitBackgroundUrl : undefined} />
     {slide.type === 'prize' && !winnerCelebration && <WinnerBackdrop key={slide.id} number={winner} visible={winnerRevealed}
       celebrate={winnerStatus === 'keep'} />}
-    <ChristmasCorners hidden={Boolean(state.holdingMode) || winnerRevealed || theatreBackground || summerSlide || fastSevenPrizeBackground || contendersStageBackground || intermissionBackground || thankYouBackground} />
-    <ChristmasLights hidden={Boolean(state.holdingMode) || theatreBackground || summerSlide || fastSevenPrizeBackground || contendersStageBackground || intermissionBackground || thankYouBackground} />
+    <ChristmasCorners hidden={Boolean(state.holdingMode) || winnerRevealed || theatreBackground || summerSlide || fastSevenPrizeBackground || contendersStageBackground || intermissionBackground || thankYouBackground || resultsCelebrationBackground} />
+    <ChristmasLights hidden={Boolean(state.holdingMode) || theatreBackground || summerSlide || fastSevenPrizeBackground || contendersStageBackground || intermissionBackground || thankYouBackground || resultsCelebrationBackground} />
     <main ref={stageRef} className="stage" aria-label="Vizcom Christmas - The Fast 7: Risk It or Take It"
       tabIndex={-1} hidden={Boolean(state.holdingMode)} aria-hidden={Boolean(state.holdingMode)}>
       <section key={presentationKey} id={slide.id}
@@ -261,7 +266,7 @@ export default function App() {
     {state.holdingMode && <HoldingScreen key={state.holdingMode} mode={state.holdingMode}
       intermissionSlide={slide.id === 'intermission' && state.holdingMode === 'placeholders' ? slide : undefined}
       remainingMs={breakRemainingMs}
-      textHidden={state.textHidden} onResume={() => dispatch({ type: 'RESUME' })} />}
+      textHidden={state.textHidden} onResume={() => dispatch({ type: 'RESUME' })} onNext={next} />}
     {state.message && !state.holdingMode && !state.dialog && <p className="hint" role="status">{state.message}</p>}
     {testMode && <TestModeSidebar draw={draw} onAction={dispatch} />}
     {activeImageSpotlight && <ImageSpotlight image={activeImageSpotlight} onClose={closeImageSpotlight} />}

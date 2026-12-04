@@ -185,3 +185,63 @@ test('manually showing illustrations consumes this visit without changing other 
   assert.equal(holding.holdingMode, 'placeholders')
   assert.equal(holding.intermissionHoldingStarted, false)
 })
+
+test('Next leaves a manually or automatically held break in one press without replaying early reveals', () => {
+  const winners = Object.fromEntries(prizes.map((prize, index) => [prize.id, String(index + 1).padStart(2, '0')]))
+  for (const [beat, automatic] of [[0, false], [1, false], [2, true]]) {
+    const ready = dispatch(stateOn('intermission', beat, { winners }), 'START_INTERMISSION_COUNTDOWN', { nowMs: 1000 })
+    const holding = automatic ? drawReducer(ready, holdingAction(ready)) : dispatch(ready, 'TOGGLE_HOLDING')
+    const before = structuredClone(holding)
+    const next = dispatch(holding, 'NEXT')
+    assert.equal(slideFor(next).id, 'special-thanks')
+    assert.equal(next.beat, 0)
+    assert.equal(next.holdingMode, null)
+    assert.equal(next.intermissionEndsAt, holding.intermissionEndsAt)
+    assert.equal(next.intermissionHoldingStarted, false)
+    assert.equal(next.winners, holding.winners)
+    assert.equal(next.finale, holding.finale)
+    assert.deepEqual(next.decisionRounds, holding.decisionRounds)
+    assert.equal(next.dialog, null)
+    assert.equal(next.winnerEntryPending, null)
+    assert.equal(next.winnerDockPending, null)
+    assert.equal(drawReducer(next, holdingAction(holding)), next, 'The old holding timer cannot affect the next slide')
+    assert.deepEqual(holding, before, 'The prior held state remains unchanged')
+  }
+})
+
+test('Next does not leave other pauses, photo slideshows or a break with pending winner work', () => {
+  for (const state of [
+    dispatch(stateOn('title'), 'TOGGLE_HOLDING'),
+    dispatch(stateOn('special-thanks'), 'TOGGLE_HOLDING'),
+    { ...stateOn('intermission'), holdingMode: 'photos' },
+    { ...stateOn('intermission'), holdingMode: 'other' },
+  ]) assert.equal(dispatch(state, 'NEXT'), state)
+
+  const holding = dispatch(stateOn('intermission', 0), 'TOGGLE_HOLDING')
+  for (const pending of [
+    { dialog: 'amazon' },
+    { winnerEntryPending: { slideId: 'amazon' } },
+    { winnerDockPending: { slideId: 'amazon' } },
+    { winnerReveal: { slideId: 'amazon' } },
+  ]) {
+    const busy = { ...holding, ...pending }
+    assert.equal(dispatch(busy, 'NEXT'), busy)
+  }
+})
+
+test('H and Escape actions still resume the same early or completed break without advancing', () => {
+  for (const beat of [0, 2]) {
+    const ready = dispatch(stateOn('intermission', beat), 'START_INTERMISSION_COUNTDOWN', { nowMs: 1000 })
+    const holding = beat === 2 ? drawReducer(ready, holdingAction(ready)) : dispatch(ready, 'TOGGLE_HOLDING')
+    for (const type of ['TOGGLE_HOLDING', 'RESUME']) {
+      const resumed = dispatch(holding, type)
+      assert.equal(slideFor(resumed).id, 'intermission')
+      assert.equal(resumed.beat, beat)
+      assert.equal(resumed.holdingMode, null)
+      assert.equal(resumed.intermissionHoldingStarted, true)
+      assert.equal(resumed.intermissionEndsAt, holding.intermissionEndsAt)
+      assert.equal(resumed.winners, holding.winners)
+      assert.equal(resumed.finale, holding.finale)
+    }
+  }
+})

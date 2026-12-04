@@ -73,7 +73,7 @@
 
 /* The decorated entry card sits above the confirmation badge on RISK IT. */
 .risk-it-background .stage .game-outcome--enter { gap: 12px; }
-.risk-it-background .game-outcome--enter .opening-slide-body { gap: 8px; }
+.risk-it-background .game-outcome--enter .opening-slide-body { gap: 8px; top: -100px; }
 .risk-it-background .game-outcome-confirmation { width: min(100%, 1500px); }
 .risk-it-background .game-outcome-confirmation > .opening-illustration { width: 100%; }
 .confirmation-confetti { position: absolute; z-index: 2; inset: 0; overflow: visible; pointer-events: none; }
@@ -136,7 +136,7 @@
   .game-outcome-person.is-entered { border-width: 3px; }
   .game-outcome .game-outcome-name { font-size: 30px; }
   .risk-it-background .stage .game-outcome--enter { gap: 18px; }
-  .risk-it-background .game-outcome--enter .opening-slide-body { gap: 12px; }
+  .risk-it-background .game-outcome--enter .opening-slide-body { gap: 12px; top: -16px; }
   .risk-it-background .game-outcome--enter .game-outcome-stage { width: min(86%, 1800px); }
   .risk-it-background .game-outcome--enter .game-outcome-person.is-entered { min-height: 120px; padding: 2cqi 0 10cqi; border-width: 3px; }
   .risk-it-background .game-outcome-entry-content { gap: 4px; }

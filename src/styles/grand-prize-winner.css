@@ -101,6 +101,8 @@
 .grand-prize-confetti-piece:nth-child(4n) { height: 1.4cqi; width: .45cqi; border-radius: 50% 1px; }
 
 @container presentation (max-width: 800px) {
+  .grand-prize-celebration .winner-photo-border--upper-left { left: -17%; }
+  .grand-prize-celebration .winner-photo-border--lower-right { right: -17%; }
   .grand-prize-celebration .winner-photo-surface { --prize-border-width: 3px; --prize-border-radius: 12px; }
   .grand-prize-celebration .take-it-mini-card { border-radius: 5px; }
 }

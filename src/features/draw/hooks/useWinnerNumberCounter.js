@@ -29,7 +29,7 @@ function selectionMotion(position, start, target, duration) {
 
 /** Preview the entered digits, then celebrate confirmation without choosing a winner. */
 export function animateWinnerNumberCounter(display, value, counter, {
-  active = true, settling = false, onComplete, motionQuery,
+  active = true, settling = false, onComplete, onPreviewChange, motionQuery,
 } = {}) {
   const raw = String(value ?? '')
   const tracks = Array.from(display.querySelectorAll('[data-winner-slot-track]'))
@@ -42,11 +42,13 @@ export function animateWinnerNumberCounter(display, value, counter, {
   display.removeAttribute('data-slot-value')
 
   if ((!active && !settling) || (!raw && settling) || tracks.length !== 2) {
+    onPreviewChange?.(null)
     setStatic(true)
     setPlaceholder('')
     return () => {}
   }
   if (raw && !valid) {
+    onPreviewChange?.(null)
     setStatic(true)
     setPlaceholder('00')
     return () => {}
@@ -73,6 +75,7 @@ export function animateWinnerNumberCounter(display, value, counter, {
   }
 
   function beginPhase(nextMode) {
+    onPreviewChange?.(null)
     mode = nextMode
     generation += 1
     for (const animation of animations) animation.kill()
@@ -126,7 +129,10 @@ export function animateWinnerNumberCounter(display, value, counter, {
       finished[index] = true
       if (!finished.every(Boolean)) return
       if (finalSelection) finishSettling()
-      else display.setAttribute('data-slot-value', digits)
+      else {
+        display.setAttribute('data-slot-value', digits)
+        onPreviewChange?.(raw)
+      }
     }
 
     setStatic(preference.matches && !finalSelection)
@@ -212,14 +218,16 @@ export function animateWinnerNumberCounter(display, value, counter, {
   }
 }
 
-export function useWinnerNumberCounter(displayRef, value, { active = true, settling = false, onComplete } = {}) {
+export function useWinnerNumberCounter(displayRef, value, { active = true, settling = false, onComplete, onPreviewChange } = {}) {
   const counterRef = useRef({ reels: [{ position: 0 }, { position: 2 }] })
   const completionRef = useRef(onComplete)
+  const previewRef = useRef(onPreviewChange)
   const enabled = active || settling
 
   useLayoutEffect(() => {
     completionRef.current = onComplete
-  }, [onComplete])
+    previewRef.current = onPreviewChange
+  }, [onComplete, onPreviewChange])
 
   useLayoutEffect(() => {
     const display = displayRef.current
@@ -228,6 +236,7 @@ export function useWinnerNumberCounter(displayRef, value, { active = true, settl
       active: enabled,
       settling,
       onComplete: completionRef.current,
+      onPreviewChange: previewRef.current,
     })
   }, [displayRef, value, settling, enabled])
 }

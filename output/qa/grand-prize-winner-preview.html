@@ -12,6 +12,14 @@ import { grandPrize, prizes } from '/src/data/prizes.js'
 import { grandWinnerBackgroundUrl } from '/src/data/grandWinnerArtwork.js'
 import { useSlideLayout } from '/src/features/draw/hooks/useSlideLayout.js'
 import { usePrizeBorderMotion } from '/src/features/draw/hooks/usePrizeBorderMotion.js'
+// Exercise GSAP's reduced-motion branch without changing the computer's settings.
+if (new URLSearchParams(location.search).get('motion') === 'reduce') {
+  const matchMedia = window.matchMedia.bind(window)
+  window.matchMedia = (query) => query.includes('prefers-reduced-motion') ? {
+    media: query, matches: !query.includes('no-preference'), onchange: null,
+    addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {}, dispatchEvent() { return true },
+  } : matchMedia(query)
+}
 function Preview() {
   const [revision, setRevision] = useState(0)
   const [holding, setHolding] = useState(false)

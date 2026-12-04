@@ -17,7 +17,7 @@ export function FinaleAnticipationSlide({ slide, holding = false }) {
     <figure className="finale-anticipation-artwork" style={{ '--finale-anticipation-art-ratio': artwork.width / artwork.height }}>
       <img src={`${import.meta.env.BASE_URL}illustrations/opening-rules/${artwork.file}`}
         width={artwork.width} height={artwork.height} draggable={false} decoding="async"
-        alt="Matt presents in a tailored navy three-piece suit beside a broad-shouldered stag in a black tuxedo with emerald lapels, holding a golden horseshoe." />
+        alt="Matt and a mature stag have muscular athletic builds in fitted black formal suits. Matt wears a three-piece suit and round glasses; the stag wears a tuxedo with emerald lapels and holds a golden horseshoe." />
     </figure>
   </div>
 }

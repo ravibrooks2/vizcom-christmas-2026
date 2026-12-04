@@ -30,9 +30,9 @@ export function useFinaleOfferMotion(stageRef, { slide, state, dispatch }) {
   })
 
   useLayoutEffect(() => {
-    if (slide.id !== 'finale-offer') return
+    if (slide.type !== 'offer') return
     const stage = stageRef.current
-    const view = stage?.querySelector('#finale-offer')
+    const view = stage?.querySelector(`#${slide.id}`)
     const content = view?.querySelector('.grand-prize-offer')
     const heading = content?.querySelector('.grand-prize-offer-heading')
     const prize = content?.querySelector('.offer-prize-image')

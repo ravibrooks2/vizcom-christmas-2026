@@ -62,7 +62,7 @@ test('John’s prize introduction is one complete slide that waits for manual na
 })
 
 test('Let’s begin waits for manual Next, supports holding, and returns between Grand Prize and Amazon', () => {
-  let state = dispatch(stateOn('mystery-grand-prize'), 'NEXT')
+  let state = dispatch(stateOn('mystery-grand-prize', 1), 'NEXT')
   assert.equal(currentSlide(state).id, 'lets-begin')
   assert.equal(currentSlide(state).lastBeat, 0)
   assert.equal(state.beat, 0)

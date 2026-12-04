@@ -1,0 +1,30 @@
+Built-in imagegen. Final ninth image for the Grand Prize.
+
+INITIAL COMPOSITION
+Use case: identity-preserve.
+Asset type: a SPECIAL GRAND PRIZE happy Greg transparent PNG illustration for the gold Grand Prize winner presentation, the ninth and most spectacular in the happy Greg set.
+Input Image 1: the newly approved happy Greg double-thumbs-up version: preserve Greg's exact older facial identity, white shirt, warm dimensional painted Christmas art style, waist-up proportions and parchment/gold/burgundy bubble style. Input Image 2: Greg's original portrait for identity only. Greg must look like Greg, NOT a celebrity.
+Make this version joyously over-the-top and extra special: Spectacular long PLATINUM-BLOND rock-star mane, swept upward and backward from forehead into long flowing layered waves past the shoulders, topped with a beautifully detailed small polished GOLD CROWN. Glamorous stylized hair strands, NOT curly afro. The crown must not hide Greg's face.
+Expression: Ecstatic beaming celebratory laugh, happy eyes, lifted cheeks and relaxed joyful brows.
+Body language: Both arms raised overhead in a triumphant V, both open hands with fingers naturally spread, shoulders proud and chest forward. Entire hands and arms fully inside canvas with ample padding.
+Wardrobe remains Greg's WHITE long-sleeved collared button-up office shirt, sleeves to wrists, no logo/text, no jacket, no tie or costume. Clean shaven.
+Framing: wide landscape 1536x1024 canvas, ONE entire waist-up Greg on the LEFT with a speech bubble on the RIGHT. Pull back for BOTH RAISED HANDS, ALL FINGERS, BOTH ELBOWS, COMPLETE SHOULDERS, crown, whole hairstyle and torso down to waist to fit with generous transparent margin. Keep arms and hands clear of bubble and face. No cropped fingers, hands, shoulders or crown. Whole upper-body character occupies left 55%; bubble occupies upper right 45% with tail toward mouth.
+Large grand-prize bubble: ivory parchment, burgundy inside outline, extra polished GOLD outer edge with a few tiny gold star accents at its edge. Bold dark-burgundy SERIF capitals, balanced readable lines. Exact text ONLY: "YOU'VE WON THE GRAND PRIZE!".
+A few sparse celebratory GOLD and IVORY confetti pieces around the outer silhouette only, clean cutouts on alpha, none across face, lettering or hands. Keep everything legible and smiling. No other text, no award value, no number, no winner name, no garland, no bow, no prize machine.
+Style matches happy reference precisely: richly detailed realistic PAINTED Christmas illustration, warm golden highlights, subtle painted texture, realistic skin and cloth. Not a pasted photo or flat cartoon.
+Background: GENUINE TRANSPARENT ALPHA outside Greg, bubble and sparse gold accent pieces. NO dark gradient, aura, vignette, opaque background or checkerboard. No afro. Human anatomy: exactly two arms, two hands, five fingers per hand.
+
+TUXEDO EDIT
+Use case: precise-object-edit.
+Edit target: the supplied Grand Prize Greg illustration.
+CHANGE ONLY HIS CLOTHING to a beautifully tailored BLACK TUXEDO with black satin shawl lapels, a pristine WHITE pleated dress shirt and a polished GOLD BOW TIE. Both raised arms must have black tuxedo sleeves with small white shirt cuffs. Black jacket covers torso down to waist, naturally follows his raised-arm pose and shows convincing dimensional painted fabric and satin highlights. Small subtle gold pocket square optional.
+Preserve everything else EXACTLY: Greg's older facial identity, happy laughing expression, face and hair position/size, long platinum-blond rock-star mane, gold crown, both arms raised in victory, both open hands and all fingers, entire upper-body framing, polished gold-and-burgundy parchment bubble, exact text "YOU'VE WON THE GRAND PRIZE!", all gold star accents and sparse confetti, original 3:2 canvas composition and warm detailed PAINTED Christmas illustration style.
+Do not move, resize or crop shoulders, arms, hands, crown, hair or bubble. Do not alter facial anatomy. Both complete shoulders and every hand gesture must stay visible.
+Background must remain GENUINELY TRANSPARENT ALPHA outside the cutout. Preserve existing transparency. No opaque background, vignette, gradient or checkerboard. Only clothing changes. No afro.
+
+FINAL HAIR EDIT
+Use case: precise-object-edit.
+Edit target: supplied Grand Prize Greg in black tuxedo, crown and gold bow tie.
+CHANGE ONLY HIS BLOND HAIRSTYLE. Replace the extremely long, soft fluffy cascading hair with a more rugged, MASCULINE but still LUSCIOUS blond mane inspired by Thor's classic shoulder-length swept-back hair. Rich thick golden-blond textured WAVES, strong natural masculine hairline and squared temples, brushed backward off his forehead, controlled handsome volume on top, larger defined wavy locks moving backward along the sides, ending at collar/shoulder level. Hair looks full, glorious and funny on Greg, but not a waist-length princess wig, not a blowout, no ringlets, no soft rounded side wings. Keep it long enough to remain luscious. Do not give Greg a celebrity's face or a beard.
+PRESERVE EXACTLY: Greg's original older face, skin, facial expression and recognizable likeness; joyful open grin and eye direction; black tuxedo with satin lapels, white pleated dress shirt, GOLD bow tie and gold pocket square; detailed GOLD CROWN resting on top of the new hair; both arms raised overhead, both complete open hands and five fingers each; entire upper-body framing; parchment speech bubble with burgundy/gold rim and star accents; EXACT quote "YOU'VE WON THE GRAND PRIZE!"; sparse gold/ivory confetti; same warm dimensional PAINTED Christmas rendering and 3:2 composition. No zoom, no recrop, no new text, no changed pose.
+Background remains GENUINELY TRANSPARENT ALPHA outside existing cutout elements, including arm gaps. No opaque gradient, aura, vignette or checkerboard. No afro. Only hair changes.

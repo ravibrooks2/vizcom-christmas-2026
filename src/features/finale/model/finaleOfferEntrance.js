@@ -3,7 +3,7 @@ export const FINALE_OFFER_FADE_SECONDS = 0.65
 export const FINALE_OFFER_MOVE_SECONDS = 1.1
 
 export function canAutoRevealFinaleOffer(slide, state) {
-  return slide.id === 'finale-offer' && slide.type === 'offer' && state.beat === 0 &&
+  return slide.type === 'offer' && state.beat === 0 &&
     !state.holdingMode && !state.dialog && !state.winnerEntryPending &&
     !state.winnerDockPending && !state.winnerReveal
 }

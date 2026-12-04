@@ -1,0 +1,115 @@
+{
+  "generator": "built-in imagegen",
+  "framing": "waist-up, both shoulders and complete hand gestures in frame",
+  "background": "transparent RGBA",
+  "variants": [
+    {
+      "id": "01",
+      "special": false,
+      "file": "greg-happy-01-elvis-pompadour.png",
+      "hairstyle": "Elvis-inspired jet-black pompadour",
+      "message": "WE HAVE A WINNER!",
+      "pose": "Both hands raised near chest height giving TWO enthusiastic THUMBS UP; elbows naturally bent, shoulders open and proud. Both entire hands and elbows visible.",
+      "expression": "Huge warm toothy grin, bright open eyes and relaxed delighted eyebrows.",
+      "wardrobe": "white collared shirt",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "02",
+      "special": false,
+      "file": "greg-happy-02-beatles-mop-top.png",
+      "hairstyle": "Beatles-inspired dark mop-top",
+      "message": "THAT'S YOUR LUCKY NUMBER!",
+      "pose": "Playful double FINGER GUNS pointing slightly forward toward the lucky winner, index fingers extended and thumbs up, other fingers naturally curled. Keep both complete hands in frame at chest level, confident slight body lean.",
+      "expression": "Cheeky closed-mouth smile with one eyebrow playfully raised, friendly eye contact.",
+      "wardrobe": "white collared shirt",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "03",
+      "special": false,
+      "file": "greg-happy-03-ziggy-copper-shag.png",
+      "hairstyle": "Bowie-inspired copper Ziggy shag",
+      "message": "GO ON, TAKE A BOW—YOU'VE WON!",
+      "pose": "A theatrical small congratulatory BOW: one open hand rests over his heart and the other arm extends outward at lower-chest height with an open palm presenting the winner. Chest still visible and BOTH shoulders complete, torso facing mostly forward.",
+      "expression": "Amused gracious smile, head tipped forward very slightly in a playful congratulatory bow, kind sparkling eyes.",
+      "wardrobe": "white collared shirt",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "04",
+      "special": false,
+      "file": "greg-happy-04-nineties-curtains.png",
+      "hairstyle": "1990s heartthrob blond curtains",
+      "message": "NOW THAT'S WORTH SMILING ABOUT!",
+      "pose": "Both arms OPEN WIDE in a welcoming 'look at this winner' gesture, palms open and angled upward, elbows gently bent. Pull camera back enough that BOTH complete hands, elbows and shoulders are visible without stretching off canvas.",
+      "expression": "Open delighted laugh, crinkled smiling eyes and lifted cheeks; friendly and proud, never angry.",
+      "wardrobe": "white collared shirt",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "05",
+      "special": false,
+      "file": "greg-happy-05-fabio-golden-mane.png",
+      "hairstyle": "Fabio-inspired long golden mane",
+      "message": "WINNER, WINNER—CHRISTMAS DINNER!",
+      "pose": "CLAPPING in enthusiastic applause, both hands together visibly in front of his chest, naturally aligned palms and fingers, shoulders angled slightly in a lively celebratory posture. Both elbows and full shoulders in frame.",
+      "expression": "Hearty laughing smile, joyous open mouth, eyes narrowed naturally with laughter.",
+      "wardrobe": "white collared shirt",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "06",
+      "special": false,
+      "file": "greg-happy-06-beckham-frosted-spikes.png",
+      "hairstyle": "Beckham-inspired frosted spikes",
+      "message": "WELL, LOOK WHO GOT LUCKY!",
+      "pose": "One forearm lifted in a celebratory FIST PUMP with elbow bent beside shoulder; other hand rests loosely on hip. The entire raised fist and wrist, both shoulders and both elbows MUST remain in frame.",
+      "expression": "Exuberant victorious grin with teeth showing, excited raised eyebrows and happy wide eyes.",
+      "wardrobe": "white collared shirt",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "07",
+      "special": false,
+      "file": "greg-happy-07-eighties-side-ponytail.png",
+      "hairstyle": "1980s pop-star colourful side ponytail",
+      "message": "MERRY CHRISTMAS, YOU LUCKY THING!",
+      "pose": "One hand raised beside shoulder making a clear V-shaped PEACE SIGN, palm forward; other hand on hip. Casual slight shoulder tilt, warm playful personality. All fingers and the whole elbow visible.",
+      "expression": "A playful WINK with a broad friendly smile, relaxed brows and cheeky joy.",
+      "wardrobe": "white collared shirt",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "08",
+      "special": false,
+      "file": "greg-happy-08-country-silver-braids.png",
+      "hairstyle": "Country-icon long silver braids",
+      "message": "BIG CHEERS FOR OUR WINNER!",
+      "pose": "Both hands CUPPED around the sides of his smiling mouth as if calling a joyful congratulatory cheer, palms and fingers anatomically natural and not covering eyes or nose. Elbows out but fully inside the frame, both complete shoulders visible.",
+      "expression": "Beaming jubilant cheer with happy open smiling mouth, crow's feet and lifted cheeks; absolutely friendly, relaxed brows, not angry shouting.",
+      "wardrobe": "white collared shirt",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "09",
+      "special": true,
+      "file": "greg-happy-09-grand-prize-rockstar-king.png",
+      "hairstyle": "Rugged swept-back shoulder-length blond mane with gold crown",
+      "message": "YOU'VE WON THE GRAND PRIZE!",
+      "pose": "Both arms raised overhead in a triumphant V, both open hands with fingers naturally spread, shoulders proud and chest forward. Entire hands and arms fully inside canvas with ample padding.",
+      "expression": "Ecstatic beaming celebratory laugh, happy eyes, lifted cheeks and relaxed joyful brows.",
+      "wardrobe": "Black tuxedo with satin lapels, white dress shirt and gold bow tie",
+      "width": 1536,
+      "height": 1024
+    }
+  ]
+}

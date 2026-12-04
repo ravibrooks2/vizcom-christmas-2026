@@ -1,0 +1,17 @@
+Built-in imagegen.
+
+Use case: identity-preserve.
+Asset type: ONE standalone transparent PNG happy Greg winner-message illustration, from a consistent set of eight, for placing behind the existing Christmas garland.
+Input image 1 is the approved angry Greg art: use ONLY for his identity, entire-upper-body framing, white shirt, dimensional painted rendering and ivory/gold/burgundy speech-bubble style. Replace angry attitude entirely with the happy expression and NEW pose specified below. Input image 2 is Greg's original photo: lock his recognizable older face, age, nose, large ears, eyes, cheeks and natural skin lines. Do not give him the celebrity's face; ONLY borrow that hairstyle.
+Composition: wide landscape canvas approximately 1536x1024 (3:2), one whole waist-up Greg on the LEFT and one large readable speech bubble to his RIGHT at head height. Zoom out enough to include TOP OF HAIR, BOTH COMPLETE SHOULDERS including outside contours, BOTH UPPER ARMS, BOTH ELBOWS, EVERY HAND and all fingers, and whole white-shirt torso down to his waist. Put transparent padding around entire silhouette and bubble: no cropped shoulders, hands, elbows, hair or speech bubble. Do not let bubble hide his face, hands or shoulder contours. His lower torso will eventually be covered by garland, but DO NOT draw any garland, bow, number cabinet or other slide elements in the asset.
+Wardrobe: same WHITE long-sleeved collared button-up office shirt, natural warm painted fabric folds, white sleeves to wrists; no jacket, no tie, no costume, no text/logo on shirt. Clean-shaven Greg. Only hairstyle, pose and facial expression vary.
+Style: exactly match approved reference's richly detailed dimensional PAINTED Christmas illustration: realistic modeled illustrated face, warm golden highlights, subtle painterly texture, dimensional cloth and hair strands, clean cutout silhouette. Not a pasted photograph, flat cartoon, anime or toy.
+Speech bubble: one ivory parchment-filled oval, elegant burgundy inner rim and polished antique-gold outer border, subtle dimensional shading, tail pointing toward Greg's mouth. Bold DARK BURGUNDY SERIF capital letters, clean readable balanced lines. Include ONLY exact quote below, no other words, no variant names, no celebrity names and no numbering. Delete ALL previous error wording.
+Background: genuine TRANSPARENT ALPHA everywhere outside Greg and the speech bubble, including arm gaps. NO opaque background, dark/brown gradient, aura, vignette or checkerboard. No error messages. NO AFRO hairstyle in any version. Correct human anatomy with exactly two arms, two hands and five fingers per hand. Complete upper-body framing is essential.
+
+VARIANT 03
+Hairstyle: David Bowie's iconic Ziggy-era vivid copper-red feathered shag: pointed swept-out layers, longer at nape, narrow angular spiky silhouette. Hair only, no makeup, no lightning bolt and no changed facial identity.
+Facial expression: Amused gracious smile, head tipped forward very slightly in a playful congratulatory bow, kind sparkling eyes.
+Gesture and body language: A theatrical small congratulatory BOW: one open hand rests over his heart and the other arm extends outward at lower-chest height with an open palm presenting the winner. Chest still visible and BOTH shoulders complete, torso facing mostly forward.
+Exact speech bubble text, verbatim in uppercase: "GO ON, TAKE A BOW—YOU'VE WON!"
+This is HAPPY Greg celebrating a valid winning number. Keep his identity unmistakable and the entire upper body, both shoulders and every hand gesture fully visible.

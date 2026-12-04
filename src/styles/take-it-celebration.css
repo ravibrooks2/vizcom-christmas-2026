@@ -112,7 +112,7 @@
   bottom: -4.5cqi;
   justify-content: flex-end;
   gap: 2cqi;
-  width: 44%;
+  width: 52.8%; /* 20% larger cards, preserving their bottom-right anchor. */
   margin: 0;
 }
 .take-it-celebration--fullscreen .take-it-mini-card { flex-basis: 47%; width: 47%; }

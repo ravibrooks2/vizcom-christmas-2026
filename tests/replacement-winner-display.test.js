@@ -26,7 +26,7 @@ test('pre-lock replacement awards persist and revisit as completed recipients wi
   const awarded = returnedDraw()
   const restored = createDrawState(JSON.parse(JSON.stringify(awarded)))
   assert.deepEqual(restored.finale, awarded.finale)
-  let state = onSlide(restored, 'mystery-grand-prize', 0)
+  let state = onSlide(restored, 'mystery-grand-prize', 1)
   state = dispatch(state, 'NEXT')
   assert.equal(currentSlide(state).id, 'lets-begin')
   state = dispatch(state, 'NEXT')

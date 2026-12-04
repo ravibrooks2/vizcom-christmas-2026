@@ -1,17 +1,22 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { useWinnerNumberCounter } from '../hooks/useWinnerNumberCounter.js'
 import { useWinnerInputSelected } from '../hooks/useWinnerInputSelected.js'
 import { WinnerSlotReel } from './WinnerSlotReel.jsx'
 import { winnerEntryKeyAction } from '../model/winnerEntryKeyAction.js'
 import { winnerSlotDecorations } from '../../../data/winnerSlotArtwork.js'
 import { winnerErrorArtworkFor } from '../model/winnerErrorArtwork.js'
+import { winnerSuccessArtworkFor } from '../model/winnerSuccessArtwork.js'
 
-function SlotChristmasArtwork({ errorArtwork, errorMessage }) {
+function SlotChristmasArtwork({ errorArtwork, errorMessage, successArtwork }) {
   return <span className="winner-entry-artwork" aria-hidden="true">
     {errorArtwork && <span className="winner-entry-error-artwork" data-winner-error={errorArtwork.kind}>
       <img src={`${import.meta.env.BASE_URL}${errorArtwork.src}`} width={errorArtwork.width}
         height={errorArtwork.height} alt="" draggable="false" />
       {errorArtwork.fallback && <span className="winner-entry-error-bubble">{errorMessage}</span>}
+    </span>}
+    {successArtwork && <span className="winner-entry-success-artwork" data-winner-success={successArtwork.kind}>
+      <img src={`${import.meta.env.BASE_URL}${successArtwork.src}`} width={successArtwork.width}
+        height={successArtwork.height} alt="" draggable="false" />
     </span>}
     <img className="winner-entry-garland" {...winnerSlotDecorations.garland} alt="" draggable="false" />
     <img className="winner-entry-gifts" {...winnerSlotDecorations.gifts} alt="" draggable="false" />
@@ -21,15 +26,16 @@ function SlotChristmasArtwork({ errorArtwork, errorMessage }) {
   </span>
 }
 
-function NumberDisplay({ value, active, settling, onSettled, onResume, errorArtwork, errorMessage, children }) {
+function NumberDisplay({ value, active, settling, onSettled, onPreviewChange, onResume, errorArtwork, errorMessage, successArtwork, children }) {
   const displayRef = useRef(null)
-  useWinnerNumberCounter(displayRef, value, { active, settling, onComplete: onSettled })
+  useWinnerNumberCounter(displayRef, value, { active, settling, onComplete: onSettled, onPreviewChange })
 
   return <div className="winner-entry-number" data-number-phase={settling ? 'settling' : active ? 'ready' : 'inactive'}
     data-has-error={Boolean(errorArtwork)}
+    data-has-success={Boolean(successArtwork)}
     onClick={(event) => { if (event.target === event.currentTarget) onResume() }}>
     {children}
-    <SlotChristmasArtwork errorArtwork={errorArtwork} errorMessage={errorMessage} />
+    <SlotChristmasArtwork errorArtwork={errorArtwork} errorMessage={errorMessage} successArtwork={successArtwork} />
     {!active && !settling && <button type="button" className="winner-entry-resume" onClick={onResume}>
       <span className="winner-entry-resume-icon" aria-hidden="true">↵</span>
       Enter winning number
@@ -48,10 +54,12 @@ export function WinnerNumberEntry({
 }) {
   const inputRef = useRef(null)
   const inputSelected = useWinnerInputSelected()
+  const [previewedValue, setPreviewedValue] = useState(null)
   const number = String(value ?? '')
   const invalid = number.trim().length > 0 && !validation?.ok
   const errorMessage = invalid ? validation?.message || 'Enter a valid winning number.' : ''
   const errorArtwork = !settling ? winnerErrorArtworkFor(errorMessage) : null
+  const successArtwork = winnerSuccessArtworkFor({ slide, value: number, validation, previewedValue, settling })
   const counterActive = inputSelected || settling || invalid
 
   function resumeEntry() {
@@ -85,11 +93,11 @@ export function WinnerNumberEntry({
       <div className="winner-entry-content">
         <p id="winner-entry-label" className="visually-hidden">Winning number</p>
         <NumberDisplay value={number} active={counterActive} settling={settling} onSettled={onSettled} onResume={resumeEntry}
-          errorArtwork={errorArtwork} errorMessage={errorMessage}>
+          onPreviewChange={setPreviewedValue} errorArtwork={errorArtwork} errorMessage={errorMessage} successArtwork={successArtwork}>
           <output className="winner-entry-digits winner-entry-value" aria-labelledby="winner-entry-label"
             aria-live="polite" aria-atomic="true">{number}</output>
         </NumberDisplay>
-        <p className="visually-hidden" role="status" aria-live="polite" aria-atomic="true">{errorMessage}</p>
+        <p className="visually-hidden" role="status" aria-live="polite" aria-atomic="true">{errorMessage || successArtwork?.message}</p>
       </div>
     </div>
   }
@@ -117,7 +125,7 @@ export function WinnerNumberEntry({
     <div className="winner-entry-content">
       <label id="winner-entry-label" className="visually-hidden" htmlFor="winner-number">Winning number</label>
       <NumberDisplay value={number} active={counterActive} settling={settling} onSettled={onSettled} onResume={resumeEntry}
-        errorArtwork={errorArtwork} errorMessage={errorMessage}>
+        onPreviewChange={setPreviewedValue} errorArtwork={errorArtwork} errorMessage={errorMessage} successArtwork={successArtwork}>
         <input ref={inputRef} id="winner-number" name="winner-number" className="winner-entry-digits winner-entry-value"
           data-winner-number-input=""
           type="text" inputMode="numeric" autoComplete="off" maxLength={2}
@@ -126,7 +134,7 @@ export function WinnerNumberEntry({
       </NumberDisplay>
       <p id="winner-entry-status" className="winner-entry-status visually-hidden"
         role="status" aria-live="polite" aria-atomic="true" hidden={!inputSelected && !settling && !invalid}>
-        {settling ? 'Revealing winner…' : invalid ? errorMessage
+        {settling ? 'Revealing winner…' : invalid ? errorMessage : successArtwork ? `${successArtwork.message} Press enter to reveal.`
           : !inputSelected ? 'Select to enter the winning number' : number ? 'Press enter to reveal' : 'Enter the winning number'}
       </p>
     </div>

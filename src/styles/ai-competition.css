@@ -54,17 +54,6 @@
   filter: drop-shadow(0 24px 28px rgb(0 0 0 / 30%));
 }
 
-.ai-award-caption {
-  position: relative;
-  z-index: 2;
-  max-width: 2300px;
-  margin: 0;
-  color: #e8eee2;
-  font: 500 52px/1.35 var(--slide-font-body);
-  text-wrap: balance;
-  text-shadow: 0 3px 10px rgb(0 0 0 / 65%);
-}
-
 .ai-award-signal {
   position: absolute;
   top: 44%;
@@ -108,7 +97,6 @@
   .ai-award-heading { font-size: clamp(34px, 10cqi, 58px); line-height: 1.05; }
   .ai-award-scene { width: 100%; }
   .ai-award-artwork { width: 100%; height: clamp(260px, 90cqi, 430px); }
-  .ai-award-caption { max-width: 34ch; font-size: clamp(17px, 4.7cqi, 23px); line-height: 1.4; }
   .ai-award-signal { width: 42px; height: 45px; gap: 3px; opacity: .3; }
   .ai-award-signal--left { left: -2%; }
   .ai-award-signal--right { right: -2%; }

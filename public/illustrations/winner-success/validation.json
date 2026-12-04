@@ -1,0 +1,131 @@
+{
+  "asset_count": 9,
+  "assets": [
+    {
+      "file": "greg-happy-01-elvis-pompadour.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "transparent": true,
+      "outside_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "greg-happy-02-beatles-mop-top.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "transparent": true,
+      "outside_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "greg-happy-03-ziggy-copper-shag.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "transparent": true,
+      "outside_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "greg-happy-04-nineties-curtains.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "transparent": true,
+      "outside_samples": [
+        0,
+        0,
+        252
+      ]
+    },
+    {
+      "file": "greg-happy-05-fabio-golden-mane.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "transparent": true,
+      "outside_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "greg-happy-06-beckham-frosted-spikes.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "transparent": true,
+      "outside_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "greg-happy-07-eighties-side-ponytail.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "transparent": true,
+      "outside_samples": [
+        4,
+        0,
+        1
+      ]
+    },
+    {
+      "file": "greg-happy-08-country-silver-braids.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "transparent": true,
+      "outside_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "greg-happy-09-grand-prize-rockstar-king.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "transparent": true,
+      "outside_samples": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

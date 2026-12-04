@@ -8,7 +8,7 @@ const artworkUrl = `${import.meta.env.BASE_URL}illustrations/intermission/`
 export function IntermissionDecorations({ includeBackground = false }) {
   return <div className="intermission-scene" aria-hidden="true">
     {includeBackground && <img className="intermission-background-image"
-      src={`${artworkUrl}break-party-background.png`} width="1672" height="941" alt="" draggable="false" />}
+      src={`${artworkUrl}break-party-background-management.png`} width="1672" height="941" alt="" draggable="false" />}
     <div className="intermission-scene-shade" />
     <img className="intermission-food" src={`${artworkUrl}break-food-platter.png`}
       width="1536" height="1024" alt="" draggable="false" decoding="async" />
@@ -35,7 +35,7 @@ export function IntermissionMessage({ slide, beat = 2, idPrefix = slide.id, anim
       id={`${idPrefix}-heading`} className="intermission-return">
       <span className="intermission-return-lead">{complete ? 'BREAK COMPLETE' : 'COME BACK IN'}</span>{' '}
       <span className="intermission-return-duration">
-        {complete ? <span className="intermission-complete-copy" role="status">Starting soon</span> : <>
+        {complete ? <span className="intermission-complete-copy"><TextLines lines={slide.caption} /></span> : <>
           <output className="intermission-return-number" role="timer" aria-live="off"
           aria-label={`${minutes} minutes ${seconds % 60} seconds remaining`}>
           {formatIntermissionCountdown(remainingMs)}
@@ -44,8 +44,10 @@ export function IntermissionMessage({ slide, beat = 2, idPrefix = slide.id, anim
         </>}
       </span>
     </Heading>
-    <Caption {...(animated ? { as: 'p', beat, at: 2 } : {})} className="intermission-next">
-      <TextLines lines={slide.caption} />
+    <Caption {...(animated ? { as: 'p', beat, at: 2 } : {})}
+      {...(complete ? { role: 'status' } : {})}
+      className={`intermission-next${complete ? ' is-starting-soon' : ''}`}>
+      {complete ? 'Starting soon' : <TextLines lines={slide.caption} />}
     </Caption>
   </div>
 }

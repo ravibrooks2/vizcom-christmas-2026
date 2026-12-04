@@ -17,6 +17,7 @@ export function TestModeSidebar({ draw, onAction }) {
   const { state, slide, winner, dialogSlide, validation, isComplete, previewMode } = draw
   const inputRef = useRef(null)
   const busy = Boolean(state.dialog || state.holdingMode)
+  const canContinueBreak = slide.id === 'intermission' && state.holdingMode === 'placeholders'
   const isOriginalLocked = !slide.redrawOf && !slide.isGrand &&
     (state.finale.locked || Boolean(state.finale.decisions?.[slide.id]))
   const isReplacementFinal = Boolean(slide.redrawOf && winner)
@@ -60,7 +61,7 @@ export function TestModeSidebar({ draw, onAction }) {
         <ControlButton icon={ArrowLeft} shortcut="←" disabled={Boolean(state.holdingMode) || (state.slideIndex === 0 && state.beat === 0 && !state.dialog)}
           onClick={() => onAction({ type: 'BACK' })}>Back</ControlButton>
         <ControlButton icon={ArrowRight} shortcut="Space" className="test-control-primary"
-          disabled={busy ||
+          disabled={Boolean(state.dialog || (state.holdingMode && !canContinueBreak)) ||
             (slide.type === 'results' && (!isComplete || !hasPhotos))} onClick={next}>
           {slide.type === 'results' ? 'Photos' : 'Next'}
         </ControlButton>

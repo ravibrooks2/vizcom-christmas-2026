@@ -3,7 +3,7 @@ import { useSingleLineHeading } from '../../../hooks/useSingleLineHeading.js'
 import { IntermissionMessage, IntermissionDecorations } from '../../draw/components/IntermissionSlide.jsx'
 import { useHoldingSlideshow } from '../hooks/useHoldingSlideshow.js'
 
-export function HoldingScreen({ mode, textHidden, onResume, intermissionSlide, remainingMs }) {
+export function HoldingScreen({ mode, textHidden, onResume, onNext, intermissionSlide, remainingMs }) {
   const screenRef = useRef(null)
   const headingRef = useRef(null)
   const heading = 'Vizcom Christmas Celebrations 2026'
@@ -52,7 +52,9 @@ export function HoldingScreen({ mode, textHidden, onResume, intermissionSlide, r
       {showPhotos && <p className="holding-status" role="status" aria-live="polite">{status}</p>}
       <div className="holding-hint">
         <span>T · {textHidden ? 'Show' : 'Hide'} text</span>
-        <button className="holding-resume" type="button" onClick={onResume}>H / Esc · Resume</button>
+        {intermissionSlide && onNext
+          ? <button className="holding-resume" type="button" onClick={onNext}>Space / → · Next</button>
+          : <button className="holding-resume" type="button" onClick={onResume}>H / Esc · Resume</button>}
         <span>Ctrl+Alt+R · Reset</span>
       </div>
     </section>

@@ -283,7 +283,11 @@ export function drawReducer(state, action) {
     }
     case 'COMPLETE_WINNER_DOCK': return state
     case 'NEXT': {
-      if (state.dialog || state.winnerEntryPending || state.winnerDockPending || state.holdingMode) return state
+      if (state.dialog || state.winnerEntryPending || state.winnerDockPending) return state
+      if (state.holdingMode) {
+        if (slide.id !== 'intermission' || state.holdingMode !== 'placeholders' || state.winnerReveal) return state
+        return advanceToNextSlide({ ...state, holdingMode: null })
+      }
       const view = getDrawView(state)
       if (slide.type === 'results') {
         if (!view.isComplete) return { ...state, message: 'Complete the remaining awards before starting the photo slideshow.' }

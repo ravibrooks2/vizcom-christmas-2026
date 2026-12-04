@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Happy Greg number-entry preview</title></head><body><div id="root"></div>
+<script type="module">
+import React, {useReducer, useRef} from 'react'
+import {createRoot} from 'react-dom/client'
+import '/src/styles/index.css'
+import fixtures from './happy-greg-entry-fixtures.json'
+import {getDrawView, drawReducer} from '/src/features/draw/model/drawState.js'
+import {PrizeSlide} from '/src/features/draw/components/PrizeSlide.jsx'
+import {TakeItOutcomeSlide} from '/src/features/finale/components/TakeItOutcomeSlide.jsx'
+import {PrizeBackdrop} from '/src/components/PrizeBackdrop.jsx'
+import {grandWinnerBackgroundUrl} from '/src/data/grandWinnerArtwork.js'
+import {useSlideLayout} from '/src/features/draw/hooks/useSlideLayout.js'
+import {useSlideMotion} from '/src/features/draw/hooks/useSlideMotion.js'
+if(new URLSearchParams(location.search).get('motion')==='reduce') {
+  const original=window.matchMedia.bind(window)
+  window.matchMedia=q=>q.includes('prefers-reduced-motion') ? {media:q,matches:!q.includes('no-preference'),addEventListener(){},removeEventListener(){},addListener(){},removeListener(){}} : original(q)
+}
+function Preview(){
+  const [state,dispatch]=useReducer((s,a)=>a.type==='LOAD' ? structuredClone(fixtures[a.key]) : drawReducer(s,a),fixtures.ordinary)
+  const view=getDrawView(state), {slide,winner,winnerStatus,winnerCelebration,dialogSlide,validation}=view
+  const stageRef=useRef(null), key=`${slide.id}:${winnerCelebration?'celebration':'draw'}`
+  useSlideLayout(stageRef,{slideId:key,beat:state.beat,holding:null,dialog:state.dialog,winnerSpotlight:view.winnerSpotlight,winnerDocking:false})
+  useSlideMotion(stageRef,{slideId:key,holding:null})
+  const entry=dialogSlide ? {slide:dialogSlide,value:state.input,validation,settling:!!state.winnerReveal,
+    onChange:value=>dispatch({type:'CHANGE_INPUT',value}),onSubmit:()=>dispatch({type:'START_WINNER_REVEAL'}),
+    onSettled:()=>dispatch({type:'ANNOUNCE_WINNER',expectedReveal:state.winnerReveal}),onClose:()=>dispatch({type:'CLOSE_WINNER'}),onBack:()=>dispatch({type:'BACK'})}:null
+  const grand=!!slide.isGrand
+  const className=winnerCelebration ? grand?'grand-winner-background':'take-it-background' : grand?'grand-prize-background prize-highlighted':'fast-seven-background fast-seven-prize-background prize-highlighted'
+  const bg=winnerCelebration ? grand?grandWinnerBackgroundUrl:'/backgrounds/take-it-christmas-lounge.png' : grand?'/backgrounds/grand-prize-theatre-4k.webp':'/backgrounds/fast-seven-curtains.png'
+  return React.createElement(React.Fragment,null,
+    React.createElement('aside',{style:{position:'fixed',zIndex:100,top:8,left:8,display:'flex',gap:8,opacity:.8}},
+      ...[['ordinary','Original prize'],['redraw','Returned prize'],['grand','Grand Prize']].map(([key,label])=>React.createElement('button',{key,onClick:()=>dispatch({type:'LOAD',key})},label))),
+    React.createElement('div',{className:`presentation-app ${className}${winnerCelebration?' summer-presentation':''}`},
+      React.createElement(PrizeBackdrop,{visible:!winnerCelebration,image:bg}),
+      React.createElement('main',{className:'stage',ref:stageRef,'aria-label':'Greg reaction preview'},
+        React.createElement('section',{key,id:slide.id,className:`view active${winnerCelebration?' summer-view summer-outcome':` prize-round ${slide.theme}${view.winnerSpotlight?' winner-spotlight':''}`}`},
+          winnerCelebration ? React.createElement(TakeItOutcomeSlide,{slide,prize:slide,number:winner}) : React.createElement(PrizeSlide,{slide,beat:state.beat,winner,winnerStatus,entry,redrawPosition:1,redrawCount:view.returnedPrizes.length}))))
+  )
+}
+createRoot(document.getElementById('root')).render(React.createElement(Preview))
+</script></body></html>

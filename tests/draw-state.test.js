@@ -108,6 +108,38 @@ test('TAKE outcomes skip their redraws and everyone keeping skips the Grand Priz
   const noPhotos = dispatch(result, 'NEXT', { hasPhotos: false })
   assert.equal(noPhotos.holdingMode, null)
   assert.equal(noPhotos.message, 'No photos added yet.')
+  const photos = dispatch(result, 'NEXT', { hasPhotos: true })
+  assert.equal(photos.holdingMode, 'photos', 'A completed no-entry draw can still begin the event photos')
+  assert.equal(currentSlide(photos).id, 'finale-results')
+  assert.equal(photos.winners, result.winners)
+  assert.equal(photos.finale, result.finale)
+  const resumed = dispatch(photos, 'RESUME')
+  assert.equal(currentSlide(resumed).id, 'finale-results')
+  assert.equal(resumed.holdingMode, null)
+  assert.equal(resumed.winners, result.winners)
+  assert.equal(resumed.finale, result.finale)
+})
+
+test('results keep the photo slideshow gated while an original, decision, replacement or Grand Prize award is missing', () => {
+  const missingOriginals = { ...originals }
+  delete missingOriginals['delonghi-coffee']
+  const unfinished = [
+    createDrawState(confirmedSavedDraw(missingOriginals)),
+    createDrawState({ winners: originals }),
+    createDrawState(confirmedSavedDraw(originals, { amazon: '01' }, { locked: true })),
+    createDrawState(confirmedSavedDraw(originals, { amazon: '01' }, { replacements: { amazon: '11' }, locked: true })),
+  ]
+  for (const initial of unfinished) {
+    const result = onSlide(initial, 'finale-results')
+    assert.equal(getDrawView(result).isComplete, false)
+    const next = dispatch(result, 'NEXT', { hasPhotos: true })
+    assert.equal(currentSlide(next).id, 'finale-results')
+    assert.equal(next.holdingMode, null)
+    assert.equal(next.message, 'Complete the remaining awards before starting the photo slideshow.')
+    assert.equal(next.winners, result.winners)
+    assert.equal(next.finale, result.finale)
+    assert.equal(next.dialog, null)
+  }
 })
 
 test('contenders are readonly and confirmed choices cannot be unlocked, toggled, edited or cleared', () => {

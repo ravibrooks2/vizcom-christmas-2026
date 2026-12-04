@@ -1,0 +1,164 @@
+/* Award photographs and live recipients sit above the separate celebration room. */
+.presentation-app.finale-results-background > .stage {
+  --ink: #fff0d4;
+  --muted: #ead5c6;
+  --sky: #f5d58c;
+}
+
+.finale-results-background > :is(.christmas-corners, .christmas-lights-layer) {
+  display: none;
+}
+
+#finale-results .finale-winners-content {
+  max-width: 3520px;
+  gap: 32px;
+}
+
+#finale-results .finale-winners-header {
+  display: flex;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+#finale-results .finale-winners-title {
+  position: relative;
+  width: min(100%, 1800px);
+  overflow: hidden;
+  margin: 0;
+  pointer-events: none;
+}
+
+#finale-results .finale-winners-title img {
+  position: absolute;
+  display: block;
+  max-width: none;
+  height: auto;
+  filter: drop-shadow(0 9px 16px rgb(0 0 0 / 40%));
+  user-select: none;
+}
+
+#finale-results .finale-winners-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+}
+
+#finale-results .finale-winners-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 36px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#finale-results .finale-winner-card {
+  grid-column: span 2;
+  min-width: 0;
+  overflow: hidden;
+  border: 3px solid #c29559;
+  border-radius: 26px;
+  background: linear-gradient(145deg, rgb(49 17 34 / 97%), rgb(24 12 29 / 97%));
+  box-shadow: 0 16px 26px rgb(0 0 0 / 24%), inset 0 0 0 2px rgb(255 224 167 / 10%);
+}
+
+#finale-results .has-seven-winners .finale-winner-card:nth-child(5) { grid-column: 2 / span 2; }
+#finale-results .has-seven-winners .finale-winner-card:nth-child(6) { grid-column: 4 / span 2; }
+#finale-results .has-seven-winners .finale-winner-card:nth-child(7) { grid-column: 6 / span 2; }
+
+#finale-results .finale-winner-card.is-grand-prize {
+  border-color: #f6d382;
+  box-shadow: 0 16px 26px rgb(0 0 0 / 24%), 0 0 26px rgb(233 187 89 / 20%), inset 0 0 0 2px #d8aa57;
+}
+
+#finale-results .finale-winner-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-bottom: 2px solid rgb(211 166 102 / 55%);
+  background: #251420;
+}
+
+#finale-results .finale-winner-photo > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#finale-results .finale-winner-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 24px 26px;
+  color: #ffefd0;
+}
+
+#finale-results .finale-winner-copy h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.16em;
+  width: 100%;
+  margin: 0;
+  color: #fff2d9;
+  font: 700 62px/1.08 Georgia, 'Times New Roman', serif;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+#finale-results .finale-winner-copy p {
+  min-height: 2.5em;
+  margin: 0;
+  color: #ead4b3;
+  font: 550 42px/1.25 var(--slide-font-body);
+  text-wrap: balance;
+}
+
+#finale-results .finale-winner-copy p span { white-space: nowrap; }
+#finale-results .is-grand-prize .finale-winner-copy p { color: #f8d78d; }
+#finale-results .finale-winners-status {
+  max-width: 2600px;
+  margin: 0;
+  padding: 16px 28px;
+  border-radius: 12px;
+  background: rgb(31 12 26 / 85%);
+  color: #fff0d4;
+  font: 550 42px/1.3 var(--slide-font-body);
+  text-wrap: balance;
+}
+
+@container presentation (min-width: 801px) {
+  #finale-results .finale-winners-content { margin: 0 auto; }
+  #finale-results .finale-winners-body {
+    transform: translateY(var(--slide-body-fit-offset, 0px)) scale(var(--slide-body-fit-scale, 1));
+    transform-origin: top center;
+  }
+}
+
+@container presentation (max-width: 800px) {
+  #finale-results .finale-winners-content { gap: 22px; }
+  #finale-results .finale-winners-title { width: min(100%, 620px); }
+  #finale-results .finale-winners-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  #finale-results .has-seven-winners .finale-winner-card:nth-child(n) { grid-column: span 2; }
+  #finale-results .has-seven-winners .finale-winner-card:last-child { grid-column: 2 / span 2; }
+  #finale-results .finale-winner-card { border-width: 2px; border-radius: 14px; }
+  #finale-results .finale-winner-copy { gap: 8px; padding: 12px 10px; }
+  #finale-results .finale-winner-copy h3 { min-height: 2.16em; font-size: clamp(20px, 3.7cqi, 30px); }
+  #finale-results .finale-winner-copy p { min-height: 2.5em; font-size: clamp(14px, 2.6cqi, 20px); }
+  #finale-results .finale-winners-status { padding: 14px 18px; font-size: 17px; }
+}
+
+@container presentation (max-width: 540px) {
+  #finale-results .finale-winners-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  #finale-results .finale-winner-card,
+  #finale-results .has-seven-winners .finale-winner-card:nth-child(n) { grid-column: auto; }
+  #finale-results .finale-winner-copy h3 { min-height: 0; font-size: 27px; }
+  #finale-results .finale-winner-copy p { min-height: 0; font-size: 17px; }
+}

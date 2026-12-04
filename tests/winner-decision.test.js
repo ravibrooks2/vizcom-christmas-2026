@@ -34,11 +34,13 @@ test('opening navigates forward and back without altering saved winners and deci
   let state = createDrawState(confirmedSavedDraw({ 'delonghi-coffee': '21' }))
   const saved = JSON.stringify({ winners: state.winners, finale: state.finale })
   for (const id of ['fast-seven-title', 'prize-gallery', 'john-prizes-intro', 'mystery-grand-prize', 'lets-begin', 'amazon']) {
+    if (currentSlide(state).type === 'offer' && state.beat === 0) state = dispatch(state, 'NEXT')
     state = dispatch(state, 'NEXT')
     assert.equal(currentSlide(state).id, id)
     assert.equal(state.dialog, null)
   }
   for (const id of ['lets-begin', 'mystery-grand-prize', 'john-prizes-intro', 'prize-gallery', 'fast-seven-title', 'title']) {
+    if (currentSlide(state).type === 'offer' && state.beat > 0) state = dispatch(state, 'BACK')
     state = dispatch(state, 'BACK')
     assert.equal(currentSlide(state).id, id)
   }

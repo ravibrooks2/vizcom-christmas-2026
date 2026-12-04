@@ -21,11 +21,11 @@ function Preview(){
       React.createElement('button',{onClick:()=>setRemainingMs(0)},'Finish break'),
       React.createElement('button',{onClick:()=>setHolding(!holding)},holding?'Show break slide':'Show holding screen')),
     React.createElement('div',{className:'presentation-app'},
-      React.createElement(PrizeBackdrop,{visible:false,image:'/illustrations/intermission/break-party-background.png'}),
+      React.createElement(PrizeBackdrop,{visible:false,image:'/illustrations/intermission/break-party-background-management.png'}),
       React.createElement('main',{className:'stage',ref:stageRef,hidden:holding},
         React.createElement('section',{id:slide.id,className:'view active','aria-labelledby':`${slide.id}-heading`},
           React.createElement(IntermissionSlide,{slide,beat:2,remainingMs}))),
-      holding&&React.createElement(HoldingScreen,{mode:'placeholders',textHidden:false,onResume:()=>setHolding(false),intermissionSlide:slide,remainingMs})))
+      holding&&React.createElement(HoldingScreen,{mode:'placeholders',textHidden:false,onResume:()=>setHolding(false),onNext:()=>setHolding(false),intermissionSlide:slide,remainingMs})))
 }
 createRoot(document.getElementById('root')).render(React.createElement(Preview))
 </script></body></html>

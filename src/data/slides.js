@@ -56,7 +56,7 @@ export const slides = [
   { id: 'fast-seven-title', type: 'game-title', lastBeat: 0 },
   { id: 'prize-gallery', type: 'gallery', lastBeat: 0, theme: 'summer-gallery' },
   { id: 'john-prizes-intro', type: 'john-intro', lastBeat: 0, theme: 'opening-john-intro' },
-  { id: 'mystery-grand-prize', type: 'mystery', lastBeat: 0, theme: 'summer-mystery' },
+  { id: 'mystery-grand-prize', type: 'offer', lastBeat: 1, theme: 'finale-offer' },
   { id: 'lets-begin', type: 'lets-begin', lastBeat: 0 },
   ...withDecisions(prizes),
   intermission,

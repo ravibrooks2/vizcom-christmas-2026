@@ -124,6 +124,24 @@
   filter: none;
 }
 
+/* Keep the cabinet's geometry fixed; only the independent reaction overlays it.
+   Fit the happy poses between the heading and bow without resizing the reels. */
+.winner-entry-success-artwork {
+  position: absolute;
+  z-index: 0;
+  top: calc(var(--winner-reel-size) * -1.58);
+  left: calc(50% - var(--winner-reel-size) * .9);
+  display: block;
+  width: calc(var(--winner-reel-size) * 2.8);
+  aspect-ratio: 3 / 2;
+  clip-path: inset(0 0 17%);
+  animation: winner-success-appear .18s ease-out both;
+}
+.winner-entry-success-artwork img { inset: 0; width: 100%; filter: none; }
+
+@keyframes winner-success-appear { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .winner-entry-success-artwork { animation: none; } }
+
 /* Defensive validation uses the same Greg with a blank bubble so its actual
    message can be shown without substituting an unrelated error illustration. */
 .winner-entry-error-bubble {

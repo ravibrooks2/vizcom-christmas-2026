@@ -20,10 +20,11 @@ export function useTakeItCelebrationMotion(rootRef, { holding = false, identity 
     const letters = root.querySelector('.winner-photo-border--letters')
     const cards = Array.from(root.querySelectorAll('.take-it-mini-card'))
     const balloons = Array.from(root.querySelectorAll('.winner-photo-border--upper-left, .winner-photo-border--lower-right'))
+    const confettiGroups = Array.from(root.querySelectorAll('.winner-photo-border--streamers-left, .winner-photo-border--streamers-right, .grand-prize-confetti'))
     const confetti = Array.from(root.querySelectorAll('.grand-prize-confetti-piece'))
     const glints = Array.from(root.querySelectorAll('.grand-prize-frame-glints i'))
     const arrivals = [letters, ...cards].filter(Boolean)
-    const images = [...new Set([...arrivals, ...balloons].flatMap((element) => Array.from(element.querySelectorAll('img'))))]
+    const images = [...new Set([...arrivals, ...balloons, ...confettiGroups].flatMap((element) => Array.from(element.querySelectorAll('img'))))]
     const stage = root.closest('.stage')
     const view = root.closest('.view')
     const ancestors = []
@@ -39,6 +40,7 @@ export function useTakeItCelebrationMotion(rootRef, { holding = false, identity 
       let balloonSwaysStarted = false
       let cardSwaysStarted = false
       let letterBobStarted = false
+      let confettiBobsStarted = false
       let grandAccentsStarted = false
       let frame = 0
       let readinessTimeout
@@ -173,6 +175,23 @@ export function useTakeItCelebrationMotion(rootRef, { holding = false, identity 
         })
       })
 
+      context.add('startConfettiBobs', () => {
+        confettiBobsStarted = true
+        confettiGroups.forEach((group, index) => {
+          // Move the wrapper so mirrored artwork and the gold pieces' own
+          // falling motion retain their existing transforms underneath it.
+          const restingY = Number(gsap.getProperty(group, 'y')) || 0
+          const lift = Math.min(18, root.offsetWidth * .005)
+          gsap.set(group, { willChange: 'transform' })
+          const bob = gsap.timeline({ paused: true, delay: index * .3 })
+            .fromTo(group, { y: restingY }, { y: restingY - lift, duration: 1.6,
+              ease: 'sine.inOut', immediateRender: false })
+            .to(group, { y: restingY + lift, duration: 3.2,
+              ease: 'sine.inOut', repeat: -1, yoyo: true })
+          sways.push(bob)
+        })
+      })
+
       context.add('sync', () => {
         if (disposed) return
         if (!visible()) {
@@ -185,6 +204,7 @@ export function useTakeItCelebrationMotion(rootRef, { holding = false, identity 
         if (!balloonSwaysStarted) context.startSways()
         if (entrance.settled && !cardSwaysStarted) context.startCardSways()
         if (entrance.settled && !letterBobStarted) context.startLetterBob()
+        if (entrance.settled && !confettiBobsStarted) context.startConfettiBobs()
         if (entrance.settled && !grandAccentsStarted) context.startGrandAccents()
         sequence?.resume()
         sways.forEach((sway) => sway.resume())

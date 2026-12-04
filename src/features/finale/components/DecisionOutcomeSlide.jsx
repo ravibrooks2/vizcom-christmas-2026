@@ -38,9 +38,11 @@ export function DecisionOutcomeSlide({
   const name = contestants[number] || 'Contestant'
   const title = entered ? 'RISK IT' : 'TIME’S UP'
   const status = entered ? 'GRAND PRIZE ENTRY CONFIRMED' : 'PRIZE FORFEITED'
+  const outcomeSlide = slide || { id: `outcome-${prize.id}` }
 
-  return <OpeningSlideLayout slide={slide || { id: `outcome-${prize.id}` }} title={title}
+  return <OpeningSlideLayout slide={outcomeSlide} title={title} showHeader={!entered}
     className={`game-outcome game-outcome--${entered ? 'enter' : 'forfeit'}`}>
+    {entered && <h2 id={`${outcomeSlide.id}-heading`} className="visually-hidden">{status}: {name}</h2>}
     {!entered && <p className="game-outcome-announcement" role="status">{status}</p>}
     <div className="game-outcome-stage">
       <div className="game-outcome-person-column">
