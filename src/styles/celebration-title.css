@@ -1,0 +1,120 @@
+/* Separate lettering images replace the text without adding a full-page scene. */
+.celebration-background {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse at 50% 43%, rgb(83 119 79 / 17%), transparent 63%),
+    linear-gradient(135deg, #071b16, #14372b 52%, #081f18);
+}
+
+.celebration-background > .hint {
+  color: #d3c49f;
+  text-shadow: none;
+}
+
+.celebration-title-content.slide-content {
+  justify-content: center;
+  gap: 0;
+  max-width: 2800px;
+  min-height: min(1180px, 65cqb);
+  padding: 160px;
+}
+
+.celebration-title-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.celebration-title-lettering {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  aspect-ratio: var(--celebration-lettering-aspect);
+  overflow: hidden;
+}
+
+.celebration-title-lettering img {
+  position: absolute;
+  top: var(--celebration-lettering-top);
+  left: var(--celebration-lettering-left);
+  display: block;
+  width: var(--celebration-lettering-width);
+  height: var(--celebration-lettering-height);
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+.celebration-title-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 34px;
+  margin-bottom: 48px;
+  animation: celebration-title-rise 1s .08s ease both;
+}
+
+.celebration-title-brand,
+.celebration-title-year {
+  width: auto;
+  height: 44px;
+  max-width: none;
+}
+
+.celebration-title-divider {
+  width: 78px;
+  height: 1px;
+  background: rgb(217 187 127 / 58%);
+}
+
+.celebration-title-christmas {
+  width: 68%;
+  max-width: 1680px;
+  animation: celebration-title-rise 1.15s .18s ease both;
+}
+
+.celebration-title-celebration {
+  width: 850px;
+  max-width: 80%;
+  margin-top: 28px;
+  animation: celebration-title-rise 1.1s .32s ease both;
+}
+
+.celebration-title-content[data-holding='true'] .celebration-title-kicker,
+.celebration-title-content[data-holding='true'] .celebration-title-christmas,
+.celebration-title-content[data-holding='true'] .celebration-title-celebration {
+  animation-play-state: paused;
+}
+
+@keyframes celebration-title-rise {
+  from { opacity: 0; translate: 0 18px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@container presentation (max-width: 800px) {
+  .celebration-title-content.slide-content {
+    min-height: min(440px, 66cqb);
+    padding: 52px 20px;
+  }
+  .celebration-title-kicker { gap: 12px; margin-bottom: 24px; }
+  .celebration-title-brand, .celebration-title-year { height: 14px; }
+  .celebration-title-divider { width: 24px; }
+  .celebration-title-christmas { width: 80%; max-width: 420px; }
+  .celebration-title-celebration { width: 64%; max-width: 270px; margin-top: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .celebration-title-kicker,
+  .celebration-title-christmas,
+  .celebration-title-celebration {
+    animation: none;
+    opacity: 1;
+    translate: none;
+  }
+}

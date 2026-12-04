@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cinema background options</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; color: #f4efe5; background: #111410; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(1500px, calc(100% - 48px)); margin: 0 auto; padding: 32px 0 40px; }
+    header { display: flex; gap: 24px; justify-content: space-between; align-items: end; margin-bottom: 22px; }
+    h1 { margin: 0 0 8px; font: 500 clamp(26px, 3vw, 36px)/1.15 Georgia, serif; letter-spacing: -.02em; }
+    p { margin: 0; font-size: 16px; line-height: 1.5; color: #b7bcae; }
+    a { color: #e5ce98; text-underline-offset: 4px; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #eed397; outline-offset: 5px; }
+    .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 28px; }
+    .option { display: block; overflow: hidden; padding: 0; text-align: left; border: 1px solid #343b30; border-radius: 12px; background: #1a1f18; transition: border-color .15s, background .15s; }
+    .option:hover { border-color: #899477; background: #20271c; }
+    .option[aria-pressed="true"] { border-color: #dbbf7b; box-shadow: 0 0 0 2px #dbbf7b; }
+    .option img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #080a08; }
+    .option-copy { display: block; padding: 15px 17px 17px; }
+    .option strong { display: block; font-size: 18px; font-weight: 600; margin-bottom: 5px; }
+    .option small { display: block; color: #b7bcae; font-size: 14px; line-height: 1.45; }
+    .preview-toolbar, .playback { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+    .preview-toolbar { margin-bottom: 14px; }
+    h2 { margin: 0; font-size: 18px; font-weight: 550; }
+    .shape-options { display: flex; gap: 7px; flex-wrap: wrap; }
+    .shape-options button, .playback button, .fullscreen { padding: 9px 15px; border: 1px solid #46513d; border-radius: 7px; background: #1a2116; font-size: 14px; }
+    .shape-options button[aria-pressed="true"] { background: #dbbf7b; border-color: #dbbf7b; color: #201b11; }
+    .shape-options button:hover, .playback button:hover, .fullscreen:hover { border-color: #ddc58e; }
+    .preview { position: relative; aspect-ratio: 16/9; width: 100%; background: #050605; overflow: hidden; border-radius: 12px; border: 1px solid #3a4034; }
+    .preview:fullscreen { width: 100vw; height: 100vh; aspect-ratio: auto; border: 0; border-radius: 0; }
+    .preview > img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+    .screen { position: absolute; top: 47%; left: 50%; transform: translate(-50%, -50%); width: 37.5%; aspect-ratio: 360/346; border-radius: 2px; background: #000; box-shadow: 0 0 0 3px #121113, 0 0 0 4px #9c7b43, 0 0 0 8px #1b171a, 0 8px 30px 8px #0009; }
+    .picture { position: absolute; inset: 0; overflow: hidden; }
+    video { position: absolute; display: block; width: 100%; height: 184.9710983%; left: 0; top: -42.1965318%; object-fit: contain; max-width: none; }
+    .preview[data-shape="wide"] .screen { width: 64%; aspect-ratio: 16/9; background: #080909; }
+    .preview[data-shape="wide"] video, .preview[data-shape="none"] .screen { display: none; }
+    .playback { padding-top: 16px; }
+    .play-buttons { display: flex; gap: 8px; }
+    .playback button:disabled { opacity: .45; cursor: default; }
+    .selection-note { margin-top: 20px; font-size: 14px; }
+    .playback-note { font-size: 14px; color: #b7bcae; }
+    #status { min-height: 21px; margin-top: 10px; font-size: 14px; color: #ddc58e; }
+    @media (max-width: 700px) {
+      main { width: calc(100% - 28px); padding-top: 22px; }
+      header { display: block; }
+      header > a { display: inline-block; margin-top: 12px; font-size: 14px; }
+      .gallery { gap: 12px; grid-template-columns: 1fr; }
+      .option { display: grid; grid-template-columns: 42% 1fr; align-items: center; }
+      .option img { height: 100%; min-height: 110px; }
+      .option-copy { padding: 12px; }
+      .option strong { font-size: 16px; }
+      .option small { font-size: 13px; }
+      .preview-toolbar { align-items: start; flex-direction: column; }
+      .screen { box-shadow: 0 0 0 2px #121113, 0 0 0 3px #9c7b43, 0 0 0 5px #1b171a, 0 5px 15px 5px #0009; }
+    }
+    @media (prefers-reduced-motion: reduce) { .option { transition: none; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>Choose a cinema setting</h1><p>Compare the three backgrounds, then view each with the film in place.</p></div>
+    <a href="/" target="_blank" rel="noopener">Open presentation</a>
+  </header>
+
+  <div class="gallery" aria-label="Cinema background options">
+    <button class="option" data-option="emerald" aria-pressed="true">
+      <img src="/backgrounds/cinema-options/emerald-cinema.png" alt="Emerald cinema background">
+      <span class="option-copy"><strong>Emerald cinema</strong><small>Deep green, gold trim and warm lighting.</small></span>
+    </button>
+    <button class="option" data-option="classic" aria-pressed="false">
+      <img src="/backgrounds/cinema-options/classic-red-theatre.png" alt="Classic red theatre background">
+      <span class="option-copy"><strong>Classic red theatre</strong><small>Rich velvet curtains and a traditional stage.</small></span>
+    </button>
+    <button class="option" data-option="modern" aria-pressed="false">
+      <img src="/backgrounds/cinema-options/modern-screening-room.png" alt="Modern screening room background">
+      <span class="option-copy"><strong>Modern screening room</strong><small>Charcoal finishes and subtle amber light.</small></span>
+    </button>
+  </div>
+
+  <div class="preview-toolbar">
+    <h2 id="selected-name" aria-live="polite">Emerald cinema</h2>
+    <div class="shape-options" aria-label="Preview screen shape">
+      <button data-shape="rocky" aria-pressed="true">Rocky crop</button>
+      <button data-shape="wide" aria-pressed="false">Widescreen frame</button>
+      <button data-shape="none" aria-pressed="false">Background only</button>
+    </div>
+  </div>
+  <div class="preview" id="preview" data-shape="rocky" aria-label="Selected cinema background with video frame">
+    <img id="selected-background" src="/backgrounds/cinema-options/emerald-cinema.png" alt="Emerald cinema background">
+    <div class="screen"><div class="picture">
+      <video id="rocky" src="/video/rocky-greg.mp4" width="360" height="640" muted autoplay loop playsinline preload="metadata" aria-label="Rocky video preview"></video>
+    </div></div>
+  </div>
+  <div class="playback">
+    <div class="play-buttons" aria-label="Preview playback controls">
+      <button id="play">Pause</button><button id="restart">Restart</button><button id="sound" aria-pressed="false">Enable sound</button>
+    </div>
+    <button class="fullscreen" id="fullscreen">Full screen preview</button>
+    <a id="download" href="/backgrounds/cinema-options/emerald-cinema.png" download>Save this background</a>
+  </div>
+  <p id="status" role="status"></p>
+  <p class="selection-note">Use 1, 2 or 3 to compare settings. The widescreen option shows a blank frame for the later video. Choosing here previews the design; the presentation stays unchanged.</p>
+</main>
+<script>
+  const options = {
+    emerald: {name: 'Emerald cinema', file: 'emerald-cinema.png'},
+    classic: {name: 'Classic red theatre', file: 'classic-red-theatre.png'},
+    modern: {name: 'Modern screening room', file: 'modern-screening-room.png'},
+  };
+  const preview = document.querySelector('#preview');
+  const video = document.querySelector('#rocky');
+  const playButton = document.querySelector('#play');
+  const restartButton = document.querySelector('#restart');
+  const soundButton = document.querySelector('#sound');
+  const status = document.querySelector('#status');
+  let shape = 'rocky';
+  let wantsPlayback = true;
+  async function play() {
+    if (shape !== 'rocky' || document.hidden) return;
+    try { await video.play(); status.textContent = ''; }
+    catch { status.textContent = 'Use Play to start the preview.'; }
+  }
+  function selectOption(key) {
+    const option = options[key];
+    document.querySelectorAll('[data-option]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.option === key)));
+    const path = '/backgrounds/cinema-options/' + option.file;
+    document.querySelector('#selected-background').src = path;
+    document.querySelector('#selected-background').alt = option.name + ' background';
+    document.querySelector('#selected-name').textContent = option.name;
+    document.querySelector('#download').href = path;
+  }
+  function selectShape(value) {
+    shape = value;
+    preview.dataset.shape = value;
+    document.querySelectorAll('.shape-options button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.shape === value)));
+    [playButton, restartButton, soundButton].forEach(button => button.disabled = value !== 'rocky');
+    if (value === 'rocky' && wantsPlayback) play(); else video.pause();
+    status.textContent = '';
+  }
+  document.querySelectorAll('[data-option]').forEach(button => button.addEventListener('click', () => selectOption(button.dataset.option)));
+  document.querySelectorAll('.shape-options button').forEach(button => button.addEventListener('click', () => selectShape(button.dataset.shape)));
+  playButton.addEventListener('click', () => {
+    wantsPlayback = video.paused;
+    if (wantsPlayback) play(); else video.pause();
+  });
+  restartButton.addEventListener('click', () => { video.currentTime = 0; wantsPlayback = true; play(); });
+  soundButton.addEventListener('click', () => {
+    video.muted = !video.muted;
+    soundButton.textContent = video.muted ? 'Enable sound' : 'Mute sound';
+    soundButton.setAttribute('aria-pressed', String(!video.muted));
+  });
+  video.addEventListener('play', () => { playButton.textContent = 'Pause'; });
+  video.addEventListener('pause', () => { playButton.textContent = 'Play'; });
+  video.addEventListener('error', () => { status.textContent = 'The preview film could not be loaded. The backgrounds are still available to compare.'; });
+  document.querySelector('#fullscreen').addEventListener('click', async () => {
+    try { if (document.fullscreenElement) await document.exitFullscreen(); else await preview.requestFullscreen(); }
+    catch { status.textContent = 'Full screen is unavailable in this browser.'; }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable="true"]'))) return;
+    const key = {'1': 'emerald', '2': 'classic', '3': 'modern'}[event.key];
+    if (key) { event.preventDefault(); selectOption(key); }
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) video.pause(); else if (wantsPlayback) play();
+  });
+  play();
+</script>
+</body>
+</html>

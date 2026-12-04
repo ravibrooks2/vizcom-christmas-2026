@@ -1,0 +1,19 @@
+/* The room, tree and wrapped gifts are stationary; only John's pose layers change. */
+.stage .opening-john-loop { max-width: 3500px; gap: 20px; }
+.opening-john-loop .opening-slide-heading { width: 62%; font-size: 98px; letter-spacing: 0; }
+.john-loop-scene { position: relative; isolation: isolate; width: 100%; height: 1500px; overflow: visible; }
+.john-loop-fixed-tree { position: absolute; z-index: 0; left: var(--john-fixed-left); bottom: var(--john-fixed-bottom); width: var(--john-fixed-width); height: var(--john-fixed-height); object-fit: contain; object-position: right bottom; pointer-events: none; user-select: none; }
+.john-loop-fixed-props { position: absolute; z-index: 1; left: var(--john-fixed-left, 34%); bottom: var(--john-fixed-bottom, 0%); display: block; width: var(--john-fixed-width, 66%); height: var(--john-fixed-height, 100%); object-fit: contain; object-position: right bottom; pointer-events: none; user-select: none; }
+.john-loop-poses { position: absolute; z-index: 3; inset: 0; pointer-events: none; }
+.john-loop-pose { position: absolute; left: var(--john-pose-left); bottom: var(--john-pose-bottom); height: var(--john-pose-height); overflow: hidden; transform: translateX(-50%); filter: drop-shadow(0 16px 16px rgb(76 40 15 / 16%)); will-change: opacity; }
+.john-loop-pose > img { position: absolute; display: block; max-width: none; height: auto; user-select: none; }
+
+@container presentation (max-width: 800px) {
+  .stage .opening-john-loop { gap: 14px; }
+  .opening-john-loop .opening-slide-heading { font-size: clamp(17px, 4cqi, 32px); }
+  .john-loop-scene { height: auto; aspect-ratio: 3500 / 1650; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .john-loop-pose { will-change: auto; }
+}

@@ -2,35 +2,25 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { slides } from '../src/data/slides.js'
 import { prizes } from '../src/data/prizes.js'
-import { createDrawState, drawReducer } from '../src/features/draw/model/drawState.js'
+import { createDrawState, drawReducer, getDrawView, validateWinner } from '../src/features/draw/model/drawState.js'
+import { autoRevealSource } from '../src/features/draw/model/autoReveal.js'
 import {
-  FINALE_OFFER_INTRO_DELAY_MS,
-  FINALE_OFFER_FADE_SECONDS,
-  FINALE_OFFER_MOVE_SECONDS,
-  canAutoRevealFinaleOffer,
   getFinaleOfferIntroPose,
   getFinaleOfferFinalPose,
 } from '../src/features/finale/model/finaleOfferEntrance.js'
-import { scheduleFinaleOfferReveal } from '../src/features/finale/hooks/useFinaleOfferMotion.js'
+import { confirmedSavedDraw } from './helpers/decisionFixtures.js'
 
 const dispatch = (state, type, payload = {}) => drawReducer(state, { type, ...payload })
 const slideFor = (state) => slides[state.slideIndex]
-const entranceAction = (state) => ({
+const legacyEntranceAction = (state) => ({
   type: 'AUTO_REVEAL_FINALE_OFFER', expectedState: state, slideId: slideFor(state).id, beat: state.beat,
 })
-const stateOn = (id = 'finale-offer', beat = 0, saved = {}) => ({
+const stateOn = (id = 'mystery-grand-prize', beat = 0, saved = {}) => ({
   ...createDrawState(saved), slideIndex: slides.findIndex((slide) => slide.id === id), beat,
 })
-
-function fakeVisibility(hidden = false) {
-  const visibility = new EventTarget()
-  visibility.hidden = hidden
-  visibility.setHidden = (value) => {
-    visibility.hidden = value
-    visibility.dispatchEvent(new Event('visibilitychange'))
-  }
-  return visibility
-}
+const offerIds = ['mystery-grand-prize']
+const winners = Object.fromEntries(prizes.map((prize, index) => [prize.id, String(index + 1).padStart(2, '0')]))
+const keptDraw = () => confirmedSavedDraw(winners, {}, { locked: true })
 
 function geometry({ width = 1920, height = 1080, scale = 0.5, headingWidth = 2860, headingHeight = 900 } = {}) {
   const slideBounds = { left: 37, top: 23, width, height, bottom: 23 + height }
@@ -45,28 +35,6 @@ function geometry({ width = 1920, height = 1080, scale = 0.5, headingWidth = 286
 function near(actual, expected, message) {
   assert.ok(Math.abs(actual - expected) < 1e-7, `${message}: ${actual} versus ${expected}`)
 }
-
-test('both idle centered Grand Prize reveals share the automatic entrance', () => {
-  assert.equal(FINALE_OFFER_INTRO_DELAY_MS, 1800)
-  assert.equal(FINALE_OFFER_FADE_SECONDS, 0.65)
-  assert.equal(FINALE_OFFER_MOVE_SECONDS, 1.1)
-  const ready = stateOn()
-  assert.equal(canAutoRevealFinaleOffer(slideFor(ready), ready), true)
-  for (const slide of slides) {
-    if (slide.type === 'offer') {
-      assert.equal(canAutoRevealFinaleOffer(slide, ready), true, slide.id)
-      assert.equal(slide.lastBeat, 1)
-      assert.equal(slide.theme, 'finale-offer')
-      continue
-    }
-    assert.equal(canAutoRevealFinaleOffer(slide, ready), false, slide.id)
-  }
-  assert.equal(canAutoRevealFinaleOffer({ ...slideFor(ready), type: 'intro' }, ready), false)
-  for (const unavailable of [
-    { beat: 1 }, { beat: -1 }, { holdingMode: 'placeholders' }, { dialog: 'amazon' },
-    { winnerEntryPending: {} }, { winnerDockPending: {} }, { winnerReveal: {} },
-  ]) assert.equal(canAutoRevealFinaleOffer(slideFor(ready), { ...ready, ...unavailable }), false)
-})
 
 test('intro geometry centers the enlarged heading and places the prize below the screen at different scales', () => {
   for (const options of [
@@ -164,140 +132,137 @@ test('missing or unmeasurable matching layouts retain a valid final composition'
     { left: 300, top: 400, width: 1200, height: 675 }), identity)
 })
 
-test('automatic entrance reveals the prize on the same offer without changing draw results', () => {
-  const winners = Object.fromEntries(prizes.map((prize, index) => [prize.id, String(index + 1).padStart(2, '0')]))
-  const ready = stateOn('finale-offer', 0, { winners })
-  const revealed = drawReducer(ready, entranceAction(ready))
-  assert.equal(revealed.slideIndex, ready.slideIndex)
-  assert.equal(revealed.beat, 1)
-  assert.equal(revealed.winners, ready.winners)
-  assert.equal(revealed.finale, ready.finale)
-  assert.equal(revealed.dialog, null)
-  assert.equal(drawReducer(revealed, entranceAction(revealed)), revealed, 'The entrance never opens the choice board automatically')
-  assert.equal(slideFor(dispatch(revealed, 'NEXT')).id, 'finale-results', 'The late reveal precedes results when nobody entered the grand draw')
-})
-
-test('the early reveal shares the offer sequence and continues to Let’s begin', () => {
-  const ready = stateOn('mystery-grand-prize')
-  const revealed = drawReducer(ready, entranceAction(ready))
-  assert.equal(revealed.slideIndex, ready.slideIndex)
-  assert.equal(revealed.beat, 1)
-  assert.equal(revealed.winners, ready.winners)
-  assert.equal(revealed.finale, ready.finale)
-  assert.equal(revealed.dialog, null)
-  assert.equal(slideFor(dispatch(revealed, 'NEXT')).id, 'lets-begin')
-
-  const manual = dispatch(ready, 'NEXT')
-  assert.equal(slideFor(manual).id, 'mystery-grand-prize')
-  assert.equal(manual.beat, 1, 'Next can start the shared prize entrance early')
-  const centered = dispatch(manual, 'BACK')
-  assert.equal(centered.beat, 0)
-  assert.equal(drawReducer(centered, entranceAction(ready)), centered, 'A revisited title rejects the old timer')
-  assert.equal(drawReducer(centered, entranceAction(centered)).beat, 1)
-  assert.equal(slideFor(dispatch(centered, 'BACK')).id, 'john-prizes-intro')
-
-  const returned = dispatch(dispatch(revealed, 'NEXT'), 'BACK')
-  assert.equal(slideFor(returned).id, 'mystery-grand-prize')
-  assert.equal(returned.beat, 1, 'Returning from the next slide restores the completed reveal')
-})
-
-test('manual Next can reveal early, while Back restores a fresh centered title', () => {
-  const ready = stateOn()
-  const stale = entranceAction(ready)
-  const revealed = dispatch(ready, 'NEXT')
-  assert.equal(revealed.beat, 1)
-  assert.equal(slideFor(revealed).id, 'finale-offer')
-  assert.equal(drawReducer(revealed, stale), revealed)
-  const centered = dispatch(revealed, 'BACK')
-  assert.equal(centered.beat, 0)
-  assert.equal(drawReducer(centered, stale), centered, 'Returning to the same beat requires a fresh entrance timer')
-  assert.equal(drawReducer(centered, entranceAction(centered)).beat, 1)
-})
-
-test('late or mismatched entrance callbacks cannot act after navigation, holding or reset', () => {
-  const ready = stateOn()
-  const action = entranceAction(ready)
-  for (const changed of [
-    { ...action, expectedState: undefined }, { ...action, expectedState: { ...ready } },
-    { ...action, slideId: 'finale-grand' }, { ...action, beat: 1 },
-  ]) assert.equal(drawReducer(ready, changed), ready)
-  for (const state of [
-    dispatch(ready, 'HOME'), dispatch(ready, 'RESET'), dispatch(ready, 'BACK'),
-    dispatch(ready, 'TOGGLE_HOLDING'), dispatch(dispatch(ready, 'TOGGLE_HOLDING'), 'RESUME'),
-  ]) assert.equal(drawReducer(state, action), state)
-  for (const slide of slides) {
-    if (slide.type === 'offer') continue
-    const state = stateOn(slide.id)
-    assert.equal(drawReducer(state, entranceAction(state)), state)
+test('the earlier Grand Prize introduction retains its manual reveal as the only offer slide', () => {
+  assert.deepEqual(slides.filter(({ type }) => type === 'offer').map(({ id }) => id), offerIds)
+  for (const id of offerIds) {
+    const ready = stateOn(id)
+    assert.equal(slideFor(ready).lastBeat, 1)
+    assert.equal(autoRevealSource(slideFor(ready), 0), null)
+    assert.equal(autoRevealSource(slideFor(ready), 1), null)
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      assert.equal(drawReducer(ready, legacyEntranceAction(ready)), ready)
+      assert.equal(dispatch(ready, 'AUTO_REVEAL', {
+        expectedState: ready, slideId: id, beat: 0,
+      }), ready, 'Neither old offer timers nor ordinary text timers reveal the prize')
+    }
   }
 })
 
-test('reveal timers cannot cross between the two Grand Prize appearances or survive holding', () => {
-  const early = stateOn('mystery-grand-prize'), late = stateOn('finale-offer')
-  assert.equal(drawReducer(late, entranceAction(early)), late)
-  assert.equal(drawReducer(early, entranceAction(late)), early)
-  const held = dispatch(early, 'TOGGLE_HOLDING')
-  assert.equal(drawReducer(held, entranceAction(early)), held)
-  const resumed = dispatch(held, 'RESUME')
-  assert.equal(drawReducer(resumed, entranceAction(early)), resumed)
-  assert.equal(drawReducer(resumed, entranceAction(resumed)).beat, 1)
+test('Next reveals the prize on the same offer and a second Next continues without changing awards', () => {
+  for (const [id, destination] of [
+    ['mystery-grand-prize', 'lets-begin'],
+  ]) {
+    const ready = stateOn(id, 0, keptDraw())
+    const snapshot = structuredClone({ winners: ready.winners, finale: ready.finale })
+    const revealed = dispatch(ready, 'NEXT')
+    assert.equal(slideFor(revealed).id, id)
+    assert.equal(revealed.beat, 1, 'The first Next reveals artwork without leaving the offer')
+    assert.equal(revealed.dialog, null)
+    assert.equal(revealed.winners, ready.winners)
+    assert.equal(revealed.finale, ready.finale)
+    assert.equal(drawReducer(revealed, legacyEntranceAction(revealed)), revealed)
+    const continued = dispatch(revealed, 'NEXT')
+    assert.equal(slideFor(continued).id, destination)
+    assert.deepEqual({ winners: continued.winners, finale: continued.finale }, snapshot)
+  }
 })
 
-test('the centered title completes its fade before the full 1800ms hold and reveals the prize once', (t) => {
-  t.mock.timers.enable({ apis: ['setTimeout'] })
-  let reveals = 0
-  const cancel = scheduleFinaleOfferReveal(() => { reveals += 1 }, fakeVisibility())
-  t.after(cancel)
-  t.mock.timers.tick(650)
-  assert.equal(reveals, 0)
-  t.mock.timers.tick(1799)
-  assert.equal(reveals, 0)
-  t.mock.timers.tick(1)
-  assert.equal(reveals, 1)
-  t.mock.timers.tick(10000)
-  assert.equal(reveals, 1)
+test('the late Grand Prize artwork and number selector share one eligible draw and announce its winner', () => {
+  const contenders = stateOn('finale-choices', 0, confirmedSavedDraw(winners, { amazon: '01' }, {
+    replacements: { amazon: '12' }, locked: true,
+  }))
+  const ready = dispatch(contenders, 'NEXT')
+  assert.equal(slideFor(ready).id, 'finale-grand')
+  assert.equal(slideFor(ready).presentation, 'grand-prize-offer')
+  assert.equal(ready.beat, 2)
+  assert.equal(ready.dialog, null)
+  assert.equal(ready.winnerEntryPending, null)
+  assert.equal(slides.some(({ id }) => id === 'finale-offer'), false,
+    'The repeated standalone Grand Prize offer is removed from navigation')
+  const snapshot = structuredClone({ winners: ready.winners, finale: ready.finale })
+
+  const docking = dispatch(ready, 'NEXT')
+  assert.equal(slideFor(docking).id, 'finale-grand')
+  assert.deepEqual(docking.winnerEntryPending, { slideId: 'finale-grand', beat: 2 })
+  assert.equal(docking.dialog, null, 'The slot selector waits for the prize to dock')
+  const opened = dispatch(docking, 'COMPLETE_WINNER_ENTRY', { expectedTransition: docking.winnerEntryPending })
+  assert.equal(opened.dialog, 'finale-grand')
+  assert.equal(slideFor(opened).id, slideFor(ready).id)
+  for (const number of ['02', '12']) {
+    const invalid = dispatch(opened, 'CHANGE_INPUT', { value: number })
+    assert.equal(validateWinner(slideFor(invalid), number, invalid).ok, false,
+      'Only confirmed RISK IT entrants can win, excluding kept and replacement winners')
+    assert.equal(dispatch(invalid, 'START_WINNER_REVEAL'), invalid)
+    assert.equal(dispatch(invalid, 'ANNOUNCE_WINNER'), invalid)
+    assert.deepEqual({ winners: invalid.winners, finale: invalid.finale }, snapshot)
+  }
+
+  const entered = dispatch(opened, 'CHANGE_INPUT', { value: '01' })
+  const settling = dispatch(entered, 'START_WINNER_REVEAL')
+  assert.ok(settling.winnerReveal)
+  assert.equal(settling.finale.grandWinner, null, 'The award waits for the slot reels to settle')
+  const announced = dispatch(settling, 'ANNOUNCE_WINNER', { expectedReveal: settling.winnerReveal })
+  assert.equal(slideFor(announced).id, 'finale-grand')
+  assert.equal(announced.dialog, null)
+  assert.equal(announced.finale.grandWinner, '01')
+  assert.equal(getDrawView(announced).winnerCelebration, true)
+  assert.deepEqual(announced.winners, snapshot.winners)
+  assert.deepEqual(announced.finale.replacements, snapshot.finale.replacements)
+  assert.equal(slideFor(dispatch(announced, 'NEXT')).id, 'finale-results',
+    'The winner celebration advances directly to results without another Grand Prize slide')
 })
 
-test('reduced motion skips the fade while retaining the full centered title hold', (t) => {
-  t.mock.timers.enable({ apis: ['setTimeout'] })
-  let reveals = 0
-  const cancel = scheduleFinaleOfferReveal(() => { reveals += 1 }, fakeVisibility(), 0)
-  t.after(cancel)
-  t.mock.timers.tick(1799)
-  assert.equal(reveals, 0)
-  t.mock.timers.tick(1)
-  assert.equal(reveals, 1)
+test('Back restores the centered title and a fresh Next is required to reveal again', () => {
+  for (const [id, previous] of [
+    ['mystery-grand-prize', 'prize-gallery'],
+  ]) {
+    const ready = stateOn(id, 0, keptDraw())
+    const revealed = dispatch(ready, 'NEXT')
+    const centered = dispatch(revealed, 'BACK')
+    assert.equal(slideFor(centered).id, id)
+    assert.equal(centered.beat, 0)
+    assert.equal(drawReducer(centered, legacyEntranceAction(ready)), centered)
+    assert.equal(drawReducer(centered, legacyEntranceAction(centered)), centered,
+      'Returning to the title cannot restart an automatic reveal')
+    assert.equal(dispatch(centered, 'NEXT').beat, 1)
+    assert.equal(slideFor(dispatch(centered, 'BACK')).id, previous)
+    const revisited = dispatch(dispatch(revealed, 'NEXT'), 'BACK')
+    assert.equal(slideFor(revisited).id, id)
+    assert.equal(revisited.beat, 1, 'Back from the following slide restores the completed reveal')
+    assert.equal(drawReducer(revisited, legacyEntranceAction(ready)), revisited)
+  }
 })
 
-test('hidden tabs wait and receive a fresh title-reading delay when shown', (t) => {
-  t.mock.timers.enable({ apis: ['setTimeout'] })
-  const visibility = fakeVisibility(true)
-  let reveals = 0
-  const cancel = scheduleFinaleOfferReveal(() => { reveals += 1 }, visibility)
-  t.after(cancel)
-  t.mock.timers.tick(10000)
-  assert.equal(reveals, 0)
-  visibility.setHidden(false)
-  t.mock.timers.tick(1700)
-  visibility.setHidden(true)
-  t.mock.timers.tick(10000)
-  assert.equal(reveals, 0)
-  visibility.setHidden(false)
-  t.mock.timers.tick(2449)
-  assert.equal(reveals, 0)
-  t.mock.timers.tick(1)
-  assert.equal(reveals, 1)
+test('holding, dialogs and pending transitions cannot consume the manual reveal', () => {
+  for (const id of offerIds) {
+    const ready = stateOn(id)
+    for (const blocked of [
+      { ...ready, dialog: 'amazon' },
+      { ...ready, winnerEntryPending: {} },
+      { ...ready, winnerDockPending: {} },
+    ]) assert.equal(dispatch(blocked, 'NEXT'), blocked)
+    const held = dispatch(ready, 'TOGGLE_HOLDING')
+    assert.equal(dispatch(held, 'NEXT'), held)
+    assert.equal(drawReducer(held, legacyEntranceAction(ready)), held)
+    const resumed = dispatch(held, 'RESUME')
+    assert.equal(slideFor(resumed).id, id)
+    assert.equal(resumed.beat, 0)
+    assert.equal(drawReducer(resumed, legacyEntranceAction(resumed)), resumed)
+    assert.equal(dispatch(resumed, 'NEXT').beat, 1)
+  }
 })
 
-test('cancelling the entrance removes both the timer and visibility restarts', (t) => {
-  t.mock.timers.enable({ apis: ['setTimeout'] })
-  const visibility = fakeVisibility()
-  let reveals = 0
-  const cancel = scheduleFinaleOfferReveal(() => { reveals += 1 }, visibility)
-  t.mock.timers.tick(2400)
-  cancel()
-  visibility.setHidden(true)
-  visibility.setHidden(false)
-  t.mock.timers.tick(10000)
-  assert.equal(reveals, 0)
+test('obsolete offer callbacks cannot cross into the combined draw or act after navigation and reset', () => {
+  const early = stateOn('mystery-grand-prize'), late = stateOn('finale-grand', 2)
+  assert.equal(drawReducer(late, legacyEntranceAction(early)), late)
+  assert.equal(drawReducer(early, legacyEntranceAction(late)), early)
+  for (const ready of [early, late]) {
+    const action = legacyEntranceAction(ready)
+    for (const changed of [
+      dispatch(ready, 'HOME'),
+      dispatch(ready, 'RESET'),
+      dispatch(ready, 'BACK'),
+      dispatch(ready, 'NEXT'),
+    ]) assert.equal(drawReducer(changed, action), changed)
+  }
 })

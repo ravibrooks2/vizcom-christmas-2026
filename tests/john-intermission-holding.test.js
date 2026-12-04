@@ -14,15 +14,15 @@ const winners = {
   'john-philp-1': '08',
 }
 const reviewedDraw = (overrides = {}) => onSlide(createDrawState(confirmedSavedDraw(winners, { amazon: '01' }, {
-  replacements: { amazon: '11' }, ...overrides,
+  replacements: { amazon: '12' }, ...overrides,
 })), 'finale-choices')
 const lockedDraw = () => dispatch(reviewedDraw(), 'LOCK_CHOICES')
 const thankYouTeaser = (state = reviewedDraw()) => dispatch(onSlide(state, 'intermission', 2), 'NEXT')
 
-test('Next confirms completed contenders and opens the big-one announcement without a holding screen', () => {
+test('Next confirms completed contenders and opens the combined Grand Prize draw without a holding screen', () => {
   const reviewed = reviewedDraw()
   const automatic = dispatch(reviewed, 'NEXT')
-  assert.equal(currentSlide(automatic).id, 'this-is-the-big-one')
+  assert.equal(currentSlide(automatic).id, 'finale-grand')
   assert.equal(automatic.holdingMode, null)
   assert.equal(automatic.finale.locked, true)
   assert.equal(reviewed.finale.locked, false)
@@ -30,17 +30,13 @@ test('Next confirms completed contenders and opens the big-one announcement with
   const locked = dispatch(reviewed, 'LOCK_CHOICES')
   assert.equal(locked.finale.locked, true)
   assert.deepEqual(automatic.finale, locked.finale, 'Next uses the same confirmation rules as the compatibility action')
-  const anticipation = dispatch(locked, 'NEXT')
-  assert.equal(anticipation.holdingMode, null)
-  assert.equal(currentSlide(anticipation).id, 'this-is-the-big-one')
-  assert.equal(anticipation.beat, 0)
-  assert.equal(anticipation.winners, locked.winners)
-  assert.equal(anticipation.finale, locked.finale)
-  assert.equal(anticipation.intermissionHoldingStarted, false, 'The earlier breather timer remains independent')
-  const offer = dispatch(anticipation, 'NEXT')
-  assert.equal(currentSlide(offer).id, 'finale-offer')
+  const offer = dispatch(locked, 'NEXT')
+  assert.equal(offer.holdingMode, null)
+  assert.equal(currentSlide(offer).id, 'finale-grand')
+  assert.equal(offer.beat, 2)
   assert.equal(offer.winners, locked.winners)
   assert.equal(offer.finale, locked.finale)
+  assert.equal(offer.intermissionHoldingStarted, false, 'The earlier breather timer remains independent')
 })
 
 test('the completed breather opens the thank-you teaser before contender confirmation', () => {
@@ -69,7 +65,7 @@ test('a manual pause keeps the thank-you teaser unadvanced', () => {
   }), holding)
 })
 
-test('Resume and H restore a manually paused thank-you teaser, then Next goes directly to John', () => {
+test('Resume and H restore the thank-you teaser, then Next visits Russell before the looping John presentation', () => {
   const holding = dispatch(thankYouTeaser(), 'TOGGLE_HOLDING')
   for (const type of ['RESUME', 'TOGGLE_HOLDING']) {
     let state = dispatch(holding, type)
@@ -83,9 +79,16 @@ test('Resume and H restore a manually paused thank-you teaser, then Next goes di
       expectedState: teaser, slideId: currentSlide(teaser).id, beat: teaser.beat,
     }), teaser, 'The announcement waits for the presenter')
     state = dispatch(state, 'NEXT')
+    assert.equal(currentSlide(state).id, 'russell-video')
+    assert.equal(state.beat, 0)
+    assert.equal(state.holdingMode, null)
+    assert.equal(dispatch(state, 'AUTO_REVEAL', {
+      expectedState: state, slideId: currentSlide(state).id, beat: state.beat,
+    }), state, 'The film waits for manual navigation')
+    state = dispatch(state, 'NEXT')
     assert.equal(currentSlide(state).id, 'john-prize-winners')
     assert.equal(state.beat, 0)
-    assert.equal(state.holdingMode, null, 'No second holding screen interrupts the thank-you and John slides')
+    assert.equal(state.holdingMode, null, 'John’s presentation follows Russell without another holding screen')
     assert.equal(dispatch(state, 'AUTO_REVEAL', {
       expectedState: state, slideId: currentSlide(state).id, beat: state.beat,
     }), state, 'John’s complete giveaway waits for manual navigation')
@@ -94,14 +97,11 @@ test('Resume and H restore a manually paused thank-you teaser, then Next goes di
     assert.equal(state.holdingMode, null)
     state = dispatch(state, 'NEXT')
     assert.equal(currentSlide(state).id, 'finale-choices')
-    assert.equal(state.finale.locked, false, 'The contender review follows both special award slides')
+    assert.equal(state.finale.locked, false, 'The contender review follows John’s presentation and the AI award')
     assert.equal(state.holdingMode, null)
     state = dispatch(state, 'NEXT')
-    assert.equal(currentSlide(state).id, 'this-is-the-big-one')
+    assert.equal(currentSlide(state).id, 'finale-grand')
     assert.equal(state.finale.locked, true)
-    assert.equal(state.holdingMode, null)
-    state = dispatch(state, 'NEXT')
-    assert.equal(currentSlide(state).id, 'finale-offer')
     assert.equal(state.holdingMode, null)
   }
 })
@@ -112,11 +112,7 @@ test('Back, End and repeated forward visits never insert a holding screen', () =
   assert.equal(currentSlide(ended).id, 'finale-grand')
   assert.equal(ended.holdingMode, null)
 
-  let state = dispatch(onSlide(locked, 'finale-offer'), 'BACK')
-  assert.equal(currentSlide(state).id, 'this-is-the-big-one')
-  assert.equal(state.beat, 0)
-  assert.equal(state.holdingMode, null)
-  state = dispatch(state, 'BACK')
+  let state = dispatch(onSlide(locked, 'finale-grand', 2), 'BACK')
   assert.equal(currentSlide(state).id, 'finale-choices')
   assert.equal(state.beat, 0)
   assert.equal(state.holdingMode, null)
@@ -126,6 +122,10 @@ test('Back, End and repeated forward visits never insert a holding screen', () =
   assert.equal(state.holdingMode, null)
   state = dispatch(state, 'BACK')
   assert.equal(currentSlide(state).id, 'john-prize-winners')
+  assert.equal(state.beat, 0)
+  assert.equal(state.holdingMode, null)
+  state = dispatch(state, 'BACK')
+  assert.equal(currentSlide(state).id, 'russell-video')
   assert.equal(state.beat, 0)
   assert.equal(state.holdingMode, null)
   state = dispatch(state, 'BACK')
@@ -149,13 +149,15 @@ test('the thank-you teaser and manual pause preserve saved awards through the tr
   assert.equal(teaser.holdingMode, null)
   const holding = dispatch(teaser, 'TOGGLE_HOLDING')
   const resumed = dispatch(holding, 'RESUME')
-  const john = dispatch(resumed, 'NEXT')
+  const russell = dispatch(resumed, 'NEXT')
+  const john = dispatch(russell, 'NEXT')
   assert.equal(currentSlide(teaser).id, 'special-thanks')
   assert.equal(currentSlide(holding).id, 'special-thanks')
   assert.equal(currentSlide(resumed).id, 'special-thanks')
+  assert.equal(currentSlide(russell).id, 'russell-video')
   assert.equal(currentSlide(john).id, 'john-prize-winners')
   assert.equal(john.holdingMode, null)
-  for (const state of [teaser, holding, resumed, john]) {
+  for (const state of [teaser, holding, resumed, russell, john]) {
     assert.equal(state.beat, 0)
     assert.equal(state.winners, restored.winners)
     assert.equal(state.finale, restored.finale)
@@ -163,12 +165,14 @@ test('the thank-you teaser and manual pause preserve saved awards through the tr
   }
 })
 
-test('the spoiler-free thank-you teaser is immediately before John and has no timed reveals', () => {
+test('the spoiler-free thank-you teaser leads to Russell then John and has no timed reveals', () => {
   const index = slides.findIndex(({ id }) => id === 'special-thanks')
   assert.ok(index > 0)
   const teaser = slides[index]
   assert.equal(slides[index - 1].id, 'intermission')
-  assert.equal(slides[index + 1].id, 'john-prize-winners')
+  assert.equal(slides[index + 1].id, 'russell-video')
+  assert.equal(slides[index + 2].id, 'john-prize-winners')
+  assert.equal(slides[index + 3].id, 'ai-competition-winner')
   assert.equal(teaser.type, 'thank-you')
   assert.equal(teaser.lastBeat, 0)
   assert.equal(teaser.holdingBefore, undefined)
@@ -183,14 +187,36 @@ test('no slide inserts an automatic holding screen before its content', () => {
   for (const slide of slides) assert.equal(slide.holdingBefore, undefined, slide.id)
 })
 
-test('John’s giveaway is one authored composition between the teaser and AI competition award', () => {
+test('John’s giveaway is one manual looping composition immediately after Russell', () => {
   const index = slides.findIndex(({ id }) => id === 'john-prize-winners')
   const john = slides[index]
-  assert.equal(slides[index - 1].id, 'special-thanks')
+  assert.equal(slides[index - 3].id, 'intermission')
+  assert.equal(slides[index - 2].id, 'special-thanks')
+  assert.equal(slides[index - 1].id, 'russell-video')
   assert.equal(slides[index + 1].id, 'ai-competition-winner')
   assert.equal(john.type, 'john-giveaway')
   assert.equal(john.lastBeat, 0)
   assert.equal(john.intro, undefined)
   assert.deepEqual(john.heading, ['JOHN’S CHRISTMAS GIVEAWAYS'])
   assert.equal(nextAutoRevealBeat(john, 0), null)
+})
+
+test('holding John’s looping presentation resumes the same slide without changing awards', () => {
+  const john = dispatch(dispatch(thankYouTeaser(), 'NEXT'), 'NEXT')
+  assert.equal(currentSlide(john).id, 'john-prize-winners')
+  const holding = dispatch(john, 'TOGGLE_HOLDING')
+  assert.equal(currentSlide(holding).id, 'john-prize-winners')
+  assert.equal(dispatch(holding, 'NEXT'), holding)
+  assert.equal(dispatch(holding, 'BACK'), holding)
+  for (const type of ['RESUME', 'TOGGLE_HOLDING']) {
+    const resumed = dispatch(holding, type)
+    assert.equal(currentSlide(resumed).id, 'john-prize-winners')
+    assert.equal(resumed.beat, 0)
+    assert.equal(resumed.holdingMode, null)
+    const award = dispatch(resumed, 'NEXT')
+    assert.equal(currentSlide(award).id, 'ai-competition-winner')
+    assert.equal(dispatch(award, 'BACK').slideIndex, resumed.slideIndex)
+    assert.equal(award.winners, john.winners)
+    assert.equal(award.finale, john.finale)
+  }
 })

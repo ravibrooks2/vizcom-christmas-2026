@@ -1,12 +1,5 @@
-export const FINALE_OFFER_INTRO_DELAY_MS = 1800
 export const FINALE_OFFER_FADE_SECONDS = 0.65
 export const FINALE_OFFER_MOVE_SECONDS = 1.1
-
-export function canAutoRevealFinaleOffer(slide, state) {
-  return slide.type === 'offer' && state.beat === 0 &&
-    !state.holdingMode && !state.dialog && !state.winnerEntryPending &&
-    !state.winnerDockPending && !state.winnerReveal
-}
 
 // Keep the final layout in flow; convert screen geometry to its scaled canvas.
 export function getFinaleOfferIntroPose(slide, content, heading, prize) {

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>John slides transition preview</title></head>
+<body><div id="root"></div>
+<script type="module">
+import React, { useRef, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import '/src/styles/index.css'
+import { slides } from '/src/data/slides.js'
+import { JohnGiveawaySlide } from '/src/features/finale/components/JohnGiveawaySlide.jsx'
+import { JohnPrizesIntroSlide } from '/src/features/finale/components/JohnPrizesIntroSlide.jsx'
+import { PrizeBackdrop } from '/src/components/PrizeBackdrop.jsx'
+import { useSlideLayout } from '/src/features/draw/hooks/useSlideLayout.js'
+import { useSlideMotion } from '/src/features/draw/hooks/useSlideMotion.js'
+import { useRibbonEntranceMotion } from '/src/features/finale/hooks/useRibbonEntranceMotion.js'
+function Preview() {
+  const [index, setIndex] = useState(0)
+  const [revision, setRevision] = useState(0)
+  const slide = slides.find(slide => slide.id === (index ? 'john-prize-winners' : 'john-prizes-intro'))
+  const stageRef = useRef(null)
+  const slideId = `${slide.id}:${revision}`
+  useSlideLayout(stageRef, { slideId, beat: 0, holding: null, dialog: null })
+  useSlideMotion(stageRef, { slideId, holding: null })
+  useRibbonEntranceMotion(stageRef, { slideId, holding: false })
+  return React.createElement(React.Fragment, null,
+    React.createElement('aside', { style: { position: 'fixed', top: 8, left: 8, zIndex: 100, display: 'flex', gap: 8 } },
+      React.createElement('button', { onClick: () => { setIndex(0); setRevision(value => value + 1) } }, 'Replay first slide'),
+      React.createElement('button', { onClick: () => setIndex(1) }, 'Next')),
+    React.createElement('div', { className: 'presentation-app summer-presentation john-christmas-background' },
+      React.createElement(PrizeBackdrop, { visible: false, image: '/backgrounds/under-the-christmas-tree-fireplace.png' }),
+      React.createElement('main', { className: 'stage', ref: stageRef },
+        React.createElement('section', { key: slideId, id: slide.id, className: `view active summer-view summer-${slide.type}` },
+          index ? React.createElement(JohnPrizesIntroSlide, { slide, beat: 0, title: slide.heading.join(' '), caption: '' })
+            : React.createElement(JohnGiveawaySlide, { slide, beat: 0, title: 'UNDER THE CHRISTMAS TREE', caption: '' })))))
+}
+createRoot(document.getElementById('root')).render(React.createElement(Preview))
+</script></body></html>

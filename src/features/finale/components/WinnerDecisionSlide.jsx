@@ -1,38 +1,29 @@
-import { contestants } from '../../../data/contestants.js'
 import { gameShowCopy } from '../../../data/gameShowCopy.js'
 import { formatCurrency } from '../../../lib/formatCurrency.js'
 import { OpeningIllustration, OpeningSlideLayout } from './OpeningIllustration.jsx'
 import { SummerIllustration } from './SummerIllustration.jsx'
 import { DecisionOutcomeSlide } from './DecisionOutcomeSlide.jsx'
+import { DecisionClock } from './DecisionClock.jsx'
+import { DecisionPortrait } from './DecisionPortrait.jsx'
 
-/** Each button records the final answer immediately; the clock starts on arrival. */
+/** Each button records the final answer; the clock continues from the winner portrait. */
 export function WinnerDecisionSlide({
-  slide, prize: prizeProp, number: numberProp, decision, holding = false, onCommit, onContinue,
+  slide, prize: prizeProp, number: numberProp, decision, holding = false, onCommit, onContinue, onEntryImpact,
 }) {
   const prize = prizeProp || decision?.prize
   const number = numberProp || decision?.number
   if (!prize) return null
   if (decision?.confirmed) return <DecisionOutcomeSlide slide={slide} prize={prize} number={number}
-    decision={decision} holding={holding} onContinue={onContinue} />
+    decision={decision} holding={holding} onContinue={onContinue} onEntryImpact={onEntryImpact} />
 
   const seconds = Math.ceil(Math.max(0, decision?.remainingMs ?? 30000) / 1000)
-  const time = `00:${String(seconds).padStart(2, '0')}`
-  const urgent = seconds <= 10
   const disabled = holding || decision?.expired || seconds === 0 || !number
 
   return <OpeningSlideLayout slide={slide || { id: `decision-${prize.id}` }}
     title="RISK IT OR TAKE IT" className="game-decision">
     <div className="game-decision-overview">
-      <div className={`game-decision-clock${urgent ? ' is-urgent' : ''}`}>
-        <OpeningIllustration artwork="decisionVaultClock" className="game-decision-frame game-decision-frame--clock" />
-        <span className="game-decision-clock-label">TIME TO DECIDE</span>
-        <h3 className="game-decision-contestant">{contestants[number] || 'Your contestant'}{number && <span> #{number}</span>}</h3>
-        <output role="timer" aria-live="off" aria-label={`${seconds} seconds remaining`}>{time}</output>
-        <span className="game-decision-clock-track" aria-hidden="true">
-          <span style={{ transform: `scaleX(${seconds / 30})` }} />
-        </span>
-        <span className="game-decision-clock-note">Your first answer is your final answer.</span>
-      </div>
+      <DecisionPortrait number={number} />
+      <DecisionClock number={number} remainingMs={decision?.remainingMs} />
     </div>
     <div className="game-decision-options" aria-label="Make your final choice">
       <button type="button" className="game-decision-option game-decision-option--keep"

@@ -7,7 +7,7 @@ export function JohnPrizesIntroSlide({ slide, beat = 0, title = 'UNDER THE CHRIS
   const tree = openingRulesArtwork.johnChristmasTree
   const [, , width, height] = artwork.crop || [0, 0, artwork.width, artwork.height]
   return <OpeningSlideLayout slide={slide} beat={beat} className="opening-john-intro"
-    title={title} ribbonEntrance>
+    title={title}>
     <Reveal beat={beat} at={0} className="opening-john-hero opening-john-hero--sony">
       <div className="opening-john-scene-frame" style={{ '--opening-art-ratio': width / height }}>
         <img className="opening-john-christmas-tree"

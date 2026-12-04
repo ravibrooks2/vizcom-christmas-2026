@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Portrait countdown preview</title></head>
+<body><div id="root"></div>
+<script type="module">
+import React, { useRef } from 'react'
+import { createRoot } from 'react-dom/client'
+import '/src/styles/index.css'
+import { prizes } from '/src/data/prizes.js'
+import { PrizeSlide } from '/src/features/draw/components/PrizeSlide.jsx'
+import { WinnerBackdrop } from '/src/components/WinnerBackdrop.jsx'
+import { useSlideLayout } from '/src/features/draw/hooks/useSlideLayout.js'
+import { useWinnerSpotlightMotion } from '/src/features/draw/hooks/useWinnerSpotlightMotion.js'
+const originalMatchMedia = window.matchMedia.bind(window)
+window.matchMedia = query => query.includes('prefers-reduced-motion') ? {
+  media: query, matches: !query.includes('no-preference'),
+  addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {},
+} : originalMatchMedia(query)
+function Preview() {
+  const stageRef = useRef(null)
+  const slide = prizes[0]
+  useSlideLayout(stageRef, { slideId: slide.id, beat: 3, holding: null, dialog: null, winnerSpotlight: true })
+  useWinnerSpotlightMotion(stageRef, { slideId: slide.id, spotlight: true, transition: null, holding: false })
+  return React.createElement('div', { className: 'presentation-app fast-seven-background fast-seven-prize-background' },
+    React.createElement(WinnerBackdrop, { number: '31', visible: true, celebrate: false }),
+    React.createElement('main', { className: 'stage', ref: stageRef },
+      React.createElement('section', { id: slide.id, className: `view active prize-round winner-spotlight ${slide.theme}` },
+        React.createElement(PrizeSlide, { slide, beat: 3, winner: '31', winnerStatus: 'pending', decision: { remainingMs: 19000, confirmed: false } }))))
+}
+createRoot(document.getElementById('root')).render(React.createElement(Preview))
+</script></body></html>

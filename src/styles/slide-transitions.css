@@ -1,0 +1,28 @@
+/* Keep the clock in view while the winner portrait gives way to the choice room. */
+.game-decision-clock { view-transition-name: decision-clock; }
+
+html.decision-slide-transition::view-transition-group(root),
+html.decision-slide-transition::view-transition-group(decision-clock) {
+  animation-duration: 750ms;
+  animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+
+html.decision-slide-transition::view-transition-old(root) {
+  animation: decision-slide-fade-out 650ms ease-in-out both;
+  mix-blend-mode: normal;
+}
+
+html.decision-slide-transition::view-transition-new(root) {
+  animation: decision-slide-fade-in 650ms ease-in-out both;
+  mix-blend-mode: normal;
+}
+
+/* Input remains available during the visual handoff. */
+html.decision-slide-transition::view-transition { pointer-events: none; }
+
+@keyframes decision-slide-fade-out { to { opacity: 0; } }
+@keyframes decision-slide-fade-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html.decision-slide-transition::view-transition-group(*) { animation-duration: 0s; }
+}

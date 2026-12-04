@@ -1,0 +1,6 @@
+Generated with the built-in ImageGen tool; transparent_background: true.
+
+Use case: background-extraction / identity-preserve product.
+Edit target: supplied product photograph of ONE black Sony ULT FIELD 1 portable Bluetooth speaker, horizontal front view with its black carrying strap extending to viewer's left.
+Remove ONLY the white background and pale floor shadow. Preserve the exact single black speaker, proportions, black woven grille texture, rubber end caps, left carrying strap with knot, and correctly spelled SONY wordmark in their original positions. Keep the product front-facing and horizontal; do not tilt, crop, rotate, duplicate or redesign it.
+Output ONE isolated transparent PNG cutout. Truly transparent alpha around the physical product silhouette, including spaces around/inside the strap. No stand, no floor, no shadow, no glow, no haze, no white or black background, no checkerboard painted in, no extra wording or watermark. Preserve product detail and crisp antialiased edges.

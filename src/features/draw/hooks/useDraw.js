@@ -2,6 +2,7 @@ import { useCallback, useEffect, useReducer } from 'react'
 import { getDrawView, storageKeys } from '../model/drawState.js'
 import { createDrawSession, drawSessionReducer } from '../model/drawSession.js'
 import { createPreviewWinners } from '../../test-mode/model/previewWinners.js'
+import { useDecisionSlideTransition } from '../../finale/hooks/useDecisionSlideTransition.js'
 
 function readSavedDraw() {
   const saved = {}
@@ -15,11 +16,13 @@ export function useDraw() {
   const [session, dispatchSession] = useReducer(drawSessionReducer, undefined, readSavedDraw)
   const state = session.preview ?? session.live
   const { winners, finale } = session.live
-  const dispatch = useCallback((action) => {
+  const dispatchAction = useCallback((action) => {
     // Generate outside the reducer so React can safely replay pure updates.
     dispatchSession(action.type === 'START_PREVIEW'
       ? { ...action, winners: createPreviewWinners() } : action)
   }, [])
+  const view = getDrawView(state)
+  const dispatch = useDecisionSlideTransition({ state, slide: view.slide, dispatch: dispatchAction })
 
   useEffect(() => {
     try {
@@ -32,5 +35,5 @@ export function useDraw() {
     } catch { /* The presentation also works when browser storage is unavailable. */ }
   }, [winners, finale])
 
-  return { state, dispatch, previewMode: Boolean(session.preview), ...getDrawView(state) }
+  return { state, dispatch, previewMode: Boolean(session.preview), ...view }
 }

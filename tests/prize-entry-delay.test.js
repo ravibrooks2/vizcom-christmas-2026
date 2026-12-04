@@ -63,12 +63,12 @@ test('redraw and grand prizes share the bundled entrance, with redraw celebratio
   assert.equal(redraw.winnerEntryPending, null)
   const entering = dispatch(redraw, 'NEXT')
   const opened = drawReducer(entering, completeAction(entering))
-  const announced = dispatch(dispatch(opened, 'CHANGE_INPUT', { value: '11' }), 'ANNOUNCE_WINNER')
+  const announced = dispatch(dispatch(opened, 'CHANGE_INPUT', { value: '12' }), 'ANNOUNCE_WINNER')
   const nextRound = dispatch(announced, 'NEXT')
   assert.equal(currentSlide(nextRound).id, 'outcome-rm-williams')
   assert.equal(nextRound.winnerDockPending, null)
-  const reveal = onSlide(dispatch(nextRound, 'LOCK_CHOICES'), 'finale-offer', 0)
-  const grand = dispatch(dispatch(reveal, 'NEXT'), 'NEXT')
+  const contenders = onSlide(dispatch(nextRound, 'LOCK_CHOICES'), 'finale-choices', 0)
+  const grand = dispatch(contenders, 'NEXT')
   assert.equal(currentSlide(grand).id, 'finale-grand')
   assert.equal(grand.beat, 2)
   assert.equal(grand.dialog, null)
@@ -123,7 +123,7 @@ test('manual Next docks pending original, enabled returned, and grand prizes onl
     assert.equal(drawReducer(docking, completeAction(docking)).dialog, currentSlide(state).id)
   }
   const blocked = [
-    onSlide(initial, 'title'), onSlide(initial, 'finale-offer'),
+    onSlide(initial, 'title'), onSlide(initial, 'mystery-grand-prize'),
     onSlide(initial, 'amazon', 0), onSlide(initial, 'amazon', 1),
     onSlide(initial, 'redraw-amazon'), onSlide(initial, 'finale-grand'),
     onSlide(locked, 'redraw-rm-williams'), onSlide(locked, 'amazon'),

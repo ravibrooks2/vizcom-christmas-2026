@@ -26,9 +26,9 @@ function SlotChristmasArtwork({ errorArtwork, errorMessage, successArtwork }) {
   </span>
 }
 
-function NumberDisplay({ value, active, settling, onSettled, onPreviewChange, onResume, errorArtwork, errorMessage, successArtwork, children }) {
+function NumberDisplay({ value, active, settling, audio, onSettled, onPreviewChange, onResume, errorArtwork, errorMessage, successArtwork, children }) {
   const displayRef = useRef(null)
-  useWinnerNumberCounter(displayRef, value, { active, settling, onComplete: onSettled, onPreviewChange })
+  useWinnerNumberCounter(displayRef, value, { active, settling, audio, onComplete: onSettled, onPreviewChange })
 
   return <div className="winner-entry-number" data-number-phase={settling ? 'settling' : active ? 'ready' : 'inactive'}
     data-has-error={Boolean(errorArtwork)}
@@ -50,7 +50,7 @@ function NumberDisplay({ value, active, settling, onSettled, onPreviewChange, on
 
 /** Keep entry in the reserved winner frame until the host confirms the number. */
 export function WinnerNumberEntry({
-  slide, value, validation, onChange, onSubmit, onClose, onBack, onSettled, settling = false, interactive = true,
+  slide, value, validation, audio, onChange, onSubmit, onClose, onBack, onSettled, settling = false, interactive = true,
 }) {
   const inputRef = useRef(null)
   const inputSelected = useWinnerInputSelected()
@@ -92,7 +92,7 @@ export function WinnerNumberEntry({
     return <div className="winner-number-entry" data-winner-entry="">
       <div className="winner-entry-content">
         <p id="winner-entry-label" className="visually-hidden">Winning number</p>
-        <NumberDisplay value={number} active={counterActive} settling={settling} onSettled={onSettled} onResume={resumeEntry}
+        <NumberDisplay value={number} active={counterActive} settling={settling} audio={audio} onSettled={onSettled} onResume={resumeEntry}
           onPreviewChange={setPreviewedValue} errorArtwork={errorArtwork} errorMessage={errorMessage} successArtwork={successArtwork}>
           <output className="winner-entry-digits winner-entry-value" aria-labelledby="winner-entry-label"
             aria-live="polite" aria-atomic="true">{number}</output>
@@ -124,7 +124,7 @@ export function WinnerNumberEntry({
     onClick={(event) => event.stopPropagation()}>
     <div className="winner-entry-content">
       <label id="winner-entry-label" className="visually-hidden" htmlFor="winner-number">Winning number</label>
-      <NumberDisplay value={number} active={counterActive} settling={settling} onSettled={onSettled} onResume={resumeEntry}
+      <NumberDisplay value={number} active={counterActive} settling={settling} audio={audio} onSettled={onSettled} onResume={resumeEntry}
         onPreviewChange={setPreviewedValue} errorArtwork={errorArtwork} errorMessage={errorMessage} successArtwork={successArtwork}>
         <input ref={inputRef} id="winner-number" name="winner-number" className="winner-entry-digits winner-entry-value"
           data-winner-number-input=""

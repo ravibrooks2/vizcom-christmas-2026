@@ -20,10 +20,10 @@ export function announceEntry(entry) {
   assert.ok(settling.winnerReveal, `Expected eligible number ${entry.input} on ${currentSlide(entry).id}`)
   return dispatch(settling, 'ANNOUNCE_WINNER', { expectedReveal: settling.winnerReveal })
 }
-export const returnedDraw = () => announceEntry(openEntry(immediateRedraw(), 'redraw-amazon', '11'))
+export const returnedDraw = () => announceEntry(openEntry(immediateRedraw(), 'redraw-amazon', '12'))
 export const lockedDraw = () => dispatch(returnedDraw(), 'LOCK_CHOICES')
 export const pendingRoundCases = () => [
   { state: createDrawState(), id: 'amazon', number: '42', previous: 'lets-begin' },
-  { state: immediateRedraw(), id: 'redraw-amazon', number: '11', previous: 'outcome-amazon' },
-  { state: lockedDraw(), id: 'finale-grand', number: '01', previous: 'finale-offer' },
+  { state: immediateRedraw(), id: 'redraw-amazon', number: '12', previous: 'outcome-amazon' },
+  { state: lockedDraw(), id: 'finale-grand', number: '01', previous: 'finale-choices' },
 ]

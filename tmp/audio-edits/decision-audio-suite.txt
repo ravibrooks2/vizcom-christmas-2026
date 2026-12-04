@@ -1,0 +1,816 @@
+....................
+....X.........XX..X.
+..............X.....
+....X..X..X.XX......
+....................
+....................
+....X..XXX.....XXX..
+....................
+X..X......X.........
+....XXX.X...........
+.............X......
+.X.............X.X..
+X.X.XXXXX.XX........
+....................
+....................
+...X.........XXXXX..
+.X.
+
+Failed tests:
+
+✖ Back from every completed redraw skips forfeited contestants and keeps only deliberate RISK IT entry outcomes (3.27ms)
+  AssertionError [ERR_ASSERTION]: Expected eligible number 11 on redraw-amazon
+      at announceEntry (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:20:10)
+      at file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/completed-prize-history.test.js:48:23
+      at Array.forEach (<anonymous>)
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/completed-prize-history.test.js:46:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '=='
+  }
+✖ Next confirms completed contenders and advances in the same action without changing awards (12.1453ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'finale-choices'
+  - 'this-is-the-big-one'
+  
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/contenders-navigation.test.js:23:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.start (node:internal/test_runner/test:944:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'finale-choices',
+    expected: 'this-is-the-big-one',
+    operator: 'strictEqual'
+  }
+✖ Next on a restored locked board preserves its originals, replacements and Grand Prize winner (1.9049ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== '01'
+  
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/contenders-navigation.test.js:54:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: '01',
+    operator: 'strictEqual'
+  }
+✖ no-entry draws visit the encore before contenders and reach results without a Grand Prize draw (15.1082ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'choices'
+  - 'results'
+  
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/contenders-navigation.test.js:116:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'choices',
+    expected: 'results',
+    operator: 'strictEqual'
+  }
+✖ decision screens and redraw or Grand Prize celebrations do not request the automatic transition (5.8033ms)
+  AssertionError [ERR_ASSERTION]: Expected eligible number 11 on redraw-amazon
+      at announceEntry (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:20:10)
+      at returnedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:23:35)
+      at lockedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:24:42)
+      at pendingRoundCases (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:28:12)
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/decision-slide-transition.test.js:81:39)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '=='
+  }
+✖ all seven rounds and required redraws finish before the break, then the Grand Prize finale follows (102.9448ms)
+  AssertionError [ERR_ASSERTION]: 11 should be eligible on redraw-amazon
+  
+  false !== true
+  
+      at announce (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/draw-state.test.js:15:10)
+      at resolveRounds (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/draw-state.test.js:42:15)
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/draw-state.test.js:54:18)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.start (node:internal/test_runner/test:944:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual'
+  }
+✖ contenders are readonly and confirmed choices cannot be unlocked, toggled, edited or cleared (2.3459ms)
+  AssertionError [ERR_ASSERTION]: 11 should be eligible on redraw-amazon
+  
+  false !== true
+  
+      at announce (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/draw-state.test.js:15:10)
+      at resolveRounds (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/draw-state.test.js:42:15)
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/draw-state.test.js:146:20)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual'
+  }
+✖ reload preserves locked authoritative originals, replacements, forfeits and Grand Prize awards (1.684ms)
+  AssertionError [ERR_ASSERTION]: 11 should be eligible on redraw-amazon
+  
+  false !== true
+  
+      at announce (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/draw-state.test.js:15:10)
+      at resolveRounds (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/draw-state.test.js:42:15)
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/draw-state.test.js:178:15)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual'
+  }
+✖ End cannot lock or finish unresolved rounds and reset clears the full draw (2.2831ms)
+  AssertionError [ERR_ASSERTION]: 11 should be eligible on redraw-amazon
+  
+  false !== true
+  
+      at announce (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/draw-state.test.js:15:10)
+      at resolveRounds (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/draw-state.test.js:42:15)
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/draw-state.test.js:210:20)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual'
+  }
+✖ numeric entry normalizes valid numbers and rejects out-of-range input (1.6035ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== '65'
+  
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/draw-state.test.js:221:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: '65',
+    operator: 'strictEqual'
+  }
+✖ Next confirms completed contenders and opens the big-one announcement without a holding screen (35.3767ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'finale-choices'
+  - 'this-is-the-big-one'
+  
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/john-intermission-holding.test.js:25:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.start (node:internal/test_runner/test:944:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'finale-choices',
+    expected: 'this-is-the-big-one',
+    operator: 'strictEqual'
+  }
+✖ Resume and H restore the thank-you teaser, then Next visits both John slides in order (3.4379ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'finale-choices'
+  - 'this-is-the-big-one'
+  
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/john-intermission-holding.test.js:107:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'finale-choices',
+    expected: 'this-is-the-big-one',
+    operator: 'strictEqual'
+  }
+✖ Back, End and repeated forward visits never insert a holding screen (1.4331ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'finale-choices'
+  - 'finale-grand'
+            ^
+  
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/john-intermission-holding.test.js:119:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'finale-choices',
+    expected: 'finale-grand',
+    operator: 'strictEqual'
+  }
+✖ the thank-you teaser and manual pause preserve saved awards through the transition to John (1.5433ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== '01'
+  
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/john-intermission-holding.test.js:157:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: '01',
+    operator: 'strictEqual'
+  }
+✖ outcomes and contenders describe final decisions without offering toggles or edit shortcuts (27.6275ms)
+  AssertionError [ERR_ASSERTION]: Expected eligible number 11 on redraw-amazon
+      at announceEntry (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:20:10)
+      at returnedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:23:35)
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/navigation-hint.test.js:24:22)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '=='
+  }
+✖ redraw celebration offers Continue without a second prize and winner reveal (1.7362ms)
+  AssertionError [ERR_ASSERTION]: Expected eligible number 11 on redraw-amazon
+      at announceEntry (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:20:10)
+      at returnedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:23:35)
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/navigation-hint.test.js:34:22)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '=='
+  }
+✖ Grand Prize and completed original award hints continue without a paired reveal or editing prompt (1.7516ms)
+  AssertionError [ERR_ASSERTION]: Expected eligible number 11 on redraw-amazon
+      at announceEntry (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:20:10)
+      at returnedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:23:35)
+      at lockedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:24:42)
+      at pendingRoundCases (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:28:12)
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/navigation-hint.test.js:43:17)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '=='
+  }
+✖ redraw and grand prizes share the bundled entrance, with redraw celebration continuing directly (4.7088ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'redraw-amazon'
+  - 'outcome-rm-williams'
+  
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/prize-entry-delay.test.js:68:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'redraw-amazon',
+    expected: 'outcome-rm-williams',
+    operator: 'strictEqual'
+  }
+✖ manual Next docks pending original, enabled returned, and grand prizes only (2.1042ms)
+  AssertionError [ERR_ASSERTION]: Expected eligible number 11 on redraw-amazon
+      at announceEntry (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:20:10)
+      at returnedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:23:35)
+      at lockedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:24:42)
+      at lockedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/prize-entry-delay.test.js:16:10)
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/prize-entry-delay.test.js:116:18)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '=='
+  }
+✖ waiting beyond the old countdown never docks or opens any pending prize without manual Next (17.5841ms)
+  AssertionError [ERR_ASSERTION]: Expected eligible number 11 on redraw-amazon
+      at announceEntry (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:20:10)
+      at returnedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:23:35)
+      at lockedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:24:42)
+      at lockedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/prize-entry-timer.test.js:17:10)
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/prize-entry-timer.test.js:22:18)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.start (node:internal/test_runner/test:944:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '=='
+  }
+✖ immediate replacement displays as the prize recipient while preserving original risk eligibility (10.6744ms)
+  AssertionError [ERR_ASSERTION]: Expected eligible number 11 on redraw-amazon
+      at announceEntry (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:20:10)
+      at returnedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:23:35)
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/replacement-winner-display.test.js:10:17)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.start (node:internal/test_runner/test:944:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '=='
+  }
+✖ pre-lock replacement awards persist and revisit as completed recipients without replaying spotlight (1.6352ms)
+  AssertionError [ERR_ASSERTION]: Expected eligible number 11 on redraw-amazon
+      at announceEntry (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:20:10)
+      at returnedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:23:35)
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/replacement-winner-display.test.js:26:19)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '=='
+  }
+✖ locked original map remains authoritative if independently saved winner data changed (1.2311ms)
+  AssertionError [ERR_ASSERTION]: Expected eligible number 11 on redraw-amazon
+      at announceEntry (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:20:10)
+      at returnedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:23:35)
+      at lockedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:24:42)
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/replacement-winner-display.test.js:54:19)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '=='
+  }
+✖ a recorded replacement cannot be edited or cleared while reviewing the slide (1.6555ms)
+  AssertionError [ERR_ASSERTION]: Expected eligible number 11 on redraw-amazon
+      at announceEntry (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:20:10)
+      at returnedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:23:35)
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/replacement-winner-display.test.js:74:19)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '=='
+  }
+✖ redraw and Grand Prize winner celebrations never auto-advance after seven seconds (15.0885ms)
+  AssertionError [ERR_ASSERTION]: Expected eligible number 11 on redraw-amazon
+      at announceEntry (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:20:10)
+      at returnedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:23:35)
+      at lockedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:24:42)
+      at pendingRoundCases (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:28:12)
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/winner-auto-advance.test.js:76:39)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '=='
+  }
+✖ redraw and Grand Prize announcements keep their award flow without a decision countdown (2.6526ms)
+  AssertionError [ERR_ASSERTION]: Expected eligible number 11 on redraw-amazon
+      at announceEntry (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:20:10)
+      at returnedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:23:35)
+      at lockedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:24:42)
+      at pendingRoundCases (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:28:12)
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/winner-countdown.test.js:107:39)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '=='
+  }
+✖ summary locking requires every decision and immediate redraw to be complete (5.5578ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/winner-decision.test.js:213:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual'
+  }
+✖ legacy locked draws infer final decisions without discarding original history (1.9309ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== '01'
+  
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/winner-decision.test.js:235:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: '01',
+    operator: 'strictEqual'
+  }
+✖ the six actual winner validation cases select the corresponding generated error artwork (15.4303ms)
+  AssertionError [ERR_ASSERTION]: Expected eligible number 11 on redraw-amazon
+      at announceEntry (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:20:10)
+      at returnedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:23:35)
+      at lockedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:24:42)
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/winner-error-artwork.test.js:30:37)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.start (node:internal/test_runner/test:944:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '=='
+  }
+✖ locked or out-of-order draw guards select the blank fallback instead of incorrect fixed copy (2.6076ms)
+  AssertionError [ERR_ASSERTION]: Expected eligible number 11 on redraw-amazon
+      at announceEntry (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:20:10)
+      at returnedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:23:35)
+      at lockedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:24:42)
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/winner-error-artwork.test.js:55:30)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '=='
+  }
+✖ Back cancels number entry and settling while preserving original, immediate redraw and grand awards (14.245ms)
+  AssertionError [ERR_ASSERTION]: Expected eligible number 11 on redraw-amazon
+      at announceEntry (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:20:10)
+      at returnedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:23:35)
+      at lockedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:24:42)
+      at pendingRoundCases (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:28:12)
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/winner-navigation.test.js:12:39)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.start (node:internal/test_runner/test:944:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '=='
+  }
+✖ Back cancels current entry docking and invalidates its completion (2.424ms)
+  AssertionError [ERR_ASSERTION]: Expected eligible number 11 on redraw-amazon
+      at announceEntry (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:20:10)
+      at returnedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:23:35)
+      at lockedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:24:42)
+      at pendingRoundCases (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:28:12)
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/winner-navigation.test.js:28:31)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '=='
+  }
+✖ Back from a pending entrance restores the preceding enabled slide and Next returns to the same round (3.2693ms)
+  AssertionError [ERR_ASSERTION]: Expected eligible number 11 on redraw-amazon
+      at announceEntry (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:20:10)
+      at returnedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:23:35)
+      at lockedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:24:42)
+      at pendingRoundCases (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:28:12)
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/winner-navigation.test.js:40:41)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '=='
+  }
+✖ Back from legacy early entry first restores the same pending entrance (2.2255ms)
+  AssertionError [ERR_ASSERTION]: Expected eligible number 11 on redraw-amazon
+      at announceEntry (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:20:10)
+      at returnedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:23:35)
+      at lockedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:24:42)
+      at pendingRoundCases (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:28:12)
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/winner-navigation.test.js:53:49)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '=='
+  }
+✖ holding blocks Back during entry and slot settling until resumed (1.0919ms)
+  AssertionError [ERR_ASSERTION]: Expected eligible number 11 on redraw-amazon
+      at announceEntry (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:20:10)
+      at returnedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:23:35)
+      at lockedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:24:42)
+      at pendingRoundCases (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:28:12)
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/winner-navigation.test.js:63:39)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '=='
+  }
+✖ fresh photo delay runs once; originals revisit as candidates and awarded prizes revisit as celebrations (0.9045ms)
+  AssertionError [ERR_ASSERTION]: Expected eligible number 11 on redraw-amazon
+      at announceEntry (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:20:10)
+      at returnedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:23:35)
+      at lockedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:24:42)
+      at pendingRoundCases (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:28:12)
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/winner-navigation.test.js:87:39)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '=='
+  }
+✖ leaving a fresh selection clears its marker on decision navigation or award continuation (1.3586ms)
+  AssertionError [ERR_ASSERTION]: Expected eligible number 11 on redraw-amazon
+      at announceEntry (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:20:10)
+      at returnedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:23:35)
+      at lockedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:24:42)
+      at pendingRoundCases (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:28:12)
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/winner-navigation.test.js:103:39)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '=='
+  }
+✖ missing numbers never borrow the named slideshow extras or illustrations (5.1746ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + null
+  - undefined
+  
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/winner-portrait.test.js:27:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: undefined,
+    operator: 'strictEqual'
+  }
+✖ Grand Prize celebration continues to results and Back restores the same centered winner (6.925ms)
+  AssertionError [ERR_ASSERTION]: Expected eligible number 11 on redraw-amazon
+      at announceEntry (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:20:10)
+      at returnedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:23:35)
+      at lockedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:24:42)
+      at pendingRoundCases (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:28:12)
+      at grandRound (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/winner-spotlight-state.test.js:8:26)
+      at awardedGrand (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/winner-spotlight-state.test.js:10:33)
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/winner-spotlight-state.test.js:27:20)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '=='
+  }
+✖ every redraw celebration continues directly and Back restores it without a paired winner beat (2.8003ms)
+  AssertionError [ERR_ASSERTION]: Expected eligible number 11 on redraw-amazon
+      at announceEntry (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:20:10)
+      at file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/winner-spotlight-state.test.js:54:24
+      at Array.forEach (<anonymous>)
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/winner-spotlight-state.test.js:51:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '=='
+  }
+✖ legacy original prize positions celebrate only real prize recipients (2.093ms)
+  AssertionError [ERR_ASSERTION]: Expected eligible number 11 on redraw-amazon
+      at announceEntry (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:20:10)
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/winner-spotlight-state.test.js:85:25)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '=='
+  }
+✖ holding preserves the centered award and navigation resumes without docking (1.2689ms)
+  AssertionError [ERR_ASSERTION]: Expected eligible number 11 on redraw-amazon
+      at announceEntry (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:20:10)
+      at returnedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:23:35)
+      at lockedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:24:42)
+      at pendingRoundCases (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:28:12)
+      at grandRound (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/winner-spotlight-state.test.js:8:26)
+      at awardedGrand (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/winner-spotlight-state.test.js:10:33)
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/winner-spotlight-state.test.js:92:20)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '=='
+  }
+✖ obsolete docking completions cannot change an award or a revisited celebration (1.005ms)
+  AssertionError [ERR_ASSERTION]: Expected eligible number 11 on redraw-amazon
+      at announceEntry (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:20:10)
+      at returnedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:23:35)
+      at lockedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:24:42)
+      at pendingRoundCases (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:28:12)
+      at grandRound (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/winner-spotlight-state.test.js:8:26)
+      at awardedGrand (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/winner-spotlight-state.test.js:10:33)
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/winner-spotlight-state.test.js:106:20)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '=='
+  }
+✖ real original, redraw and locked Grand Prize eligibility controls the reaction (8.3495ms)
+  AssertionError [ERR_ASSERTION]: Expected eligible number 11 on redraw-amazon
+      at announceEntry (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:20:10)
+      at returnedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:23:35)
+      at lockedDraw (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:24:42)
+      at pendingRoundCases (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/helpers/flowFixtures.js:28:12)
+      at TestContext.<anonymous> (file:///C:/my_stuff/Vizcom/christmas-competition-react/tests/winner-success-artwork.test.js:41:39)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '=='
+  }

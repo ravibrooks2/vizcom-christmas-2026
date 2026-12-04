@@ -1,0 +1,56 @@
+.ai-showcase-background {
+  min-height: 100svh;
+  background: #071b16;
+}
+
+.stage .view.ai-showcase-view {
+  padding: 0;
+  overflow: hidden;
+}
+
+/* The stage already fits the display; do not apply the shared body fitter again. */
+.stage .view.ai-showcase-view .ai-showcase-content {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  min-height: 0;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  transform: none;
+}
+
+.ai-showcase-picture {
+  width: min(74cqi, 131.48cqb);
+  aspect-ratio: 1672 / 941;
+  margin: 0;
+  border: 3px solid rgb(214 180 105 / 65%);
+  border-radius: 8px;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 55%);
+  overflow: hidden;
+}
+
+.ai-showcase-picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #071b16;
+}
+
+.ai-showcase-background > .hint {
+  color: #f3e3bf;
+  text-shadow: 0 2px 6px #000;
+}
+
+@container presentation (max-width: 800px) {
+  .ai-showcase-picture {
+    width: min(88cqi, 131.48cqb);
+    border-width: 1px;
+    border-radius: 3px;
+  }
+}

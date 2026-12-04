@@ -9,9 +9,9 @@ import { TakeItOutcomeSlide } from './TakeItOutcomeSlide.jsx'
 const confirmationConfettiColours = ['#e2bc62', '#fff3d1', '#a02c42', '#2e8656', '#5687d8']
 const confirmationConfettiRadii = ['50%', '1px', '2px', '0px']
 
-function EntryConfirmation({ holding, status }) {
+function EntryConfirmation({ holding, status, onImpact }) {
   const rootRef = useRef(null)
-  useConfirmationSlamMotion(rootRef, holding)
+  useConfirmationSlamMotion(rootRef, holding, { onImpact })
 
   return <div ref={rootRef} className="game-outcome-confirmation" role="status" aria-label={status}>
     <OpeningIllustration artwork="riskEntryConfirmed" />
@@ -27,7 +27,7 @@ function EntryConfirmation({ holding, status }) {
 
 /** Celebration belongs after TAKE IT; RISK IT gets the existing ALL IN artwork. */
 export function DecisionOutcomeSlide({
-  slide, decision, prize: prizeProp, number: numberProp, holding = false, onContinue,
+  slide, decision, prize: prizeProp, number: numberProp, holding = false, onContinue, onEntryImpact,
 }) {
   const prize = prizeProp || decision?.prize
   const number = numberProp || decision?.number
@@ -63,7 +63,7 @@ export function DecisionOutcomeSlide({
         <p>No Grand Prize entry. The next person drawn keeps it automatically.</p>
       </div>}
     </div>
-    {entered && <EntryConfirmation holding={holding} status={status} />}
+    {entered && <EntryConfirmation holding={holding} status={status} onImpact={onEntryImpact} />}
     {!entered && <button type="button" className="game-outcome-continue" disabled={holding || !onContinue} onClick={onContinue}>
       Redraw this prize <span aria-hidden="true">→</span>
     </button>}

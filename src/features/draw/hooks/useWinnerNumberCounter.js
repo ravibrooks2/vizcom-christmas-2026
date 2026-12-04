@@ -8,6 +8,7 @@ export const WINNER_NUMBER_SETTLE_DURATION_SECONDS = 1
 export const WINNER_NUMBER_DEBOUNCE_MS = 450
 export const WINNER_NUMBER_REEL_DELAY_MS = 160
 export const WINNER_NUMBER_HOLD_MS = 350
+export const WINNER_NUMBER_CHA_CHING_DELAY_MS = 600
 
 function modulo(value, divisor) {
   return Number.isFinite(value) ? ((value % divisor) + divisor) % divisor : 0
@@ -29,7 +30,7 @@ function selectionMotion(position, start, target, duration) {
 
 /** Preview the entered digits, then celebrate confirmation without choosing a winner. */
 export function animateWinnerNumberCounter(display, value, counter, {
-  active = true, settling = false, onComplete, onPreviewChange, motionQuery,
+  active = true, settling = false, audio, onComplete, onPreviewChange, motionQuery,
 } = {}) {
   const raw = String(value ?? '')
   const tracks = Array.from(display.querySelectorAll('[data-winner-slot-track]'))
@@ -42,12 +43,14 @@ export function animateWinnerNumberCounter(display, value, counter, {
   display.removeAttribute('data-slot-value')
 
   if ((!active && !settling) || (!raw && settling) || tracks.length !== 2) {
+    audio?.stop()
     onPreviewChange?.(null)
     setStatic(true)
     setPlaceholder('')
     return () => {}
   }
   if (raw && !valid) {
+    audio?.stop()
     onPreviewChange?.(null)
     setStatic(true)
     setPlaceholder('00')
@@ -61,6 +64,9 @@ export function animateWinnerNumberCounter(display, value, counter, {
   let previewTimers = []
   let debounceTimer
   let completionTimer
+  let confirmationAudioTimer
+  let confirmationAudioScheduled = false
+  let confirmationAudioPlayed = false
   let cancelled = false
   let settled = false
   let completed = false
@@ -101,10 +107,8 @@ export function animateWinnerNumberCounter(display, value, counter, {
     })
   }
 
-  function finishSettling() {
-    if (cancelled || settled || !selected) return
-    settled = true
-    display.setAttribute('data-slot-value', FINAL_SYMBOL.repeat(2))
+  function scheduleCompletion() {
+    if (cancelled || completed || completionTimer !== undefined) return
     completionTimer = setTimeout(() => {
       if (cancelled || completed) return
       completed = true
@@ -112,8 +116,17 @@ export function animateWinnerNumberCounter(display, value, counter, {
     }, WINNER_NUMBER_HOLD_MS)
   }
 
+  function finishSettling() {
+    if (cancelled || settled || !selected) return
+    settled = true
+    display.setAttribute('data-slot-value', FINAL_SYMBOL.repeat(2))
+    // Reduced motion can finish before the delayed sound has started.
+    if (!confirmationAudioScheduled || confirmationAudioPlayed) scheduleCompletion()
+  }
+
   function showRolling() {
     const phase = beginPhase('rolling')
+    audio?.startRolling()
     setStatic(preference.matches)
     setPlaceholder(preference.matches ? '00' : '')
     if (!preference.matches) animations = tracks.map((_, index) => rollingTween(index, phase))
@@ -123,6 +136,18 @@ export function animateWinnerNumberCounter(display, value, counter, {
     const digits = selected
     if (!digits || cancelled || settled) return
     const phase = beginPhase(finalSelection ? 'settling' : 'preview')
+    if (finalSelection) {
+      if (audio && !confirmationAudioScheduled) {
+        confirmationAudioScheduled = true
+        audio.finishNumber()
+        confirmationAudioTimer = setTimeout(() => {
+          if (cancelled) return
+          confirmationAudioPlayed = true
+          audio.revealLogos()
+          if (settled) scheduleCompletion()
+        }, WINNER_NUMBER_CHA_CHING_DELAY_MS)
+      }
+    } else audio?.startRolling()
     const finished = [false, false]
     const finishReel = (index) => {
       if (!current(phase) || finished[index]) return
@@ -131,6 +156,7 @@ export function animateWinnerNumberCounter(display, value, counter, {
       if (finalSelection) finishSettling()
       else {
         display.setAttribute('data-slot-value', digits)
+        audio?.finishNumber()
         onPreviewChange?.(raw)
       }
     }
@@ -210,6 +236,7 @@ export function animateWinnerNumberCounter(display, value, counter, {
     generation += 1
     clearTimeout(debounceTimer)
     clearTimeout(completionTimer)
+    clearTimeout(confirmationAudioTimer)
     for (const timer of previewTimers) clearTimeout(timer)
     // Killing retains each current glyph/fraction for the next transition.
     for (const animation of animations) animation.kill()
@@ -218,7 +245,7 @@ export function animateWinnerNumberCounter(display, value, counter, {
   }
 }
 
-export function useWinnerNumberCounter(displayRef, value, { active = true, settling = false, onComplete, onPreviewChange } = {}) {
+export function useWinnerNumberCounter(displayRef, value, { active = true, settling = false, audio, onComplete, onPreviewChange } = {}) {
   const counterRef = useRef({ reels: [{ position: 0 }, { position: 2 }] })
   const completionRef = useRef(onComplete)
   const previewRef = useRef(onPreviewChange)
@@ -235,8 +262,9 @@ export function useWinnerNumberCounter(displayRef, value, { active = true, settl
     return animateWinnerNumberCounter(display, value, counterRef.current, {
       active: enabled,
       settling,
+      audio,
       onComplete: completionRef.current,
       onPreviewChange: previewRef.current,
     })
-  }, [displayRef, value, settling, enabled])
+  }, [displayRef, value, settling, enabled, audio])
 }

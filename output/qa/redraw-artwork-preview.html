@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Redraw corner artwork preview</title></head><body><div id="root"></div>
+<script type="module">
+import React, {useRef,useState} from 'react'
+import {createRoot} from 'react-dom/client'
+import '/src/styles/index.css'
+import {prizes} from '/src/data/prizes.js'
+import {slides} from '/src/data/slides.js'
+import {PrizeSlide} from '/src/features/draw/components/PrizeSlide.jsx'
+import {PrizeBackdrop} from '/src/components/PrizeBackdrop.jsx'
+import {useSlideLayout} from '/src/features/draw/hooks/useSlideLayout.js'
+import {useSlideMotion} from '/src/features/draw/hooks/useSlideMotion.js'
+import {usePrizeSpotlightMotion} from '/src/features/draw/hooks/usePrizeSpotlightMotion.js'
+import {usePrizeBorderMotion} from '/src/features/draw/hooks/usePrizeBorderMotion.js'
+if(new URLSearchParams(location.search).get('motion')==='reduce') {
+  const original=window.matchMedia.bind(window)
+  window.matchMedia=q=>q.includes('prefers-reduced-motion') ? {media:q,matches:!q.includes('no-preference'),addEventListener(){},removeEventListener(){},addListener(){},removeListener(){}} : original(q)
+}
+function Preview(){
+  const [prizeId,setPrizeId]=useState('rm-williams'),[redraw,setRedraw]=useState(true),[copy,setCopy]=useState('forfeit')
+  const [phase,setPhase]=useState('spotlight'),[transition,setTransition]=useState(null),[holding,setHolding]=useState(false),[input,setInput]=useState('')
+  const original=prizes.find(p=>p.id===prizeId),returned=slides.find(s=>s.redrawOf===prizeId)
+  const slide=redraw ? copy==='forfeit' ? {...original,id:returned.id,redrawOf:prizeId,useOriginalPresentation:true} : returned : original
+  const stageRef=useRef(null),key=`${slide.id}:${copy}`,beat=phase==='heading'?1:2
+  const isEntry=phase==='entry',entry=isEntry ? {slide,value:input,validation:{ok:false,message:''},onChange:setInput,onSubmit(){},onClose(){},onBack(){}} : null
+  useSlideLayout(stageRef,{slideId:key,beat,holding:holding?'qa':null,dialog:isEntry?'entry':null})
+  useSlideMotion(stageRef,{slideId:key,holding:holding?'qa':null})
+  usePrizeBorderMotion(stageRef,{slideId:key,holding:holding?'qa':null})
+  usePrizeSpotlightMotion(stageRef,{slideId:key,spotlight:phase==='spotlight',transition,holding:holding?'qa':null,onReady(){setTransition(null);setPhase('entry')}})
+  const button=(label,action)=>React.createElement('button',{key:label,onClick:action},label)
+  return React.createElement(React.Fragment,null,
+    React.createElement('aside',{style:{position:'fixed',top:8,left:8,zIndex:100,display:'flex',gap:6,flexWrap:'wrap',maxWidth:'96%',fontSize:12}},
+      button('Original prize',()=>setRedraw(false)),button('Redraw',()=>setRedraw(true)),
+      button('Forfeited prize copy',()=>setCopy('forfeit')),button('Returned prize copy',()=>setCopy('returned')),
+      button('Enlarged prize',()=>{setTransition(null);setPhase('spotlight')}),
+      button('Number entry',()=>setTransition({id:Date.now()})),
+      button('Before card reveal',()=>{setTransition(null);setPhase('heading')}),button(holding?'Resume':'Hold',()=>setHolding(!holding)),
+      React.createElement('select',{'aria-label':'Prize',value:prizeId,onChange:e=>setPrizeId(e.target.value)},...prizes.map(p=>React.createElement('option',{key:p.id,value:p.id},p.name)))),
+    React.createElement('div',{className:'presentation-app fast-seven-background fast-seven-prize-background prize-highlighted','data-qa-phase':phase,'data-qa-redraw':redraw},
+      React.createElement(PrizeBackdrop,{visible:true,image:'/backgrounds/fast-seven-curtains.png'}),
+      React.createElement('main',{className:'stage',ref:stageRef,hidden:holding,'aria-label':'Redraw artwork preview'},
+        React.createElement('section',{id:slide.id,key,className:`view active prize-round ${slide.theme}`,'data-redraw-of':slide.redrawOf,'aria-label':redraw?`Redraw: ${slide.name}`:undefined,'aria-labelledby':redraw?undefined:`${slide.id}-heading`},
+          React.createElement(PrizeSlide,{slide,beat,entry,redrawPosition:2,redrawCount:4})))))
+}
+createRoot(document.getElementById('root')).render(React.createElement(Preview))
+</script></body></html>

@@ -39,7 +39,7 @@ function resolveRounds(choices = {}, saved = {}) {
     else if (state.winnerDockPending) state = dispatch(state, 'COMPLETE_WINNER_DOCK', { expectedTransition: state.winnerDockPending })
     else if (state.dialog) {
       const slide = currentSlide(state)
-      state = announce(state, slide.redrawOf ? String(11 + prizes.findIndex(({ id }) => id === slide.redrawOf)) : originals[slide.id])
+      state = announce(state, slide.redrawOf ? String(12 + prizes.findIndex(({ id }) => id === slide.redrawOf)) : originals[slide.id])
     } else if (currentSlide(state).type === 'decision') {
       const choice = choices[currentSlide(state).prizeId] ?? 'keep'
       state = choice === 'forfeit' ? dispatch(state, 'TICK_DECISION_TIMER', {
@@ -54,7 +54,7 @@ test('all seven rounds and required redraws finish before the break, then the Gr
   const rounds = resolveRounds({ amazon: 'enter', 'delonghi-coffee': 'forfeit' })
   let state = rounds.state
   assert.deepEqual(state.winners, originals)
-  assert.deepEqual(state.finale.replacements, { amazon: '11', 'delonghi-coffee': '17' })
+  assert.deepEqual(state.finale.replacements, { amazon: '12', 'delonghi-coffee': '18' })
   assert.deepEqual(getDrawView(state).entries.map(({ number }) => number), ['01'])
   assert.ok(rounds.visited.indexOf('redraw-amazon') < rounds.visited.indexOf('rm-williams'))
   assert.equal(rounds.visited.includes('outcome-delonghi-coffee'), false, 'Timeout goes directly to redraw')
@@ -75,7 +75,7 @@ test('all seven rounds and required redraws finish before the break, then the Gr
   assert.equal(currentSlide(dispatch(completedBreak, 'NEXT')).id, 'special-thanks')
   assert.equal(currentSlide(dispatch(state, 'BACK')).id, 'ai-competition-winner')
   assert.deepEqual(rounds.visited.slice(breakIndex).filter((id, index, ids) => index === 0 || id !== ids[index - 1]),
-    ['intermission', 'special-thanks', 'john-prize-winners', 'ai-competition-winner', 'finale-choices'])
+    ['intermission', 'special-thanks', 'russell-video', 'john-prize-winners', 'ai-competition-winner', 'finale-choices'])
   const previousAward = dispatch(dispatch(dispatch(completedBreak, 'BACK'), 'BACK'), 'BACK')
   assert.equal(currentSlide(previousAward).id, 'redraw-delonghi-coffee')
   assert.equal(getDrawView(previousAward).winnerCelebration, true)
@@ -86,7 +86,7 @@ test('all seven rounds and required redraws finish before the break, then the Gr
   state = dispatch(state, 'LOCK_CHOICES')
   assert.equal(state.finale.locked, true)
   state = advanceTo(state, (draw) => draw.dialog === 'finale-grand')
-  assert.equal(validateWinner(currentSlide(state), '17', state).ok, false)
+  assert.equal(validateWinner(currentSlide(state), '18', state).ok, false)
   assert.equal(validateWinner(currentSlide(state), '07', state).ok, false)
   state = announce(state, '01')
   state = advanceTo(state, (draw) => currentSlide(draw).type === 'results')
@@ -127,7 +127,7 @@ test('results keep the photo slideshow gated while an original, decision, replac
     createDrawState(confirmedSavedDraw(missingOriginals)),
     createDrawState({ winners: originals }),
     createDrawState(confirmedSavedDraw(originals, { amazon: '01' }, { locked: true })),
-    createDrawState(confirmedSavedDraw(originals, { amazon: '01' }, { replacements: { amazon: '11' }, locked: true })),
+    createDrawState(confirmedSavedDraw(originals, { amazon: '01' }, { replacements: { amazon: '12' }, locked: true })),
   ]
   for (const initial of unfinished) {
     const result = onSlide(initial, 'finale-results')
@@ -160,10 +160,10 @@ test('contenders are readonly and confirmed choices cannot be unlocked, toggled,
 })
 
 test('every original or replacement selection uses up that attendee’s single Fast 7 opportunity', () => {
-  let state = createDrawState(confirmedSavedDraw({ amazon: '01' }, { amazon: '01' }, { replacements: { amazon: '11' } }))
+  let state = createDrawState(confirmedSavedDraw({ amazon: '01' }, { amazon: '01' }, { replacements: { amazon: '12' } }))
   const next = slides.find(({ id }) => id === 'rm-williams')
-  for (const number of ['01', '11']) assert.equal(validateWinner(next, number, state).ok, false)
-  assert.equal(validateWinner(next, '12', state).ok, true)
+  for (const number of ['01', '12']) assert.equal(validateWinner(next, number, state).ok, false)
+  assert.equal(validateWinner(next, '13', state).ok, true)
   state = createDrawState({ winners: { amazon: '01' }, finale: { version: 1, selections: {}, locked: false,
     decisions: { amazon: { number: '01', choice: 'forfeit' } }, originalWinners: { amazon: '01' }, replacements: {} } })
   assert.equal(validateWinner(next, '01', state).ok, false, 'Timeout still consumes the original opportunity')
@@ -179,7 +179,7 @@ test('reload preserves locked authoritative originals, replacements, forfeits an
   state = dispatch(state, 'LOCK_CHOICES')
   state = advanceTo(state, (draw) => draw.dialog === 'finale-grand')
   state = announce(state, '01')
-  const restored = createDrawState(JSON.parse(JSON.stringify({ winners: { ...state.winners, amazon: '65' }, finale: state.finale })))
+  const restored = createDrawState(JSON.parse(JSON.stringify({ winners: { ...state.winners, amazon: '63' }, finale: state.finale })))
   assert.deepEqual(restored.winners, state.winners)
   assert.deepEqual(restored.finale, state.finale)
   assert.equal(restored.slideIndex, 0)
@@ -216,8 +216,8 @@ test('End cannot lock or finish unresolved rounds and reset clears the full draw
   assert.deepEqual(dispatch(grand, 'RESET'), createDrawState())
 })
 
-test('numeric entry normalizes valid numbers and rejects out-of-range input', () => {
+test('numeric entry normalizes roster numbers and rejects removed or malformed input', () => {
   assert.equal(contestantNumber(' 1 '), '01')
-  assert.equal(contestantNumber('65'), '65')
-  for (const value of ['0', '00', '66', '100', '1.0', '-1', 'abc', '', null]) assert.equal(contestantNumber(value), null)
+  assert.equal(contestantNumber('63'), '63')
+  for (const value of ['0', '00', '11', '40', '59', '64', '65', '66', '100', '1.0', '-1', 'abc', '', null]) assert.equal(contestantNumber(value), null)
 })

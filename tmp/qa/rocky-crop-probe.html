@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Rocky crop measurement</title></head>
+<body style="background:#222;color:white;font:16px system-ui">
+<button id="measure">Measure picture bounds</button>
+<video id="film" src="/video/rocky-greg.mp4" controls muted preload="auto" style="height:640px;display:block"></video>
+<pre id="result">Ready</pre><canvas id="frame" width="360" height="640" hidden></canvas>
+<script>
+const film = document.querySelector('#film');
+const result = document.querySelector('#result');
+const context = document.querySelector('#frame').getContext('2d', {willReadFrequently:true});
+document.querySelector('#measure').onclick = async () => {
+  film.pause();
+  const samples = [];
+  for (const time of [3, 10, 20, 35, 50]) {
+    await new Promise(resolve => { film.addEventListener('seeked', resolve, {once:true}); film.currentTime = time; });
+    context.drawImage(film,0,0,360,640);
+    const rgba = context.getImageData(0,0,360,640).data;
+    const rows = [];
+    for (let y=0;y<640;y++) {
+      let brightness=0, lit=0;
+      for(let x=0;x<360;x++) {
+        const i=(y*360+x)*4;
+        const value=Math.max(rgba[i],rgba[i+1],rgba[i+2]);
+        brightness+=value;
+        if(value>12)lit++;
+      }
+      if(brightness/360>5 && lit>36)rows.push(y);
+    }
+    samples.push({time,top:rows[0],bottom:rows.at(-1),height:rows.at(-1)-rows[0]+1});
+  }
+  result.textContent=JSON.stringify(samples,null,2);
+};
+</script></body></html>

@@ -1,0 +1,49 @@
+/* Slide-level artwork stays outside both prize entrance and spotlight transforms. */
+.redraw-slide-content > :is([data-intro], .slide-heading) {
+  /* Retain the measured rows; shared reveal tweens must not restore this copy. */
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none;
+}
+
+.redraw-prize-placement > .prize-card-image {
+  /* Move the whole reveal without changing layout or GSAP-owned transforms.
+     Cancel all inherited scales so the displayed offset remains 30 pixels. */
+  top: calc(30px / var(--presentation-viewport-scale, 1) / var(--slide-fit-scale, 1) / var(--prize-spotlight-scale, 1));
+}
+
+.redraw-artwork {
+  position: absolute;
+  top: 60px;
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  width: min(calc(100% - 96px), 2080px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.redraw-artwork > img {
+  display: block;
+  flex: 0 0 auto;
+  max-width: none;
+  height: auto;
+  user-select: none;
+}
+
+.redraw-artwork-arrow {
+  width: 16.5%;
+}
+
+.redraw-artwork-title {
+  width: 64%;
+}
+
+@container presentation (max-width: 800px) {
+  .redraw-artwork { top: 22px; width: calc(100% - 16px); gap: 6px; }
+  .redraw-artwork-arrow { width: 15%; }
+  .redraw-artwork-title { width: 66%; }
+}

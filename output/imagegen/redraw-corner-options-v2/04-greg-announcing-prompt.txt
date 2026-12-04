@@ -1,0 +1,15 @@
+Generated with built-in image_gen (no CLI fallback).
+Reference images:
+C:/Users/RAVI~1.BRO/AppData/Local/Temp/codex-clipboard-1d31887e-550d-4e3f-9128-bf1d44d1316e.png
+C:/Users/Ravi.Brooks/Pictures/Screenshots/Screenshot 2026-12-02 140659.png
+C:/my_stuff/Vizcom/christmas-competition-react/public/illustrations/winner-success/greg-happy-01-elvis-pompadour.png
+
+Use case: compositing.
+Asset type: full-slide Christmas prize redraw concept preview.
+Input image 1 is the EDIT TARGET. Preserve the supplied cream/gold damask stage, burgundy theatre curtains, live-looking title "A STEP ABOVE" / "Put your best boot forward.", and large black-and-gold R.M.Williams $250 voucher card. Keep their current size, placement, scale and wide landscape proportions. The prize card must not be made smaller or shifted. Its small "02 / 7" counter at the upper-right must stay fully readable. Preserve the existing voucher art and all lettering.
+Change only the REDRAW indicators described below. Anchor new elements to the voucher card's TOP corners, NOT the outer screen corners. Make their principal area project above and outward from the card; any overlap with the artwork must be minimal, limited to corner attachment. Do not cover the headline, counter, brand, boots, price or gift card. Match the polished dimensional render style, gold material, warm lighting and convincing soft shadows. Crisp highly readable lettering for a room-sized presentation, clear negative space, no tiny extra labels.
+Exclude the incidental black desktop overlay at extreme upper right; it is not part of the slide. No concept title, no comparison panels, no additional wording beyond specified REDRAW text. Produce a single full-slide preview in the same wide landscape aspect ratio as the source.
+CONCEPT 4 — GREG ANNOUNCES THE REDRAW.
+Input image 2 is Greg's identity reference. Input image 3 shows Greg in the established rendered illustration style and white shirt; match that style and recognisable face, but DO NOT copy its speech bubble or words.
+At the voucher card's upper LEFT corner, add Greg peeking up beside/behind it, showing his whole head, BOTH shoulders and white collared-shirt upper body. Give him the glossy dark Elvis-style pompadour from image 3 (NO afro). He is smiling broadly with raised brows, playfully announcing another chance. He holds a substantial burgundy-red sign in both hands, with a restrained gold edge, reading exactly "REDRAW!" in very large bold ivory uppercase letters. Both hands anatomically natural and clearly holding the sign. No speech bubble. Position Greg and his sign mainly in the empty cream space above/outside the left card corner; the lower torso may tuck behind the frame. Keep the voucher's top-left artwork visible and Greg clear of the headline.
+At the opposite upper RIGHT card corner, add one sculptural polished-gold OPEN looping clockwise arrow, partly tucked behind the corner, primarily projecting above/outside. It balances Greg without adding another character or a second sign. Keep the 02 / 7 counter visible. Match the slide's warm lighting and premium rendered art style throughout.

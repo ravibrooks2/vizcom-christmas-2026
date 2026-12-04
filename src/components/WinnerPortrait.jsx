@@ -1,28 +1,17 @@
-import { contestants } from '../data/contestants.js'
-import { winnerPhotos, winnerPhotoFallback } from '../data/photos.js'
+import { winnerPortraitSources } from '../features/draw/model/winnerPortrait.js'
 
-/** Uses a contestant's assigned portrait, then the shared photo and illustration. */
+/** Only the assigned portrait can represent a contestant; missing photos show their name. */
 export function WinnerPortrait({ number, className = '', ...rest }) {
-  const numberedPhoto = number ? winnerPhotos[number] : null
-  const candidates = [...new Set([
-    numberedPhoto,
-    winnerPhotoFallback,
-    `${import.meta.env.BASE_URL}photos/placeholder-01.svg`,
-  ].filter(Boolean))]
-  const source = candidates[0]
+  const { photo, source, alt, fallback, fallbackAlt } = winnerPortraitSources(number)
 
   function handleError(event) {
     const image = event.currentTarget
-    const failedIndex = candidates.findIndex((candidate) => (
-      new URL(candidate, window.location.href).href === image.src
-    ))
-    const fallback = candidates[failedIndex + 1]
-
-    if (fallback && failedIndex >= 0) {
+    if (image.getAttribute('src') !== fallback) {
       image.src = fallback
-      image.alt = 'Winner photo placeholder'
+      image.alt = fallbackAlt
+      image.dataset.photoUnavailable = 'true'
     } else {
-      // Keep the winner's name readable even if every configured image is missing.
+      // A failed name card must not start another image-error loop.
       image.hidden = true
     }
   }
@@ -33,9 +22,10 @@ export function WinnerPortrait({ number, className = '', ...rest }) {
       key={`${number || 'placeholder'}:${source}`}
       className={className}
       src={source}
-      alt={numberedPhoto ? `Photo of ${contestants[number]}` : 'Winner photo placeholder'}
+      alt={alt}
       decoding="async"
       data-winner-number={number || undefined}
+      data-photo-unavailable={photo ? undefined : 'true'}
       onError={handleError}
     />
   )

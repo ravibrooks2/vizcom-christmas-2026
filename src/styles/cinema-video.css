@@ -1,0 +1,34 @@
+/* The cinema aperture crops baked-in bands while retaining the original MP4. */
+.cinema-background > .stage { --ink: #fff0d0; --muted: #d9c5a0; --sky: #d7b56c; }
+.stage .view.cinema-view { padding: 92px 160px 112px; overflow: hidden; }
+.stage .view.cinema-view .cinema-video-content { height: 100%; max-width: none; min-height: 0; margin-block: 0; transform: none; gap: 24px; color: #fff0d0; }
+.cinema-video-viewport { display: grid; place-items: center; flex: 1 1 0; width: 100%; min-height: 0; padding: 36px; }
+.cinema-screen { position: relative; flex: 0 0 auto; width: var(--cinema-video-width); height: var(--cinema-video-height); background: #000; border-radius: 3px; box-shadow: 0 0 0 10px #121113, 0 0 0 13px #9c7b43, 0 0 0 24px #1b171a, 0 20px 60px 26px rgb(0 0 0 / 70%), 0 0 100px 12px rgb(255 238 203 / 6%); }
+.cinema-video-picture { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.cinema-screen video { position: absolute; display: block; max-width: none; object-fit: contain; background: #000; }
+.cinema-video-overlay { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 32px; background: rgb(0 0 0 / 83%); color: #fff1d3; }
+.cinema-video-overlay p { margin: 0; max-width: 30ch; font: 500 28px/1.4 var(--slide-font-body); }
+.cinema-video-loading { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: #d8c8a8; font: 500 28px/1.4 var(--slide-font-body); pointer-events: none; }
+.cinema-video-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; flex: 0 0 auto; }
+.cinema-video-controls button, .cinema-video-overlay button { padding: 14px 30px; border: 2px solid #9b7c49; border-radius: 9px; background: rgb(14 13 17 / 85%); color: #f9ebcb; font: 550 42px/1.15 var(--slide-font-body); cursor: pointer; }
+.cinema-video-controls button:hover, .cinema-video-overlay button:hover { background: #392c23; }
+.cinema-video-controls button:focus-visible, .cinema-video-overlay button:focus-visible { outline: 4px solid #ffe4a0; outline-offset: 6px; }
+.cinema-video-controls button:disabled { cursor: default; opacity: .45; }
+
+/* The tribute lettering is separate from the film and its playback controls. */
+.cinema-tribute-heading, .cinema-tribute-thanks { display: flex; justify-content: center; align-items: center; flex: 0 0 auto; width: 100%; margin: 0; }
+.cinema-tribute-lettering { position: relative; display: block; flex: 0 0 auto; width: min(var(--tribute-lettering-width), 100%); aspect-ratio: var(--tribute-lettering-aspect); overflow: hidden; }
+.cinema-tribute-lettering img { position: absolute; display: block; top: var(--tribute-lettering-top); left: var(--tribute-lettering-left); width: var(--tribute-lettering-image-width); height: var(--tribute-lettering-image-height); max-width: none; pointer-events: none; user-select: none; }
+
+@container presentation (max-width: 800px) {
+  .stage .view.cinema-view { padding: 28px 20px 72px; }
+  .stage .view.cinema-view .cinema-video-content { gap: 14px; min-height: min(72svh, 680px); }
+  .cinema-video-viewport { padding: 20px; min-height: 160px; }
+  .cinema-screen { box-shadow: 0 0 0 5px #121113, 0 0 0 7px #9c7b43, 0 0 0 12px #1b171a, 0 12px 24px 12px rgb(0 0 0 / 65%); }
+  .cinema-video-controls { gap: 10px; }
+  .cinema-video-controls button, .cinema-video-overlay button { padding: 10px 16px; border-width: 1px; font-size: 16px; }
+  .cinema-video-overlay { gap: 12px; padding: 18px; }
+  .cinema-video-overlay p, .cinema-video-loading { font-size: 16px; }
+  .cinema-tribute-heading .cinema-tribute-lettering { width: min(520px, 94%); }
+  .cinema-tribute-thanks .cinema-tribute-lettering { width: min(340px, 68%); }
+}

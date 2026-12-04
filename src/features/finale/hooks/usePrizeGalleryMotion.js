@@ -1,9 +1,15 @@
 import { useLayoutEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 
-/** Stagger the prizes into place, then gently sway only the featured coffee machine. */
-export function usePrizeGalleryMotion(rootRef) {
-  const enteredRef = useRef(false)
+/** Reveal only requested prizes, keeping the newest settled card gently moving. */
+export function usePrizeGalleryMotion(rootRef, { beat = 0 } = {}) {
+  const enteredRef = useRef(new Set())
+  const playbackRef = useRef({ beat, sync: null })
+
+  useLayoutEffect(() => {
+    playbackRef.current.beat = beat
+    playbackRef.current.sync?.()
+  }, [beat])
 
   useLayoutEffect(() => {
     const root = rootRef.current
@@ -12,85 +18,146 @@ export function usePrizeGalleryMotion(rootRef) {
     if (!cards.length) return
     const stage = root.closest('.stage')
     const ribbonRoot = root.closest('[data-ribbon-entrance]')
+    const playback = playbackRef.current
     const motion = gsap.matchMedia()
 
     motion.add({
       reduce: '(prefers-reduced-motion: reduce)',
       animate: '(prefers-reduced-motion: no-preference)',
     }, (context) => {
-      // Preferences can change while this slide stays mounted; do not replay it.
-      if (context.conditions.reduce) {
-        enteredRef.current = true
-        gsap.set(cards, { autoAlpha: 1, clearProps: 'transform,transformOrigin,willChange' })
-        return
-      }
-
       let disposed = false
-      let ready = false
+      let ready = Boolean(context.conditions.reduce)
       let decodeTimeout
+      const states = cards.map((card, index) => ({
+        card,
+        index: Number.isFinite(Number(card.dataset.galleryIndex)) ? Number(card.dataset.galleryIndex) : index,
+        visible: false,
+        landed: false,
+        entrance: null,
+        entranceToken: null,
+        rotation: null,
+        rotationMode: null,
+        rotationToken: null,
+      }))
+      gsap.set(cards, { autoAlpha: 0, y: 0, scale: 1, rotation: 0, force3D: false })
 
-      // Wait until the entrance releases every card's transform before swaying.
-      const sways = cards.filter((card) => card.hasAttribute('data-gallery-featured')).map((card, index) => {
-        const angle = index % 2 ? 1.5 : -1.5
-        const duration = 3.4 + index * 0.4
-        const sway = gsap.timeline({ paused: true, delay: index * 0.18 })
-        sway.to(card, {
-          rotation: angle,
-          duration: duration / 2,
-          ease: 'sine.out',
-          transformOrigin: '50% 50%',
-          immediateRender: false,
-          force3D: false,
-        }).to(card, {
-          rotation: -angle,
-          duration,
-          ease: 'sine.inOut',
-          repeat: -1,
-          yoyo: true,
-          immediateRender: false,
-          force3D: false,
+      function stop(state) {
+        state.entrance?.kill()
+        state.rotation?.kill()
+        state.entrance = null
+        state.entranceToken = null
+        state.rotation = null
+        state.rotationMode = null
+        state.rotationToken = null
+      }
+
+      function startSway(state) {
+        state.rotation?.kill()
+        state.rotationMode = 'sway'
+        state.rotationToken = null
+        const angle = state.index % 2 ? 1.5 : -1.5
+        gsap.set(state.card, { transformOrigin: '50% 50%', willChange: 'transform' })
+        // Begin at the current angle, including an interrupted return to zero.
+        state.rotation = gsap.timeline({ paused: true })
+          .to(state.card, { rotation: angle, duration: 1.7, ease: 'sine.out', force3D: false })
+          .to(state.card, { rotation: -angle, duration: 3.4, ease: 'sine.inOut', repeat: -1,
+            yoyo: true, force3D: false })
+      }
+
+      function returnUpright(state) {
+        state.rotation?.kill()
+        const token = {}
+        state.rotationMode = 'return'
+        state.rotationToken = token
+        state.rotation = gsap.to(state.card, {
+          rotation: 0, duration: .45, ease: 'power2.out', paused: true, force3D: false,
+          onComplete: () => context.returned(state, token),
         })
-        return sway
+      }
+
+      function reveal(state) {
+        state.visible = true
+        if (enteredRef.current.has(state.index)) {
+          state.landed = true
+          gsap.set(state.card, { autoAlpha: 1, y: 0, scale: 1, rotation: 0, clearProps: 'willChange' })
+          return
+        }
+        // Retain currently visible cards across media changes without replaying
+        // them. Back clears hidden cards so a later Next can reveal them softly.
+        enteredRef.current.add(state.index)
+        state.landed = false
+        const token = {}
+        const featured = state.card.hasAttribute('data-gallery-featured')
+        state.entranceToken = token
+        gsap.set(state.card, { autoAlpha: 0, y: featured ? 120 : 108, scale: featured ? .94 : .965,
+          rotation: 0, transformOrigin: '50% 70%', willChange: 'transform, opacity' })
+        state.entrance = gsap.timeline({
+          paused: true,
+          onComplete: () => context.landed(state, token),
+        })
+          // Opacity has its own non-overshooting curve; it must not clamp to 1
+          // early while the movement is still introducing the card.
+          .to(state.card, { autoAlpha: 1, duration: .85, ease: 'sine.inOut' }, 0)
+          .to(state.card, { y: 0, scale: 1, duration: featured ? 1.15 : 1.08,
+            ease: 'power2.inOut', force3D: false }, 0)
+      }
+
+      // Callbacks can create new motion long after setup; register every such
+      // transition with the context so navigation owns its complete cleanup.
+      context.add('landed', (state, token) => {
+        if (disposed || !state.visible || state.entranceToken !== token) return
+        state.entrance = null
+        state.entranceToken = null
+        state.landed = true
+        gsap.set(state.card, { y: 0, scale: 1, clearProps: 'willChange' })
+        context.sync()
       })
-
-      const releaseCard = (card) => {
-        // Release the temporary transform after each card lands.
-        gsap.set(card, { clearProps: 'transform,transformOrigin,willChange' })
-      }
-      const entrance = gsap.timeline({ paused: true })
-      if (enteredRef.current) {
-        gsap.set(cards, { autoAlpha: 1, clearProps: 'transform,transformOrigin,willChange' })
-      } else {
-        gsap.set(cards, { willChange: 'transform, opacity' })
-        cards.forEach((card, index) => {
-          const featured = card.hasAttribute('data-gallery-featured')
-          entrance.fromTo(card, {
-            autoAlpha: 0,
-            y: featured ? 76 : 64,
-            scale: featured ? 0.94 : 0.965,
-            transformOrigin: '50% 70%',
-          }, {
-            autoAlpha: 1,
-            y: 0,
-            scale: 1,
-            duration: featured ? 0.78 : 0.64,
-            ease: featured ? 'back.out(1.35)' : 'back.out(1)',
-            onComplete: () => releaseCard(card),
-          }, 0.1 + index * 0.11)
-        })
-        entrance.eventCallback('onComplete', () => {
-          enteredRef.current = true
-          sync()
-        })
-      }
-
-      const sync = () => {
+      context.add('returned', (state, token) => {
+        if (disposed || state.rotationToken !== token) return
+        state.rotation = null
+        state.rotationMode = null
+        state.rotationToken = null
+        gsap.set(state.card, { rotation: 0, clearProps: 'willChange' })
+      })
+      context.add('sync', () => {
         if (disposed) return
+        const requested = Number.isFinite(playback.beat) ? Math.floor(playback.beat) : -1
+        const newest = states.filter((state) => state.index <= requested).reduce((last, state) =>
+          Math.max(last, state.index), -1)
         const ribbonReady = !ribbonRoot || ribbonRoot.dataset.ribbonReady === 'true'
         const paused = !ready || !ribbonReady || document.hidden || stage?.hidden || stage?.getAttribute('aria-hidden') === 'true'
-        entrance.paused(paused)
-        for (const sway of sways) sway.paused(paused || !enteredRef.current)
-      }
+        for (const state of states) {
+          const visible = state.index <= requested
+          if (!visible) {
+            enteredRef.current.delete(state.index)
+            if (state.visible || state.entrance || state.rotation) {
+              stop(state)
+              state.visible = false
+              state.landed = false
+              // Opacity/visibility preserve the full grid, including on Back.
+              gsap.set(state.card, { autoAlpha: 0, y: 0, scale: 1, rotation: 0, clearProps: 'willChange' })
+            }
+            continue
+          }
+          if (context.conditions.reduce) {
+            stop(state)
+            enteredRef.current.add(state.index)
+            state.visible = true
+            state.landed = true
+            gsap.set(state.card, { autoAlpha: 1, y: 0, scale: 1, rotation: 0, clearProps: 'willChange' })
+            continue
+          }
+          if (!state.visible && !paused) reveal(state)
+          if (state.visible && state.landed && state.index === newest) {
+            if (state.rotationMode !== 'sway') startSway(state)
+          } else if (state.rotationMode === 'sway') returnUpright(state)
+          state.entrance?.paused(Boolean(paused))
+          state.rotation?.paused(Boolean(paused))
+        }
+      })
+
+      const sync = () => context.sync()
+      playback.sync = sync
       const finishDecode = () => {
         if (disposed || ready) return
         ready = true
@@ -104,7 +171,8 @@ export function usePrizeGalleryMotion(rootRef) {
       if (ribbonRoot) observer?.observe(ribbonRoot, { attributes: true, attributeFilter: ['data-ribbon-ready'] })
 
       const images = Array.from(root.querySelectorAll('img'))
-      if (images.every((image) => image.complete)) finishDecode()
+      if (ready) sync()
+      else if (images.every((image) => image.complete)) finishDecode()
       else {
         // Decoding failures still reveal the card and its accessible fallback.
         decodeTimeout = setTimeout(finishDecode, 1200)
@@ -117,8 +185,8 @@ export function usePrizeGalleryMotion(rootRef) {
         clearTimeout(decodeTimeout)
         observer?.disconnect()
         document.removeEventListener('visibilitychange', sync)
-        entrance.kill()
-        for (const sway of sways) sway.kill()
+        states.forEach(stop)
+        if (playback.sync === sync) playback.sync = null
       }
     }, root)
 

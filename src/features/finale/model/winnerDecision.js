@@ -1,6 +1,7 @@
 import { prizes } from '../../../data/prizes.js'
 
 export const DECISION_DURATION_MS = 30_000
+export const WINNER_SLIDE_DURATION_MS = 7_000
 
 export function confirmedDecisionFor(state, prizeId) {
   const decision = state.finale.decisions?.[prizeId]
@@ -18,14 +19,16 @@ export function decisionRoundFor(state, prizeId) {
     optionsVisible: true,
     choice: confirmed?.choice ?? null,
     remainingMs: DECISION_DURATION_MS,
+    winnerSlideRemainingMs: WINNER_SLIDE_DURATION_MS,
     running: false,
     token: null,
   }
 }
 
 export function decisionViewFor(state, slide) {
-  if (!['decision', 'outcome'].includes(slide.type)) return null
-  const prize = prizes.find(({ id }) => id === slide.prizeId)
+  const candidate = slide.type === 'prize' && !slide.redrawOf && !slide.isGrand && state.beat === 3
+  if (!candidate && !['decision', 'outcome'].includes(slide.type)) return null
+  const prize = prizes.find(({ id }) => id === (candidate ? slide.id : slide.prizeId))
   if (!prize || !state.winners[prize.id]) return null
   const round = decisionRoundFor(state, prize.id)
   const saved = confirmedDecisionFor(state, prize.id)

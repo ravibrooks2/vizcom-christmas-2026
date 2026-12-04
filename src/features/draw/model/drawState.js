@@ -6,8 +6,7 @@ import { nextAutoRevealBeat } from './autoReveal.js'
 import { canStartIntermissionHolding } from './intermissionHolding.js'
 import { INTERMISSION_DURATION_MS } from './intermissionCountdown.js'
 import { prizePresentationFor } from './prizePresentation.js'
-import { canAutoRevealFinaleOffer } from '../../finale/model/finaleOfferEntrance.js'
-import { confirmedDecisionFor, decisionRoundFor, decisionViewFor, pauseDecisionRounds, reconcileDecisionRounds } from '../../finale/model/winnerDecision.js'
+import { confirmedDecisionFor, decisionRoundFor, decisionViewFor, pauseDecisionRounds, reconcileDecisionRounds, WINNER_SLIDE_DURATION_MS } from '../../finale/model/winnerDecision.js'
 
 export const storageKeys = {
   winners: 'vizcom-lucky-draw-winners-2026',
@@ -187,10 +186,13 @@ function navigate(state, slideIndex, beat) {
     ? availableBeat(slide, state)
     : Math.min(beat, availableBeat(slide, state))
   const decisionRounds = pauseDecisionRounds(state)
-  if (slide.type === 'decision' && !confirmedDecisionFor(state, slide.prizeId)) {
-    const round = decisionRoundFor(state, slide.prizeId)
-    decisionRounds[slide.prizeId] = { ...round, optionsVisible: true, running: round.remainingMs > 0,
-      token: round.remainingMs > 0 ? { prizeId: slide.prizeId, number: round.number } : null }
+  const decision = decisionViewFor({ ...state, beat: destinationBeat }, slide)
+  if (decision && !decision.confirmed && !state.finale.locked && ['prize', 'decision'].includes(slide.type)) {
+    const round = decisionRoundFor(state, decision.prizeId)
+    // The winner portrait and choice screen are one continuous decision round.
+    decisionRounds[decision.prizeId] = { ...round, optionsVisible: true, running: round.remainingMs > 0,
+      ...(slide.type === 'prize' ? { winnerSlideRemainingMs: WINNER_SLIDE_DURATION_MS } : {}),
+      token: round.remainingMs > 0 ? round.token || { prizeId: decision.prizeId, number: round.number } : null }
   }
   return { ...state, slideIndex, beat: destinationBeat,
     decisionRounds,
@@ -212,19 +214,19 @@ export function drawReducer(state, action) {
   const decisionReady = decision && !state.holdingMode && !state.dialog && !state.finale.locked &&
     !state.winnerEntryPending && !state.winnerDockPending && !state.winnerReveal
   const updateDecisionRound = (patch) => ({ ...state,
-    decisionRounds: { ...state.decisionRounds, [slide.prizeId]: { ...decisionRoundFor(state, slide.prizeId), ...patch } },
+    decisionRounds: { ...state.decisionRounds, [decision.prizeId]: { ...decisionRoundFor(state, decision.prizeId), ...patch } },
     message: '',
   })
   const commitDecision = (choice) => {
-    if (!decisionReady || slide.type !== 'decision' || decision.confirmed || !decision.optionsVisible ||
+    if (!decisionReady || (slide.type !== 'decision' && choice !== 'forfeit') || decision.confirmed || !decision.optionsVisible ||
       (choice !== 'forfeit' && (decision.expired || !['keep', 'enter'].includes(choice)))) return state
     const finale = finaleFor(state)
-    const result = finale.confirmDecision(slide.prizeId, choice, state.winners)
+    const result = finale.confirmDecision(decision.prizeId, choice, state.winners)
     if (!result.ok) return { ...state, message: result.message }
     const committed = { ...updateDecisionRound({ choice, running: false, token: null,
       ...(choice === 'forfeit' ? { remainingMs: 0 } : {}) }),
     finale: finale.getSnapshot(), choiceMessage: result.message }
-    const target = choice === 'forfeit' ? `redraw-${slide.prizeId}` : `outcome-${slide.prizeId}`
+    const target = choice === 'forfeit' ? `redraw-${decision.prizeId}` : `outcome-${decision.prizeId}`
     const index = slides.findIndex(({ id }) => id === target)
     return index >= 0 ? navigate(committed, index, 0) : committed
   }
@@ -242,27 +244,30 @@ export function drawReducer(state, action) {
         ? updateDecisionRound({ choice: action.choice }) : state
     case 'START_DECISION_TIMER': {
       if (!decisionReady || decision.confirmed || !decision.optionsVisible || decision.running || decision.expired) return state
-      return updateDecisionRound({ running: true, token: { prizeId: slide.prizeId, number: decision.number } })
+      return updateDecisionRound({ running: true, token: { prizeId: decision.prizeId, number: decision.number } })
     }
     case 'PAUSE_DECISION_TIMER':
       return decisionReady && decision.running ? updateDecisionRound({ running: false, token: null }) : state
     case 'TICK_DECISION_TIMER': {
-      const round = decision && decisionRoundFor(state, slide.prizeId)
+      const round = decision && decisionRoundFor(state, decision.prizeId)
       if (!decisionReady || decision.confirmed || !round.running || !round.token ||
-        action.expectedTimer !== round.token || round.token.prizeId !== slide.prizeId ||
+        action.expectedTimer !== round.token || round.token.prizeId !== decision.prizeId ||
         round.token.number !== decision.number || !Number.isFinite(action.elapsedMs) || action.elapsedMs <= 0) return state
       const remainingMs = Math.max(0, round.remainingMs - action.elapsedMs)
-      return remainingMs > 0 ? updateDecisionRound({ remainingMs, running: true, token: round.token })
-        : commitDecision('forfeit')
+      if (remainingMs <= 0) return commitDecision('forfeit')
+      const winnerSlideRemainingMs = slide.type === 'prize'
+        ? Math.max(0, (round.winnerSlideRemainingMs ?? WINNER_SLIDE_DURATION_MS) - action.elapsedMs)
+        : round.winnerSlideRemainingMs
+      const ticked = updateDecisionRound({ remainingMs, winnerSlideRemainingMs, running: true, token: round.token })
+      if (slide.type === 'prize' && winnerSlideRemainingMs === 0) {
+        const index = slides.findIndex(({ id }) => id === `decision-${decision.prizeId}`)
+        return index >= 0 ? navigate(ticked, index, 0) : ticked
+      }
+      return ticked
     }
     case 'COMMIT_DECISION': return ['keep', 'enter'].includes(action.choice) ? commitDecision(action.choice) : state
     case 'CONFIRM_DECISION': return commitDecision(decision?.choice)
     case 'EDIT_DECISION': return state
-    case 'AUTO_REVEAL_FINALE_OFFER': {
-      if (action.expectedState !== state || action.slideId !== slide.id || action.beat !== state.beat ||
-        !canAutoRevealFinaleOffer(slide, state)) return state
-      return { ...state, beat: 1, message: '' }
-    }
     case 'AUTO_INTERMISSION_HOLDING': {
       if (action.expectedState !== state || action.slideId !== slide.id || action.beat !== state.beat ||
         !canStartIntermissionHolding(slide, state)) return state
@@ -362,8 +367,10 @@ export function drawReducer(state, action) {
         winners[target.id] = validation.number
         finale.reconcile(winners)
       }
-      return result.ok ? { ...state, winners, finale: finale.getSnapshot(), decisionRounds: reconcileDecisionRounds(state, winners), beat: 3, dialog: null, input: '', winnerEntryPending: null, winnerDockPending: null, winnerReveal: null,
-        freshWinnerReveal: { slideId: target.id, number: validation.number }, message: '' } : state
+      if (!result.ok) return state
+      const announced = { ...state, winners, finale: finale.getSnapshot(), decisionRounds: reconcileDecisionRounds(state, winners) }
+      return { ...navigate(announced, state.slideIndex, 3),
+        dialog: null, input: '', freshWinnerReveal: { slideId: target.id, number: validation.number } }
     }
     case 'CLEAR_WINNER': {
       const cancelledState = state.winnerReveal || state.winnerEntryPending || state.winnerDockPending || state.freshWinnerReveal

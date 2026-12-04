@@ -1,0 +1,43 @@
+Generated with the built-in ImageGen tool. Each pose used the approved john-sony-bravia-illustrated-no-tree.png as its identity reference. Native RGBA pixels are preserved.
+
+01-welcome
+Use case: identity-preserve / precise-object-edit.
+Edit target and identity reference: the supplied existing approved illustration of John, the silver-haired clean-shaven man on the LEFT.
+Create ONE isolated full-body transparent PNG of this EXACT SAME John for a looping Christmas presentation. Remove the television, display plinth, gifts, floor foliage and every other object, leaving ONLY JOHN.
+CRITICAL IDENTITY LOCK: preserve the exact approved face, head angle, broad toothy smile, eyes, thin rectangular glasses, short wavy silver hair and Santa hat from the input. Copy the same head/face rather than inventing a new older man. Keep the same apparent age, facial proportions and natural body proportions. No beard, no caricature, no new expression.
+Keep his same red velvet Santa jacket with ivory fur trim, pale blue shirt, orange lanyard, beige chinos, brown belt and tan lace-up work boots. Same premium hand-painted Christmas illustration, same warm light from upper left. His head faces the audience at the same angle in every variant, his shoulders/arms can change below the collar.
+Framing: portrait-oriented canvas, whole figure from top of hat to soles of both boots, comfortable transparent margin on all sides; no cropping. A stable, natural standing stance. Hands anatomically correct. Transparent alpha outside the person, no background, no checkerboard, no scenery, no broad glow, no floor or cast shadow, no text, no watermark. John does NOT hold any prize or extra object.
+Requested body pose: A warm welcoming host pose: both arms slightly opened outward around waist/chest height, open palms facing gently up, inviting the audience. Keep head exactly as input.
+
+---
+
+02-present-tv
+Use case: identity-preserve / precise-object-edit.
+Edit target and identity reference: the supplied existing approved illustration of John, the silver-haired clean-shaven man on the LEFT.
+Create ONE isolated full-body transparent PNG of this EXACT SAME John for a looping Christmas presentation. Remove the television, display plinth, gifts, floor foliage and every other object, leaving ONLY JOHN.
+CRITICAL IDENTITY LOCK: preserve the exact approved face, head angle, broad toothy smile, eyes, thin rectangular glasses, short wavy silver hair and Santa hat from the input. Copy the same head/face rather than inventing a new older man. Keep the same apparent age, facial proportions and natural body proportions. No beard, no caricature, no new expression.
+Keep his same red velvet Santa jacket with ivory fur trim, pale blue shirt, orange lanyard, beige chinos, brown belt and tan lace-up work boots. Same premium hand-painted Christmas illustration, same warm light from upper left. His head faces the audience at the same angle in every variant, his shoulders/arms can change below the collar.
+Framing: portrait-oriented canvas, whole figure from top of hat to soles of both boots, comfortable transparent margin on all sides; no cropping. A stable, natural standing stance. Hands anatomically correct. Transparent alpha outside the person, no background, no checkerboard, no scenery, no broad glow, no floor or cast shadow, no text, no watermark. John does NOT hold any prize or extra object.
+Requested body pose: Present the TV located off-canvas to VIEWER'S RIGHT: extend his left forearm to the right at mid-chest height with an open palm, and his other hand also gestures toward the right lower at waist height. This is close to the original approved pose but isolated, with no TV or gifts. Keep head exactly as input.
+
+---
+
+03-present-speaker
+Use case: identity-preserve / precise-object-edit.
+Edit target and identity reference: the supplied existing approved illustration of John, the silver-haired clean-shaven man on the LEFT.
+Create ONE isolated full-body transparent PNG of this EXACT SAME John for a looping Christmas presentation. Remove the television, display plinth, gifts, floor foliage and every other object, leaving ONLY JOHN.
+CRITICAL IDENTITY LOCK: preserve the exact approved face, head angle, broad toothy smile, eyes, thin rectangular glasses, short wavy silver hair and Santa hat from the input. Copy the same head/face rather than inventing a new older man. Keep the same apparent age, facial proportions and natural body proportions. No beard, no caricature, no new expression.
+Keep his same red velvet Santa jacket with ivory fur trim, pale blue shirt, orange lanyard, beige chinos, brown belt and tan lace-up work boots. Same premium hand-painted Christmas illustration, same warm light from upper left. His head faces the audience at the same angle in every variant, his shoulders/arms can change below the collar.
+Framing: portrait-oriented canvas, whole figure from top of hat to soles of both boots, comfortable transparent margin on all sides; no cropping. A stable, natural standing stance. Hands anatomically correct. Transparent alpha outside the person, no background, no checkerboard, no scenery, no broad glow, no floor or cast shadow, no text, no watermark. John does NOT hold any prize or extra object.
+Requested body pose: A friendly presenting gesture toward a small speaker off-canvas on VIEWER'S RIGHT and slightly below his waist: his left arm extends right and slightly downward, palm open, while his right arm is relaxed beside his body. Keep head exactly as input.
+
+---
+
+04-mystery-gifts
+Use case: identity-preserve / precise-object-edit.
+Edit target and identity reference: the supplied existing approved illustration of John, the silver-haired clean-shaven man on the LEFT.
+Create ONE isolated full-body transparent PNG of this EXACT SAME John for a looping Christmas presentation. Remove the television, display plinth, gifts, floor foliage and every other object, leaving ONLY JOHN.
+CRITICAL IDENTITY LOCK: preserve the exact approved face, head angle, broad toothy smile, eyes, thin rectangular glasses, short wavy silver hair and Santa hat from the input. Copy the same head/face rather than inventing a new older man. Keep the same apparent age, facial proportions and natural body proportions. No beard, no caricature, no new expression.
+Keep his same red velvet Santa jacket with ivory fur trim, pale blue shirt, orange lanyard, beige chinos, brown belt and tan lace-up work boots. Same premium hand-painted Christmas illustration, same warm light from upper left. His head faces the audience at the same angle in every variant, his shoulders/arms can change below the collar.
+Framing: portrait-oriented canvas, whole figure from top of hat to soles of both boots, comfortable transparent margin on all sides; no cropping. A stable, natural standing stance. Hands anatomically correct. Transparent alpha outside the person, no background, no checkerboard, no scenery, no broad glow, no floor or cast shadow, no text, no watermark. John does NOT hold any prize or extra object.
+Requested body pose: A playful but dignified 'what could be inside?' host gesture toward wrapped mystery gifts off-canvas on VIEWER'S RIGHT: both elbows bent, one open palm at waist height directed right, the other hand open near his chest. Keep the SAME broad smile and exact head from input; do not change his face or add props.

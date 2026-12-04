@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thank-you and second cinema video preview</title></head>
+<body><div id="root"></div><script type="module">
+import React, {useReducer,useRef} from 'react'
+import {createRoot} from 'react-dom/client'
+import '/src/styles/index.css'
+import {slides} from '/src/data/slides.js'
+import {createDrawState,drawReducer} from '/src/features/draw/model/drawState.js'
+import {usePresentationKeyboard} from '/src/features/draw/hooks/usePresentationKeyboard.js'
+import {useSlideLayout} from '/src/features/draw/hooks/useSlideLayout.js'
+import {useRibbonEntranceMotion} from '/src/features/finale/hooks/useRibbonEntranceMotion.js'
+import {ThankYouSlide,thankYouArtworkUrl} from '/src/features/draw/components/ThankYouSlide.jsx'
+import {CinemaVideoSlide} from '/src/features/draw/components/CinemaVideoSlide.jsx'
+import {JohnLoopSlide} from '/src/features/finale/components/JohnLoopSlide.jsx'
+import {PrizeBackdrop} from '/src/components/PrizeBackdrop.jsx'
+import {HoldingScreen} from '/src/features/holding/components/HoldingScreen.jsx'
+function Preview(){
+ const [state,dispatch]=useReducer(drawReducer,null,()=>({...createDrawState(),slideIndex:slides.findIndex(s=>s.id==='special-thanks')}))
+ const slide=slides[state.slideIndex],stageRef=useRef(null),holding=Boolean(state.holdingMode)
+ usePresentationKeyboard({state,slide,dispatch})
+ useSlideLayout(stageRef,{slideId:slide.id,beat:state.beat,holding,dialog:null})
+ useRibbonEntranceMotion(stageRef,{slideId:slide.id,holding})
+ const video=slide.type==='video',john=slide.type==='john-giveaway'
+ const image=video?'/backgrounds/cinema-options/emerald-cinema.png':john?'/backgrounds/under-the-christmas-tree-fireplace.png':thankYouArtworkUrl
+ const content=video?React.createElement(CinemaVideoSlide,{slide,holding}):john?React.createElement(JohnLoopSlide,{slide,holding}):React.createElement(ThankYouSlide,{slide})
+ return React.createElement('div',{className:`presentation-app ${video?'cinema-background':john?'summer-presentation john-christmas-background':'thank-you-background'}`},
+  React.createElement(PrizeBackdrop,{visible:false,image}),
+  React.createElement('main',{ref:stageRef,className:'stage',tabIndex:-1,hidden:holding,'aria-label':'Second video rehearsal'},
+   React.createElement('section',{key:slide.id,id:slide.id,className:`view active ${video?'cinema-view':john?'summer-view summer-john-giveaway':''}`,'aria-labelledby':`${slide.id}-heading`},content)),
+  holding&&React.createElement(HoldingScreen,{mode:state.holdingMode,textHidden:false,onResume:()=>dispatch({type:'RESUME'})}))
+}
+createRoot(document.getElementById('root')).render(React.createElement(Preview))
+</script></body></html>

@@ -17,12 +17,12 @@ function reviewed(choices = {}, replacements = {}) {
 }
 
 test('Next confirms completed contenders and advances in the same action without changing awards', () => {
-  const state = reviewed({ amazon: 'enter', 'delonghi-coffee': 'forfeit' }, { amazon: '11', 'delonghi-coffee': '12' })
+  const state = reviewed({ amazon: 'enter', 'delonghi-coffee': 'forfeit' }, { amazon: '12', 'delonghi-coffee': '13' })
   const before = structuredClone(state)
   const next = dispatch(state, 'NEXT')
-  assert.equal(currentSlide(next).id, 'this-is-the-big-one')
-  assert.equal(next.beat, 0)
-  assert.equal(next.holdingMode, null, 'The big-one announcement follows contender confirmation without holding')
+  assert.equal(currentSlide(next).id, 'finale-grand')
+  assert.equal(next.beat, 2)
+  assert.equal(next.holdingMode, null, 'The combined Grand Prize draw follows contender confirmation without holding')
   assert.equal(next.finale.locked, true)
   assert.equal(next.winners, state.winners)
   assert.deepEqual(next.finale.decisions, state.finale.decisions)
@@ -31,13 +31,17 @@ test('Next confirms completed contenders and advances in the same action without
   assert.deepEqual(getDrawView(next).entries.map(({ number }) => number), ['01'])
   assert.deepEqual(state, before, 'Confirming the board must not mutate its prior state')
 
-  const offer = dispatch(next, 'NEXT')
-  assert.equal(currentSlide(offer).id, 'finale-offer')
-  assert.equal(offer.winners, next.winners)
-  assert.equal(offer.finale, next.finale)
-  let previous = dispatch(offer, 'BACK')
-  assert.equal(currentSlide(previous).id, 'this-is-the-big-one')
-  for (const id of ['finale-choices', 'ai-competition-winner', 'john-prize-winners', 'special-thanks', 'intermission']) {
+  const drawing = dispatch(next, 'NEXT')
+  assert.equal(currentSlide(drawing).id, 'finale-grand')
+  assert.deepEqual(drawing.winnerEntryPending, { slideId: 'finale-grand', beat: 2 },
+    'The next manual step opens the selector on the same Grand Prize slide')
+  assert.equal(drawing.winners, next.winners)
+  assert.equal(drawing.finale, next.finale)
+  let previous = dispatch(drawing, 'BACK')
+  assert.equal(currentSlide(previous).id, 'finale-grand')
+  assert.equal(previous.beat, 2)
+  assert.equal(previous.winnerEntryPending, null)
+  for (const id of ['finale-choices', 'ai-competition-winner', 'john-prize-winners', 'russell-video', 'special-thanks', 'intermission']) {
     previous = dispatch(previous, 'BACK')
     assert.equal(currentSlide(previous).id, id)
     assert.equal(previous.winners, next.winners)
@@ -47,13 +51,15 @@ test('Next confirms completed contenders and advances in the same action without
 })
 
 test('Next on a restored locked board preserves its originals, replacements and Grand Prize winner', () => {
-  const locked = dispatch(reviewed({ amazon: 'enter' }, { amazon: '11' }), 'LOCK_CHOICES')
+  const locked = dispatch(reviewed({ amazon: 'enter' }, { amazon: '12' }), 'LOCK_CHOICES')
   const restored = onContenders(createDrawState(JSON.parse(JSON.stringify({
     winners: locked.winners, finale: { ...locked.finale, grandWinner: '01' },
   }))))
   assert.equal(restored.finale.grandWinner, '01')
   const next = dispatch(restored, 'NEXT')
-  assert.equal(currentSlide(next).id, 'this-is-the-big-one')
+  assert.equal(currentSlide(next).id, 'finale-grand')
+  assert.equal(next.beat, 3)
+  assert.equal(getDrawView(next).winnerCelebration, true)
   assert.equal(next.holdingMode, null)
   assert.deepEqual(next.finale, restored.finale)
   assert.equal(next.winners, restored.winners)
@@ -64,7 +70,7 @@ test('Next retains the same incomplete and invalid decision validation as explic
   delete missingWinner['delonghi-coffee']
   const duplicateWinners = { ...originals, 'rm-williams': originals.amazon }
   const stale = reviewed()
-  stale.finale.decisions.amazon = { number: '65', choice: 'keep' }
+  stale.finale.decisions.amazon = { number: '63', choice: 'keep' }
   const cases = [
     onContenders(createDrawState(confirmedSavedDraw(missingWinner))),
     onContenders(createDrawState({ winners: originals })),
@@ -88,15 +94,15 @@ test('Next retains the same incomplete and invalid decision validation as explic
 
 test('a locked board with changed originals cannot bypass confirmation validation on Next', () => {
   const locked = dispatch(reviewed(), 'LOCK_CHOICES')
-  const changed = { ...locked, winners: { ...locked.winners, amazon: '65' } }
+  const changed = { ...locked, winners: { ...locked.winners, amazon: '63' } }
   const blocked = dispatch(changed, 'NEXT')
   assert.equal(currentSlide(blocked).type, 'choices')
   assert.match(blocked.choiceMessage, /original winners changed/)
   assert.deepEqual(blocked.finale, locked.finale)
 })
 
-test('no-entry draws visit the encore before contenders and reach results without a Grand Prize draw', () => {
-  for (const initial of [reviewed(), reviewed({ amazon: 'forfeit' }, { amazon: '11' })]) {
+test('no-entry draws reach results directly from contenders without another Grand Prize slide', () => {
+  for (const initial of [reviewed(), reviewed({ amazon: 'forfeit' }, { amazon: '12' })]) {
     let state = { ...initial, slideIndex: slides.findIndex(({ id }) => id === 'intermission'), beat: 2 }
     assert.equal(state.finale.locked, false)
     assert.equal(state.holdingMode, null)
@@ -111,11 +117,10 @@ test('no-entry draws visit the encore before contenders and reach results withou
       assert.deepEqual(state.finale.replacements, initial.finale.replacements)
       if (visited.at(-1) !== currentSlide(state).id) visited.push(currentSlide(state).id)
       if (currentSlide(state).type === 'choices') assert.equal(state.finale.locked, false)
-      if (['finale-anticipation', 'offer'].includes(currentSlide(state).type)) assert.equal(state.finale.locked, true)
     }
     assert.equal(currentSlide(state).type, 'results')
-    assert.deepEqual(visited, ['intermission', 'special-thanks', 'john-prize-winners',
-      'ai-competition-winner', 'finale-choices', 'this-is-the-big-one', 'finale-offer', 'finale-results'])
+    assert.deepEqual(visited, ['intermission', 'special-thanks', 'russell-video', 'john-prize-winners',
+      'ai-competition-winner', 'finale-choices', 'finale-results'])
     assert.equal(visited.includes('finale-grand'), false)
     assert.deepEqual(getDrawView(state).entries, [])
     assert.equal(getDrawView(state).isComplete, true)

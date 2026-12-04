@@ -1,8 +1,17 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import App from './app/App.jsx'
+import { gsap } from 'gsap'
+import { preloadImages } from './features/startup/model/preloadAssets.js'
 import './styles/index.css'
+import { startPresentation } from './features/startup/startPresentation.js'
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode><App /></StrictMode>,
-)
+void startPresentation({
+  gsap,
+  preloadImages,
+  mount: (App, images) => {
+    const root = createRoot(document.getElementById('root'))
+    root.render(<StrictMode><App /></StrictMode>)
+    // Keep decoded artwork alive for every later slide, including holding screens.
+    window.addEventListener('pagehide', () => { images.length = 0 }, { once: true })
+  },
+})

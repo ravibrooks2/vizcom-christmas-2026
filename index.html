@@ -5,15 +5,84 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#FDC830" />
     <meta name="description" content="The Vizcom Christmas Lucky Draw — prizes, winners, and a grand finale." />
+    <style>
+      /* Critical first-paint styling: visible even before the app bundle arrives. */
+      html, body { margin: 0; background: #102d25; }
+      #startup-loader, #startup-loader * { box-sizing: border-box; }
+      #startup-loader {
+        position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center;
+        min-height: 100svh; padding: 28px; overflow: auto; color: #fff5df;
+        background: radial-gradient(ellipse at 50% 42%, #254737 0%, #102d25 57%, #0a211c 100%);
+        font-family: Inter, system-ui, -apple-system, sans-serif; text-align: center;
+      }
+      .startup-content { width: min(100%, 380px); margin: auto; }
+      .startup-brand { display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 34px; }
+      .startup-brand svg { width: 28px; height: 28px; }
+      .startup-wordmark { font-size: 23px; font-weight: 700; letter-spacing: 0.14em; }
+      .startup-art { position: relative; width: 184px; height: 184px; margin: 0 auto 22px; }
+      .startup-art::before { content: ''; position: absolute; inset: 27%; border-radius: 50%; background: #e0a63b; filter: blur(42px); opacity: 0.25; }
+      .startup-gift { position: relative; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 16px 18px #03170c66); }
+      .startup-sparkle { position: absolute; width: 13px; height: 13px; background: #edc77a; clip-path: polygon(50% 0, 60% 38%, 100% 50%, 60% 60%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
+      .startup-sparkle--one { top: 20%; left: 3%; }
+      .startup-sparkle--two { top: 8%; right: 9%; width: 9px; height: 9px; }
+      .startup-sparkle--three { bottom: 18%; right: 0; width: 10px; height: 10px; }
+      .startup-eyebrow { margin: 0 0 13px; color: #e7bf74; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
+      #startup-heading { margin: 0; font-size: clamp(28px, 5vw, 36px); line-height: 1.2; font-weight: 500; letter-spacing: -0.04em; }
+      #startup-status { margin: 15px -10px 30px; min-height: 42px; color: #cad4c9; font-size: 14px; line-height: 1.5; }
+      .startup-progress-row { display: flex; align-items: center; gap: 16px; width: min(100%, 294px); margin: auto; }
+      #startup-progress { flex: 1; height: 3px; border-radius: 4px; overflow: hidden; background: #eff9e42b; }
+      #startup-progress-fill { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #d39142, #f3d493); transform-origin: left; transform: scaleX(0); }
+      #startup-percentage { width: 38px; color: #edcf91; font-size: 13px; font-variant-numeric: tabular-nums; text-align: right; }
+      #startup-loader:not([data-active]) #startup-progress-fill { transform: scaleX(0.22); animation: startup-wait 1.8s ease-in-out infinite alternate; }
+      #startup-actions { margin-top: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+      #startup-actions[hidden], #startup-actions [hidden] { display: none; }
+      #startup-actions button { min-height: 44px; padding: 10px 18px; border: 1px solid #e7bf7466; border-radius: 6px; background: transparent; color: #fff5df; font: inherit; font-size: 14px; cursor: pointer; }
+      #startup-retry { background: #e7bf74 !important; color: #102d25 !important; border-color: #e7bf74 !important; }
+      #startup-actions button:focus-visible { outline: 2px solid #fff5df; outline-offset: 4px; }
+      .startup-footer { margin: 34px 0 0; color: #9eae9f; font-size: 12px; letter-spacing: 0.06em; }
+      @keyframes startup-wait { to { transform: translateX(78%) scaleX(0.22); } }
+      @media (max-height: 610px) { .startup-brand { margin-bottom: 12px; } .startup-art { width: 116px; height: 116px; margin-bottom: 12px; } #startup-status { margin-bottom: 16px; min-height: 21px; } .startup-footer { margin-top: 20px; } }
+      @media (prefers-reduced-motion: reduce) { #startup-loader:not([data-active]) #startup-progress-fill { animation: none; } }
+    </style>
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <link rel="preload" href="%BASE_URL%illustrations/loading/vizcom-christmas-gift.png" as="image" fetchpriority="high" />
     <link rel="preload" href="%BASE_URL%fonts/pinyon-script/PinyonScript-Regular.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-    <title>Lights. Sound. Lucky Draw. | Vizcom</title>
+    <link id="presentation-fonts" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <title>Christmas Party 2026 | Vizcom</title>
   </head>
-  <body>
-    <div id="root"></div>
+  <body aria-busy="true">
+    <div id="startup-loader" role="region" aria-labelledby="startup-heading">
+      <div class="startup-content">
+        <div class="startup-brand" aria-label="Vizcom">
+          <svg aria-hidden="true" viewBox="0 0 64 64"><path d="m7 12 25 43 25-43H41L32 32 23 12z" fill="#f28a38" /></svg>
+          <span class="startup-wordmark">VIZCOM</span>
+        </div>
+        <div class="startup-art" aria-hidden="true">
+          <img class="startup-gift" src="%BASE_URL%illustrations/loading/vizcom-christmas-gift.png" width="384" height="384" alt="" fetchpriority="high" />
+          <span class="startup-sparkle startup-sparkle--one"></span>
+          <span class="startup-sparkle startup-sparkle--two"></span>
+          <span class="startup-sparkle startup-sparkle--three"></span>
+        </div>
+        <p class="startup-eyebrow">Christmas 2026</p>
+        <h1 id="startup-heading">Setting the stage</h1>
+        <p id="startup-status" role="status">A little Christmas magic is on its way.</p>
+        <div class="startup-progress-row">
+          <div id="startup-progress" role="progressbar" aria-label="Preparing the Christmas presentation" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span id="startup-progress-fill"></span>
+          </div>
+          <span id="startup-percentage" aria-hidden="true">0%</span>
+        </div>
+        <div id="startup-actions" hidden>
+          <button id="startup-retry" type="button">Try again</button>
+          <button id="startup-continue" type="button">Continue anyway</button>
+        </div>
+        <p class="startup-footer">Lights. Sound. Christmas.</p>
+        <noscript><p>Please enable JavaScript to start the Christmas presentation.</p></noscript>
+      </div>
+    </div>
+    <div id="root" inert aria-hidden="true"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

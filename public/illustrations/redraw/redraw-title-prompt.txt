@@ -1,0 +1,9 @@
+Built-in image_gen; transparent background.
+Reference: C:/Users/RAVI~1.BRO/AppData/Local/Temp/codex-clipboard-aa85707d-b46d-46b7-ad12-b62f002da290.png
+
+Use case: background-extraction.
+Asset type: standalone transparent title wordmark PNG for the approved Christmas redraw slide.
+Reference image 1 is the approved design. Extract and recreate ONLY the central word "REDRAW", matching the reference's lettering, materials, proportions and lighting.
+Exact text: "REDRAW" (R E D R A W), once, no other text.
+Style: strong bold uppercase slightly italic sans-serif block letters, deep glossy burgundy-red faces, refined warm metallic-gold bevelled edge and shallow gold/dark-red extrusion. Warm lighting, restrained soft contact shadow immediately below. Match the central REDRAW in the approved slide rather than the gold corner arrows. Clean dimensional game-show wordmark, front-facing and perfectly readable.
+Composition: a wide landscape canvas 1536x512, one word centred and occupying about 92% of width, with complete lettering and subtle shadow inside the frame; the natural letter proportions should remain wide like the reference (approximately 5.3:1 word aspect). Clear margins. Actual transparent background and transparent counters inside letters. No rectangular backing, no ribbon, no card, no arrows, no mockup, no comparison labels, no background texture or ground plane.

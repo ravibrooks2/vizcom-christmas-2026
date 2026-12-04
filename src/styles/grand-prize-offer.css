@@ -4,6 +4,69 @@
   width: 100%;
   max-width: none;
   gap: clamp(48px, calc(4 * var(--slide-vh)), 100px);
+  z-index: 1;
+}
+
+/* The fitted 16:9 stage can be narrower than the audience's display. Keep its
+   decorative lights on the full viewport so no canvas-edge seam is visible. */
+.stage .view.finale-offer,
+.stage .view.grand-prize-draw {
+  overflow: visible;
+}
+
+.grand-prize-atmosphere {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(100vw / var(--presentation-viewport-scale, 1));
+  height: calc(100vh / var(--presentation-viewport-scale, 1));
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.grand-prize-intro-beam {
+  position: absolute;
+  top: -10%;
+  width: 62%;
+  height: 145%;
+  filter: blur(28px);
+  mix-blend-mode: screen;
+  transform-origin: 50% 0;
+  opacity: 0;
+}
+
+/* Blur the complete masked silhouette, including its rectangular bounds. */
+.grand-prize-intro-beam::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0,
+    rgb(255 246 203 / 42%), rgb(255 219 149 / 24%) 32%, transparent 72%);
+  -webkit-mask-image: conic-gradient(from 150deg at 50% 0,
+    transparent 0deg, #000 10deg, #000 50deg, transparent 60deg, transparent 360deg);
+  mask-image: conic-gradient(from 150deg at 50% 0,
+    transparent 0deg, #000 10deg, #000 50deg, transparent 60deg, transparent 360deg);
+}
+
+.grand-prize-intro-beam--left { left: -23%; }
+.grand-prize-intro-beam--right { right: -23%; }
+
+.grand-prize-dust {
+  position: absolute;
+  inset: 0;
+}
+
+.grand-prize-dust-mote {
+  position: absolute;
+  width: var(--dust-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffe3a0;
+  box-shadow: 0 0 18px rgb(255 213 125 / 65%);
+  opacity: 0;
 }
 
 .grand-prize-offer-heading {
@@ -18,9 +81,30 @@
   transform-origin: center;
 }
 
+/* The final draw keeps the same crowned title while the prize docks beside
+   the existing number selector. Its grid reserves both panels throughout. */
+.stage .grand-prize-draw .grand-prize-draw-heading {
+  grid-row: 1 / span 2;
+  width: min(100%, 1900px);
+}
+
+.grand-prize-draw .grand-prize-offer-heading {
+  width: 100%;
+  opacity: 1;
+}
+
+.grand-prize-draw .prize-card-image {
+  --prize-border-width: 10px;
+  --prize-glow-blur: 28px;
+  --prize-glow-core: rgb(255 255 232 / 95%);
+  --prize-glow-near: rgb(255 214 136 / 70%);
+  --prize-glow-far: rgb(255 156 71 / 35%);
+  background: #10070d;
+}
+
 /* Reserve the complete final layout while the prize waits below the viewport. */
 .grand-prize-offer[data-offer-beat="0"] .offer-prize-image {
-  visibility: hidden;
+  visibility: hidden !important;
 }
 
 .grand-prize-offer-title {
@@ -47,6 +131,43 @@
   max-width: none;
   height: auto;
 }
+
+/* Reuse the title PNG's alpha so a moving sheen follows its sculpted letters. */
+.grand-prize-title-shimmer {
+  position: absolute;
+  left: var(--grand-title-left);
+  top: var(--grand-title-top);
+  width: var(--grand-title-width);
+  aspect-ratio: var(--grand-title-native-ratio);
+  background-image: linear-gradient(112deg, transparent 44%, rgb(255 244 209 / 25%) 47%,
+    rgb(255 253 235 / 95%) 50%, rgb(255 244 209 / 25%) 53%, transparent 56%);
+  background-size: 250% 100%;
+  background-position: 160% 0;
+  background-repeat: no-repeat;
+  -webkit-mask-image: var(--grand-title-mask);
+  mask-image: var(--grand-title-mask);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.grand-prize-intro-glint {
+  position: absolute;
+  width: 1.5%;
+  aspect-ratio: 1;
+  background: #fff9dc;
+  clip-path: polygon(50% 0, 59% 41%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%);
+  filter: drop-shadow(0 0 10px #ffe09f);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.grand-prize-intro-glint--ruby { left: 49.1%; top: 18%; }
+.grand-prize-intro-glint--diamond { left: 46.1%; top: 29%; }
 
 .stage .grand-prize-offer .offer-prize-image {
   --prize-border-width: 10px;

@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { decisionViewFor } from '../model/winnerDecision.js'
 
 // Count visible, active elapsed time rather than assuming interval callbacks are punctual.
 export function scheduleDecisionTimer({
@@ -40,14 +41,15 @@ export function scheduleDecisionTimer({
 }
 
 export function useDecisionTimer({ state, slide, dispatch }) {
-  const round = slide.type === 'decision' ? state.decisionRounds?.[slide.prizeId] : null
+  const decision = decisionViewFor(state, slide)
+  const round = decision ? state.decisionRounds?.[decision.prizeId] : null
   const token = round?.token
   const running = Boolean(round?.running)
   const blocked = Boolean(state.holdingMode || state.dialog || state.winnerEntryPending || state.winnerDockPending || state.winnerReveal)
   useEffect(() => {
     if (!running || !token || blocked) return
-    return scheduleDecisionTimer({ onElapsed: (elapsedMs) => dispatch({
-      type: 'TICK_DECISION_TIMER', expectedTimer: token, elapsedMs,
-    }) })
-  }, [dispatch, slide.id, token, running, blocked])
+    return scheduleDecisionTimer({ onElapsed: (elapsedMs) => {
+      dispatch({ type: 'TICK_DECISION_TIMER', expectedTimer: token, elapsedMs })
+    } })
+  }, [dispatch, token, running, blocked])
 }

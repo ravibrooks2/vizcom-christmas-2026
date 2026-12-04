@@ -1,9 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { slides } from '../src/data/slides.js'
+import { prizes } from '../src/data/prizes.js'
 import { AUTO_REVEAL_DELAY_MS, autoRevealSource, nextAutoRevealBeat } from '../src/features/draw/model/autoReveal.js'
 import { createDrawState, drawReducer } from '../src/features/draw/model/drawState.js'
 import { scheduleAutoTextReveal } from '../src/features/draw/hooks/useAutoTextReveal.js'
+import { lockedDraw } from './helpers/flowFixtures.js'
 
 const currentSlide = (state) => slides[state.slideIndex]
 const dispatch = (state, type, payload = {}) => drawReducer(state, { type, ...payload })
@@ -28,6 +30,9 @@ function fakeVisibility(hidden = false) {
 
 test('the complete opening artwork needs no timer while eligible text keeps its timer', () => {
   const sourceAt = (id, beat) => autoRevealSource(currentSlide(stateOn(id, beat)), beat)
+  assert.equal(sourceAt('christmas-celebration', 0), null)
+  assert.equal(sourceAt('rocky-video', 0), null)
+  assert.equal(sourceAt('russell-video', 0), null)
   assert.equal(sourceAt('title', 0), null)
   assert.equal(sourceAt('title', 1), null)
   assert.equal(sourceAt('title', 2), null)
@@ -40,25 +45,58 @@ test('the complete opening artwork needs no timer while eligible text keeps its 
       assert.equal(sourceAt(id, beat), null, `${id} uses its bundled entrance and manual winner steps without a text timer`)
     }
   }
-  assert.equal(sourceAt('finale-offer', 0), null)
-  assert.equal(sourceAt('finale-offer', 1), null)
-  assert.equal(sourceAt('finale-offer', 2), null)
-  assert.equal(sourceAt('finale-offer', 3), null)
-  for (const id of ['fast-seven-title', 'mystery-grand-prize', 'lets-begin', 'prize-gallery', 'john-prizes-intro', 'john-prize-winners', 'ai-competition-winner', 'decision-amazon', 'finale-choices', 'this-is-the-big-one', 'finale-results']) assert.equal(sourceAt(id, 0), null)
+  for (const id of ['first-ai-dj', 'first-ai-john', 'first-ai-kim', 'first-ai-matt', 'fast-seven-title', 'mystery-grand-prize', 'lets-begin', 'prize-gallery', 'john-prize-winners', 'ai-competition-winner', 'decision-amazon', 'finale-choices', 'finale-results']) assert.equal(sourceAt(id, 0), null)
 })
 
-test('John’s prize introduction is one complete slide that waits for manual navigation', () => {
-  let state = stateOn('john-prizes-intro')
-  assert.equal(currentSlide(state).lastBeat, 0)
-  assert.equal(nextAutoRevealBeat(currentSlide(state), 0), null)
-  assert.equal(revealNextText(state), state, 'A text timer cannot skip John’s announcement')
-  state = dispatch(state, 'NEXT')
-  assert.equal(currentSlide(state).id, 'mystery-grand-prize')
-  state = dispatch(state, 'BACK')
-  assert.equal(currentSlide(state).id, 'john-prizes-intro')
-  assert.equal(state.beat, 0)
+test('Fast 7 gallery reveals exactly one additional prize per Next and never advances itself', () => {
+  let state = stateOn('prize-gallery', 0, { winners: { amazon: '01' } })
+  const saved = JSON.stringify({ winners: state.winners, finale: state.finale })
+  assert.equal(currentSlide(state).lastBeat, prizes.length - 1)
+  for (let beat = 0; beat < prizes.length; beat += 1) {
+    assert.equal(currentSlide(state).id, 'prize-gallery')
+    assert.equal(state.beat, beat)
+    assert.equal(nextAutoRevealBeat(currentSlide(state), beat), null)
+    assert.equal(revealNextText(state), state, 'Each prize waits for presenter input')
+    const held = dispatch(state, 'TOGGLE_HOLDING')
+    assert.equal(dispatch(held, 'NEXT'), held, 'Holding cannot reveal another prize')
+    assert.equal(revealNextText(held), held)
+    state = dispatch(held, 'RESUME')
+    assert.equal(state.beat, beat)
+    assert.equal(JSON.stringify({ winners: state.winners, finale: state.finale }), saved)
+    state = dispatch(state, 'NEXT')
+  }
+  assert.equal(currentSlide(state).id, 'mystery-grand-prize', 'Next leaves only after all seven introductions')
   state = dispatch(state, 'BACK')
   assert.equal(currentSlide(state).id, 'prize-gallery')
+  for (let beat = prizes.length - 1; beat >= 0; beat -= 1) {
+    assert.equal(state.beat, beat, 'Back removes one prize reveal at a time')
+    assert.equal(revealNextText(state), state)
+    state = dispatch(state, 'BACK')
+  }
+  assert.equal(currentSlide(state).id, 'fast-seven-title')
+  assert.equal(JSON.stringify({ winners: state.winners, finale: state.finale }), saved)
+})
+
+test('John’s looping prize presentation stays on one slide until manual navigation', () => {
+  const index = slides.findIndex(({ id }) => id === 'john-prize-winners')
+  assert.equal(slides[index - 1].id, 'russell-video')
+  assert.equal(slides[index + 1].id, 'ai-competition-winner')
+  assert.equal(slides.some(({ id }) => id === 'john-prizes-intro'), false)
+  let state = stateOn('john-prize-winners')
+  assert.equal(currentSlide(state).lastBeat, 0)
+  assert.equal(nextAutoRevealBeat(currentSlide(state), 0), null)
+  for (let loop = 0; loop < 12; loop += 1) {
+    assert.equal(revealNextText(state), state, 'Repeated animation cycles cannot advance John’s presentation')
+  }
+  state = dispatch(state, 'NEXT')
+  assert.equal(currentSlide(state).id, 'ai-competition-winner')
+  state = dispatch(state, 'BACK')
+  assert.equal(currentSlide(state).id, 'john-prize-winners')
+  assert.equal(state.beat, 0)
+  state = dispatch(state, 'BACK')
+  assert.equal(currentSlide(state).id, 'russell-video')
+  state = dispatch(state, 'BACK')
+  assert.equal(currentSlide(state).id, 'special-thanks')
 })
 
 test('Let’s begin waits for manual Next, supports holding, and returns between Grand Prize and Amazon', () => {
@@ -91,7 +129,7 @@ test('Let’s begin waits for manual Next, supports holding, and returns between
   assert.equal(currentSlide(state).id, 'mystery-grand-prize')
 })
 
-test('stale opening timers cannot advance after manual input or a return to the complete artwork', () => {
+test('stale opening timers cannot advance after manual input or a return to the celebration', () => {
   const initial = createDrawState()
   const completion = { ...autoAction(initial), expectedState: initial }
   const advanced = dispatch(initial, 'NEXT')
@@ -106,7 +144,7 @@ test('stale opening timers cannot advance after manual input or a return to the 
     ['Resume', dispatch(holding, 'RESUME')],
   ]
   for (const [reason, state] of returned) {
-    assert.equal(currentSlide(state).id, 'title')
+    assert.equal(currentSlide(state).id, 'christmas-celebration')
     assert.equal(state.beat, 0)
     assert.notEqual(state, initial)
     assert.equal(autoRevealSource(currentSlide(state), state.beat), null)
@@ -117,11 +155,36 @@ test('stale opening timers cannot advance after manual input or a return to the 
   }
 })
 
-test('welcome and the combined game rules each take one manual step and ignore stale timers', () => {
+test('celebration, AI showcases, Rocky, welcome and game rules each take one manual step and ignore stale timers', () => {
   assert.equal(AUTO_REVEAL_DELAY_MS, 1200)
   let state = createDrawState()
+  assert.equal(currentSlide(state).id, 'christmas-celebration')
   assert.equal(state.beat, 0)
   assert.equal(currentSlide(state).intro, undefined, 'The opening has no Get Ready text or teaser')
+  assert.equal(revealNextText(state), state, 'The celebration waits for the presenter')
+  const celebrationCompletion = { ...autoAction(state), expectedState: state }
+  const held = dispatch(state, 'TOGGLE_HOLDING')
+  assert.equal(dispatch(held, 'NEXT'), held)
+  assert.equal(dispatch(held, 'BACK'), held)
+  state = dispatch(held, 'RESUME')
+  for (const id of ['first-ai-dj', 'first-ai-john', 'first-ai-kim', 'first-ai-matt']) {
+    state = dispatch(state, 'NEXT')
+    assert.equal(currentSlide(state).id, id)
+    assert.equal(state.beat, 0)
+    assert.equal(revealNextText(state), state, 'Each artwork waits for the presenter')
+    assert.equal(drawReducer(state, celebrationCompletion), state, 'An earlier timer cannot skip artwork')
+    const currentTimer = { ...autoAction(state), expectedState: state }
+    assert.equal(drawReducer(state, currentTimer), state, 'Artwork has no automatic advance')
+  }
+  state = dispatch(state, 'NEXT')
+  assert.equal(currentSlide(state).id, 'rocky-video', 'Rocky follows all four artwork slides')
+  assert.equal(state.beat, 0)
+  assert.equal(drawReducer(state, celebrationCompletion), state)
+  assert.equal(revealNextText(state), state, 'Rocky waits for presenter navigation')
+  state = dispatch(state, 'NEXT')
+  assert.equal(currentSlide(state).id, 'title', 'Next after Rocky opens the existing welcome artwork')
+  assert.equal(state.beat, 0)
+  assert.equal(drawReducer(state, celebrationCompletion), state)
   assert.equal(revealNextText(state), state, 'A timer must never leave the complete welcome artwork')
 
   const welcomeCompletion = { ...autoAction(state), expectedState: state }
@@ -144,7 +207,80 @@ test('welcome and the combined game rules each take one manual step and ignore s
   state = dispatch(state, 'BACK')
   assert.equal(currentSlide(state).id, 'title')
   assert.equal(state.beat, 0)
-  assert.equal(revealNextText(state), state, 'Back must not schedule another opening reveal')
+  assert.equal(revealNextText(state), state, 'Back must not schedule another welcome reveal')
+  state = dispatch(state, 'BACK')
+  assert.equal(currentSlide(state).id, 'rocky-video', 'Back from welcome returns to Rocky')
+  assert.equal(state.beat, 0)
+  assert.equal(revealNextText(state), state)
+  for (const id of ['first-ai-matt', 'first-ai-kim', 'first-ai-john', 'first-ai-dj', 'christmas-celebration']) {
+    state = dispatch(state, 'BACK')
+    assert.equal(currentSlide(state).id, id, 'Back visits each artwork before returning to the first slide')
+    assert.equal(state.beat, 0)
+    assert.equal(revealNextText(state), state)
+  }
+  assert.equal(currentSlide(dispatch(state, 'NEXT')).id, 'first-ai-dj')
+})
+
+test('Rocky is a local manual video slide and holding preserves its position and saved awards', () => {
+  const state = stateOn('rocky-video', 0, { winners: { amazon: '21' } })
+  const slide = currentSlide(state)
+  assert.equal(slide.type, 'video')
+  assert.equal(slide.video, 'video/rocky-greg.mp4')
+  assert.equal(slide.tribute, undefined)
+  assert.equal(slide.lastBeat, 0)
+  assert.equal(slides[state.slideIndex - 1].id, 'first-ai-matt')
+  assert.equal(slides[state.slideIndex + 1].id, 'title')
+  assert.equal(revealNextText(state), state)
+  const held = dispatch(state, 'TOGGLE_HOLDING')
+  assert.equal(dispatch(held, 'NEXT'), held)
+  const resumed = dispatch(held, 'RESUME')
+  assert.equal(currentSlide(resumed).id, 'rocky-video')
+  for (const candidate of [held, resumed, dispatch(resumed, 'NEXT'), dispatch(resumed, 'BACK')]) {
+    assert.equal(candidate.winners, state.winners)
+    assert.equal(candidate.finale, state.finale)
+  }
+})
+
+test('Russell plays locally after the thank-you teaser, uses its native picture, and waits for manual Next', () => {
+  const intermission = stateOn('intermission', 1, { winners: { amazon: '21' } })
+  const stale = { ...autoAction(intermission), expectedState: intermission }
+  const before = dispatch(dispatch(intermission, 'NEXT'), 'NEXT')
+  assert.equal(currentSlide(before).id, 'special-thanks')
+  const state = dispatch(before, 'NEXT')
+  const slide = currentSlide(state)
+  assert.equal(slide.id, 'russell-video')
+  assert.equal(slide.type, 'video')
+  assert.equal(slide.video, 'video/russell-coight-selwyn.mp4')
+  assert.deepEqual(slide.heading, ['Selwyn Scott'])
+  assert.equal(slide.tribute, 'selwyn')
+  assert.deepEqual([slide.videoWidth, slide.videoHeight, slide.videoScale], [1920, 1080, 1])
+  assert.equal(slide.videoCrop, undefined)
+  assert.equal(slide.lastBeat, 0)
+  assert.equal(revealNextText(state), state)
+  assert.equal(drawReducer(state, stale), state, 'An old breather callback cannot skip the film')
+  const completion = { ...autoAction(state), expectedState: state }
+  const held = dispatch(state, 'TOGGLE_HOLDING')
+  assert.equal(dispatch(held, 'NEXT'), held)
+  assert.equal(dispatch(held, 'BACK'), held)
+  assert.equal(drawReducer(held, completion), held)
+  for (const type of ['RESUME', 'TOGGLE_HOLDING']) {
+    const resumed = dispatch(held, type)
+    assert.equal(currentSlide(resumed).id, 'russell-video')
+    assert.equal(resumed.beat, 0)
+    assert.equal(resumed.holdingMode, null)
+    assert.equal(drawReducer(resumed, completion), resumed, 'Resume cannot revive a stale film callback')
+    const john = dispatch(resumed, 'NEXT')
+    assert.equal(currentSlide(john).id, 'john-prize-winners')
+    const returned = dispatch(john, 'BACK')
+    assert.equal(currentSlide(returned).id, 'russell-video')
+    assert.equal(drawReducer(returned, completion), returned)
+    const teaser = dispatch(returned, 'BACK')
+    assert.equal(currentSlide(teaser).id, 'special-thanks')
+    for (const candidate of [resumed, john, returned, teaser]) {
+      assert.equal(candidate.winners, before.winners)
+      assert.equal(candidate.finale, before.finale)
+    }
+  }
 })
 
 test('back moves one reveal at a time, with automatic text able to resume from the resulting beat', () => {
@@ -186,19 +322,19 @@ test('automatic text never announces or advances a winner, whether an award is p
   assert.equal(revealed.winners.amazon, '01')
 })
 
-test('the finale offer uses its own entrance while generic text timers never advance it', () => {
-  let state = stateOn('finale-offer')
-  assert.equal(revealNextText(state), state, 'The heading is already visible without an intro timer')
-  assert.equal(revealNextText(state), state, 'The dedicated offer entrance owns its artwork timing')
-  state = dispatch(state, 'NEXT')
-  assert.equal(state.beat, 1)
-  assert.equal(currentSlide(state).id, 'finale-offer')
-  assert.equal(revealNextText(state), state, 'The artwork remains visible until manual advancement')
-  state = dispatch(state, 'NEXT')
-  assert.equal(currentSlide(state).id, 'finale-results', 'After the late reveal, a draw with no grand-prize entries skips the grand draw')
-  state = dispatch(state, 'BACK')
-  assert.equal(currentSlide(state).id, 'finale-offer')
-  assert.equal(state.beat, 1, 'Back restores the visible artwork as the final offer reveal')
+test('the combined Grand Prize draw waits for manual number entry while text timers remain inert', () => {
+  const state = { ...lockedDraw(), slideIndex: slides.findIndex(({ id }) => id === 'finale-grand'), beat: 2 }
+  assert.equal(revealNextText(state), state, 'A text timer cannot open the number selector')
+  const drawing = dispatch(state, 'NEXT')
+  assert.equal(drawing.beat, 2)
+  assert.equal(currentSlide(drawing).id, 'finale-grand')
+  assert.ok(drawing.winnerEntryPending)
+  assert.equal(revealNextText(drawing), drawing)
+  const cancelled = dispatch(drawing, 'BACK')
+  assert.equal(currentSlide(cancelled).id, 'finale-grand')
+  assert.equal(cancelled.beat, 2)
+  assert.equal(revealNextText(cancelled), cancelled, 'Cancelling the selector cannot restart an automatic reveal')
+  assert.equal(currentSlide(dispatch(cancelled, 'BACK')).id, 'finale-choices')
 
   for (const id of ['finale-choices', 'finale-results']) {
     const interactive = stateOn(id)
@@ -207,39 +343,12 @@ test('the finale offer uses its own entrance while generic text timers never adv
   }
 })
 
-test('the big-one announcement is a single manual step that remains static through holding', () => {
-  const state = stateOn('this-is-the-big-one')
-  const slide = currentSlide(state)
-  assert.equal(slide.type, 'finale-anticipation')
-  assert.equal(slide.lastBeat, 0)
-  assert.deepEqual(slide.heading, ['THIS IS THE BIG ONE'])
-  assert.equal(slides[state.slideIndex - 1].id, 'finale-choices')
-  assert.equal(slides[state.slideIndex + 1].id, 'finale-offer')
-  assert.equal(slide.holdingBefore, undefined)
-  assert.equal(nextAutoRevealBeat(slide, 0), null)
-  assert.equal(revealNextText(state), state)
-  assert.equal(dispatch(state, 'OPEN_WINNER'), state, 'The announcement does not open another draw')
-
-  const held = dispatch(state, 'TOGGLE_HOLDING')
-  assert.equal(dispatch(held, 'NEXT'), held)
-  assert.equal(dispatch(held, 'BACK'), held)
-  assert.equal(revealNextText(held), held)
-  for (const type of ['RESUME', 'TOGGLE_HOLDING']) {
-    const resumed = dispatch(held, type)
-    assert.equal(currentSlide(resumed).id, slide.id)
-    assert.equal(resumed.beat, 0)
-    assert.equal(resumed.winners, state.winners)
-    assert.equal(resumed.finale, state.finale)
-    assert.equal(revealNextText(resumed), resumed)
-    const offer = dispatch(resumed, 'NEXT')
-    assert.equal(currentSlide(offer).id, 'finale-offer')
-    assert.equal(offer.beat, 0)
-    const returned = dispatch(offer, 'BACK')
-    assert.equal(currentSlide(returned).id, slide.id)
-    assert.equal(returned.beat, 0)
-    assert.equal(revealNextText(returned), returned)
-    assert.equal(currentSlide(dispatch(returned, 'BACK')).id, 'finale-choices')
-  }
+test('contender confirmation leads directly to the combined Grand Prize draw without a repeated offer', () => {
+  const contenders = slides.findIndex(({ id }) => id === 'finale-choices')
+  assert.equal(slides[contenders + 1].id, 'finale-grand')
+  assert.equal(slides[contenders + 2].id, 'finale-results')
+  assert.equal(slides.some(({ id }) => id === 'finale-offer'), false)
+  assert.equal(slides.some(({ id, type }) => id === 'this-is-the-big-one' || type === 'finale-anticipation'), false)
 })
 
 test('the earlier intermission finishes its text without starting another section', () => {

@@ -9,9 +9,15 @@ function hint(state) {
   return navigationHint({ state, slide, winner, isComplete })
 }
 
+test('the cinema hints use Space for playback and arrows for slide navigation', () => {
+  const result = hint(onSlide(createDrawState(), 'rocky-video', 0))
+  assert.match(result, /Space \/ P Play \/ pause.*→ Next.*← Back.*H Hold \/ resume/)
+  assert.doesNotMatch(result, /Space Advance/)
+})
+
 test('an original candidate announces the decision clock and the decision advertises atomic TAKE/RISK shortcuts', () => {
   const candidate = onSlide(createDrawState({ winners: { amazon: '21' } }), 'amazon', 3)
-  assert.match(hint(candidate), /Start the 30-second decision/)
+  assert.match(hint(candidate), /Countdown running.*Continue to Take It or Risk It/)
   assert.doesNotMatch(hint(candidate), /Show prize and winner/)
   const decision = dispatch(candidate, 'NEXT')
   assert.match(hint(decision), /K \/ 1 TAKE IT/)

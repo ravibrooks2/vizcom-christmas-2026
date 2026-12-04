@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Winner photo fallback preview</title></head>
+<body><div id="root"></div>
+<script type="module">
+import React, { useRef, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import '/src/styles/index.css'
+import { prizes } from '/src/data/prizes.js'
+import { TakeItOutcomeSlide } from '/src/features/finale/components/TakeItOutcomeSlide.jsx'
+import { PrizeBackdrop } from '/src/components/PrizeBackdrop.jsx'
+import { useSlideLayout } from '/src/features/draw/hooks/useSlideLayout.js'
+const originalMatchMedia = window.matchMedia.bind(window)
+window.matchMedia = query => query.includes('prefers-reduced-motion') ? {
+  media: query, matches: !query.includes('no-preference'),
+  addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {},
+} : originalMatchMedia(query)
+function Preview() {
+  const stageRef = useRef(null)
+  const [number, setNumber] = useState('11')
+  const prize = prizes[0]
+  useSlideLayout(stageRef, { slideId: `${prize.id}:${number}`, beat: 3, holding: null, dialog: null })
+  return React.createElement(React.Fragment, null,
+    React.createElement('aside', { style: { position: 'fixed', top: 8, left: 8, zIndex: 100, display: 'flex', gap: 8 } },
+      React.createElement('button', { onClick: () => setNumber('11') }, 'Missing photo 11'),
+      React.createElement('button', { onClick: () => setNumber('01') }, 'Mapped photo 01'),
+      React.createElement('button', { onClick: () => { document.querySelector('.winner-photo').src = '/qa-intentionally-missing-photo.png' } }, 'Simulate photo load failure')),
+    React.createElement('div', { className: 'presentation-app summer-presentation take-it-background' },
+      React.createElement(PrizeBackdrop, { visible: false, image: '/backgrounds/take-it-christmas-lounge.png' }),
+      React.createElement('main', { className: 'stage', ref: stageRef },
+        React.createElement('section', { id: prize.id, className: 'view active summer-view summer-outcome' },
+          React.createElement(TakeItOutcomeSlide, { slide: prize, prize, number })))))
+}
+createRoot(document.getElementById('root')).render(React.createElement(Preview))
+</script></body></html>

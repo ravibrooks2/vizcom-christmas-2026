@@ -1,0 +1,9 @@
+Generated with the built-in ImageGen tool; transparent_background: true.
+
+Use case: precise-object-edit / background-extraction.
+Edit target: supplied approved transparent Christmas prize illustration.
+Create a transparent PNG containing ONLY the stationary Sony BRAVIA television, low burgundy velvet plinth, and surrounding wrapped Christmas presents/holly.
+REMOVE THE ENTIRE MAN JOHN on the left, including his hat, head, body, arms, hands, legs and boots. No person or person fragment anywhere. Repair only objects previously hidden behind him: complete the emerald and burgundy gifts naturally and preserve the rest of the original illustration as closely as possible.
+Keep the SAME single Sony 55-inch television prize: thin dark bezel, BRAVIA text on screen, small SONY bezel wordmark, two support feet, vivid emerald/gold/ruby flowing screen artwork, large red-and-gold gift bow at upper right. Keep its low burgundy velvet oval display plinth and the emerald, navy, ruby and gold wrapped gifts with metallic bows. Same premium hand-painted traditional Christmas illustration, warm highlights, generous landscape composition.
+Do not add a tree, room, fireplace, floor, labels, tags, prices, speaker, additional screen, new person or new text.
+TRANSPARENCY: genuine alpha immediately outside the silhouettes of the television/plinth/gifts. Remove all broad coloured haze, glow, white/black backdrop, floor plane and cast floor shadow. Clean cutout edges, all objects entirely within the image, no clipping.

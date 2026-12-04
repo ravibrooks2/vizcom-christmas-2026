@@ -10,6 +10,7 @@ import {
   WINNER_NUMBER_DEBOUNCE_MS,
   WINNER_NUMBER_REEL_DELAY_MS,
   WINNER_NUMBER_HOLD_MS,
+  WINNER_NUMBER_CHA_CHING_DELAY_MS,
 } from '../src/features/draw/hooks/useWinnerNumberCounter.js'
 
 function fakePreference(matches = false) {
@@ -78,6 +79,131 @@ function assertNumericLoop(animation) {
 }
 
 const complete = (animations) => animations.forEach(animation => animation.complete())
+
+function recordAudio(events) {
+  return {
+    startRolling: () => events.push('roll'),
+    finishNumber: () => events.push('end'),
+    revealLogos: () => events.push('logos'),
+    stop: () => events.push('stop'),
+  }
+}
+
+test('the drum roll continues through numeric deceleration and ends only after both reels land', (t) => {
+  const animations = mockAnimation(t), events = []
+  const display = fakeDisplay(), counter = fakeCounter()
+  const options = { motionQuery: fakePreference(), audio: recordAudio(events) }
+  const cancelRolling = animateWinnerNumberCounter(display, '', counter, options)
+  assert.deepEqual(events, ['roll'])
+  cancelRolling()
+  assert.deepEqual(events, ['roll'], 'Editing must preserve the current roll')
+  const cancelPreview = animateWinnerNumberCounter(display, '42', counter, options)
+  t.after(cancelPreview)
+  assert.deepEqual(events, ['roll', 'roll'])
+  animations[2].complete()
+  assert.deepEqual(events, ['roll', 'roll'])
+  animations[3].complete()
+  assert.deepEqual(events, ['roll', 'roll', 'end'])
+  complete(animations)
+  assert.deepEqual(events, ['roll', 'roll', 'end'], 'Repeated landing callbacks cannot repeat a cue')
+})
+
+test('Enter stops the roll immediately and starts cha-ching after exactly 600 ms', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  const animations = mockAnimation(t), events = []
+  const display = fakeDisplay(), counter = fakeCounter()
+  const options = { motionQuery: fakePreference(), audio: recordAudio(events) }
+  const cancelPreview = animateWinnerNumberCounter(display, '42', counter, options)
+  cancelPreview()
+  const cancelFinal = animateWinnerNumberCounter(display, '42', counter, {
+    ...options, settling: true, onComplete: () => events.push('announced'),
+  })
+  t.after(cancelFinal)
+  assert.deepEqual(events, ['roll', 'end'])
+  complete(animations.slice(0, 2))
+  assert.deepEqual(events, ['roll', 'end'], 'Cancelled numeric callbacks cannot play their ending')
+  t.mock.timers.tick(WINNER_NUMBER_CHA_CHING_DELAY_MS - 1)
+  assert.deepEqual(events, ['roll', 'end'])
+  t.mock.timers.tick(1)
+  assert.deepEqual(events, ['roll', 'end', 'logos'])
+  animations[2].complete()
+  assert.deepEqual(events, ['roll', 'end', 'logos'])
+  animations[3].complete()
+  assert.equal(slotValue(display), FINAL_SYMBOL.repeat(2))
+  assert.deepEqual(events, ['roll', 'end', 'logos'])
+  complete(animations)
+  t.mock.timers.tick(WINNER_NUMBER_HOLD_MS)
+  assert.deepEqual(events, ['roll', 'end', 'logos', 'announced'])
+})
+
+test('cancelling confirmation prevents its old logo callbacks from making a sound', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  const animations = mockAnimation(t), events = []
+  const cancel = animateWinnerNumberCounter(fakeDisplay(), '42', fakeCounter(), {
+    settling: true, motionQuery: fakePreference(), audio: recordAudio(events),
+  })
+  cancel()
+  complete(animations)
+  t.mock.timers.tick(1000)
+  assert.deepEqual(events, ['end'])
+})
+
+test('inactive or malformed entries stop the current audio without completion stings', (t) => {
+  mockAnimation(t)
+  const events = []
+  for (const [value, extra] of [['42', { active: false }], ['abc', {}], ['', { settling: true }]]) {
+    const cancel = animateWinnerNumberCounter(fakeDisplay(), value, fakeCounter(), {
+      motionQuery: fakePreference(), audio: recordAudio(events), ...extra,
+    })
+    cancel()
+  }
+  assert.deepEqual(events, ['stop', 'stop', 'stop'])
+})
+
+test('reduced-motion entry stays open for the 600 ms cha-ching delay and subsequent hold', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  mockAnimation(t)
+  const events = [], display = fakeDisplay(), counter = fakeCounter()
+  const options = { motionQuery: fakePreference(true), audio: recordAudio(events) }
+  const cancelPreview = animateWinnerNumberCounter(display, '42', counter, options)
+  assert.deepEqual(events, ['roll'])
+  t.mock.timers.tick(WINNER_NUMBER_REEL_DELAY_MS - 1)
+  assert.deepEqual(events, ['roll'])
+  t.mock.timers.tick(1)
+  assert.deepEqual(events, ['roll', 'end'])
+  cancelPreview()
+  const cancelFinal = animateWinnerNumberCounter(display, '42', counter, {
+    ...options, settling: true, onComplete: () => events.push('announced'),
+  })
+  t.after(cancelFinal)
+  assert.deepEqual(events, ['roll', 'end', 'end'])
+  assert.equal(slotValue(display), FINAL_SYMBOL.repeat(2))
+  t.mock.timers.tick(WINNER_NUMBER_CHA_CHING_DELAY_MS - 1)
+  assert.deepEqual(events, ['roll', 'end', 'end'])
+  t.mock.timers.tick(1)
+  assert.deepEqual(events, ['roll', 'end', 'end', 'logos'])
+  t.mock.timers.tick(WINNER_NUMBER_HOLD_MS - 1)
+  assert.deepEqual(events, ['roll', 'end', 'end', 'logos'])
+  t.mock.timers.tick(1)
+  assert.deepEqual(events, ['roll', 'end', 'end', 'logos', 'announced'])
+})
+
+test('changing motion preference does not restart or duplicate the pending cha-ching cue', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  mockAnimation(t)
+  const events = [], preference = fakePreference()
+  const cancel = animateWinnerNumberCounter(fakeDisplay(), '42', fakeCounter(), {
+    settling: true, motionQuery: preference, audio: recordAudio(events),
+  })
+  t.after(cancel)
+  t.mock.timers.tick(200)
+  preference.setMatches(true)
+  assert.deepEqual(events, ['end'])
+  t.mock.timers.tick(WINNER_NUMBER_CHA_CHING_DELAY_MS - 200)
+  assert.deepEqual(events, ['end', 'logos'])
+  t.mock.timers.tick(2000)
+  assert.deepEqual(events, ['end', 'logos'])
+})
 
 test('preview readiness reports the current raw input only after both reels stop', (t) => {
   const animations = mockAnimation(t)

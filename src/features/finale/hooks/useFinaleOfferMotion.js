@@ -1,27 +1,17 @@
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { gsap } from 'gsap'
-import { scheduleVisibleReveal } from '../../draw/hooks/scheduleVisibleReveal.js'
 import { measureSlideContent } from '../../draw/hooks/useSlideLayout.js'
 import { getPrizeSpotlightRect } from '../../draw/model/prizeSpotlight.js'
+import { useGrandPrizeIntroMotion } from './useGrandPrizeIntroMotion.js'
 import {
-  canAutoRevealFinaleOffer, FINALE_OFFER_INTRO_DELAY_MS, FINALE_OFFER_MOVE_SECONDS, FINALE_OFFER_FADE_SECONDS,
+  FINALE_OFFER_MOVE_SECONDS, FINALE_OFFER_FADE_SECONDS,
   getFinaleOfferIntroPose, getFinaleOfferFinalPose,
 } from '../model/finaleOfferEntrance.js'
 
-export function scheduleFinaleOfferReveal(onReveal, visibility = document, fadeMs = FINALE_OFFER_FADE_SECONDS * 1000) {
-  return scheduleVisibleReveal(onReveal, fadeMs + FINALE_OFFER_INTRO_DELAY_MS, visibility)
-}
-
-/** Fade the centred title, then move it and the consistently sized prize together. */
-export function useFinaleOfferMotion(stageRef, { slide, state, dispatch }) {
+/** Fade the centred title; Next moves it and the consistently sized prize together. */
+export function useFinaleOfferMotion(stageRef, { slide, state }) {
+  useGrandPrizeIntroMotion(stageRef, { slide, state })
   const playbackRef = useRef({ beat: state.beat, holding: state.holdingMode, sync: null })
-
-  useEffect(() => {
-    if (!canAutoRevealFinaleOffer(slide, state)) return
-    return scheduleFinaleOfferReveal(() => {
-      dispatch({ type: 'AUTO_REVEAL_FINALE_OFFER', slideId: slide.id, beat: state.beat, expectedState: state })
-    }, document, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : FINALE_OFFER_FADE_SECONDS * 1000)
-  }, [slide, state, dispatch])
 
   useLayoutEffect(() => {
     const playback = playbackRef.current
@@ -72,7 +62,7 @@ export function useFinaleOfferMotion(stageRef, { slide, state, dispatch }) {
             finalPose.prize.y * progress.value,
           scale: finalPose.prize.scale,
           opacity: 1,
-          visibility: progress.value > 0 || playback.beat >= 1 ? 'visible' : 'hidden',
+          visibility: playback.beat >= 1 ? 'visible' : 'hidden',
         })
         content.dataset.offerMotion = appearance.value < 1 ? 'fading' :
           progress.value === 1 ? 'ready' : progress.value === 0 ? 'intro' : 'moving'

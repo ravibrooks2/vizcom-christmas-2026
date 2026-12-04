@@ -13,16 +13,22 @@
 @import './winner-sparks.css';
 @import './responsive.css';
 @import './opening-slide.css';
+@import './celebration-title.css';
+@import './ai-showcase.css';
+@import './cinema-video.css';
 @import './finale-choices.css';
 @import './contenders-stage.css';
 @import './prize-cards.css';
+@import './redraw-artwork.css';
 @import './winner-photo-frame.css';
 @import './image-spotlight.css';
 @import './test-mode.css';
 @import './summer-slides.css';
 @import './opening-slides.css';
+@import './john-loop.css';
 @import './game-show.css';
 @import './game-decisions.css';
+@import './slide-transitions.css';
 @import './take-it-celebration.css'; /* Winner-focused TAKE IT outcome. */
 @import './grand-prize-winner.css';
 @import './lets-begin.css';

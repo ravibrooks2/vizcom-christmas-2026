@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fast 7 manual prize gallery preview</title></head><body><div id="root"></div>
+<script type="module">
+import React,{useReducer,useRef} from 'react'
+import {createRoot} from 'react-dom/client'
+import '/src/styles/index.css'
+import {slides} from '/src/data/slides.js'
+import {prizes} from '/src/data/prizes.js'
+import {createDrawState,drawReducer} from '/src/features/draw/model/drawState.js'
+import {PrizeGallerySlide} from '/src/features/finale/components/PrizeGallerySlide.jsx'
+import {useSlideLayout} from '/src/features/draw/hooks/useSlideLayout.js'
+import {useSlideMotion} from '/src/features/draw/hooks/useSlideMotion.js'
+import {useRibbonEntranceMotion} from '/src/features/finale/hooks/useRibbonEntranceMotion.js'
+import {PrizeBackdrop} from '/src/components/PrizeBackdrop.jsx'
+if(new URLSearchParams(location.search).get('motion')==='reduce'){
+ const original=window.matchMedia.bind(window)
+ window.matchMedia=q=>q.includes('prefers-reduced-motion')?{media:q,matches:!q.includes('no-preference'),addEventListener(){},removeEventListener(){},addListener(){},removeListener(){}}:original(q)
+}
+function recordTransition(){
+ const output=document.querySelector('[data-preview-motion]'),samples=[],start=performance.now()
+ function sample(){
+  const elapsed=Math.round(performance.now()-start)
+  samples.push({ms:elapsed,cards:[...document.querySelectorAll('[data-gallery-card]')].map(e=>({index:+e.dataset.galleryIndex,opacity:+getComputedStyle(e).opacity,transform:getComputedStyle(e).transform}))})
+  if(elapsed<1300) requestAnimationFrame(sample)
+  else {output.dataset.samples=JSON.stringify(samples);output.textContent=`Captured ${samples.length} motion samples`}
+ }
+ requestAnimationFrame(sample)
+}
+function initial(){return {...createDrawState(),slideIndex:slides.findIndex(s=>s.id==='prize-gallery'),beat:0}}
+function Preview(){
+ const [state,dispatch]=useReducer((s,a)=>a.type==='RESTART_PREVIEW'?initial():drawReducer(s,a),undefined,initial)
+ const slide=slides[state.slideIndex],stageRef=useRef(null)
+ useSlideLayout(stageRef,{slideId:slide.id,beat:state.beat,holding:state.holdingMode,dialog:null})
+ useSlideMotion(stageRef,{slideId:slide.id,holding:state.holdingMode})
+ useRibbonEntranceMotion(stageRef,{slideId:slide.id,holding:!!state.holdingMode})
+ return React.createElement(React.Fragment,null,
+  React.createElement('aside',{'data-test-controls':'',style:{position:'fixed',zIndex:100,left:8,top:8,display:'flex',gap:8}},
+   React.createElement('button',{onClick:()=>dispatch({type:'BACK'})},'Back'),
+   React.createElement('button',{onClick:()=>{recordTransition();dispatch({type:'NEXT'})}},'Next'),
+   React.createElement('button',{onClick:()=>dispatch({type:'TOGGLE_HOLDING'})},state.holdingMode?'Resume':'Hold'),
+   React.createElement('button',{onClick:()=>dispatch({type:'RESTART_PREVIEW'})},'Restart preview'),
+   React.createElement('output',{'data-preview-beat':'',style:{color:'white',background:'#123',padding:'2px 8px'}},`${slide.id}: ${state.beat}`),
+   React.createElement('output',{'data-preview-motion':'',style:{color:'white',background:'#123',padding:'2px 8px'}})),
+  React.createElement('div',{className:'presentation-app fast-seven-background summer-presentation'},
+   React.createElement(PrizeBackdrop,{visible:true,image:'/backgrounds/fast-seven-curtains.png'}),
+   React.createElement('main',{ref:stageRef,className:'stage',tabIndex:-1,hidden:!!state.holdingMode,'aria-hidden':!!state.holdingMode},
+    React.createElement('section',{key:slide.id,id:slide.id,className:'view active','aria-labelledby':`${slide.id}-heading`},
+     slide.type==='gallery'?React.createElement(PrizeGallerySlide,{slide,beat:state.beat,prizes}):React.createElement('h2',{id:`${slide.id}-heading`},`Next slide: ${slide.id}`)))))
+}
+createRoot(document.getElementById('root')).render(React.createElement(Preview))
+</script></body></html>

@@ -21,6 +21,9 @@ export function usePrizeSpotlightMotion(stageRef, { slideId, spotlight, transiti
     const content = slide?.querySelector('.slide-content')
     const card = content?.querySelector('.prize-card-placement')
     if (!card) return
+    const redrawScale = (scale) => card.classList.contains('redraw-prize-placement')
+      ? { '--prize-spotlight-scale': scale }
+      : {}
 
     const playback = playbackRef.current
     const motion = gsap.matchMedia()
@@ -58,15 +61,16 @@ export function usePrizeSpotlightMotion(stageRef, { slideId, spotlight, transiti
             poseKey = key
             animation?.kill()
             animation = null
-            if (immediate || context.conditions.reduce) gsap.set(card, pose)
-            else animation = gsap.to(card, { ...pose, duration: 0.65, ease: 'power3.out', overwrite: true })
+            const properties = { ...pose, ...redrawScale(pose.scale) }
+            if (immediate || context.conditions.reduce) gsap.set(card, properties)
+            else animation = gsap.to(card, { ...properties, duration: 0.65, ease: 'power3.out', overwrite: true })
           }
         } else if (mode === 'docking' && !animation) {
           const token = pending
           const complete = playback.onReady
           animation = gsap.timeline()
             .to(card, {
-              x: 0, y: 0, scale: 1,
+              x: 0, y: 0, scale: 1, ...redrawScale(1),
               duration: context.conditions.reduce ? 0 : PRIZE_DOCK_DURATION_SECONDS,
               ease: 'power3.inOut',
               overwrite: true,
@@ -76,7 +80,7 @@ export function usePrizeSpotlightMotion(stageRef, { slideId, spotlight, transiti
                 !playback.holding && !stage.hidden && !document.hidden) complete?.()
             }, undefined, `+=${PRIZE_ENTRY_GAP_SECONDS}`)
         } else if (mode === 'default' && poseKey !== 'default') {
-          gsap.set(card, { x: 0, y: 0, scale: 1 })
+          gsap.set(card, { x: 0, y: 0, scale: 1, ...redrawScale(1) })
           poseKey = 'default'
         }
         animation?.resume()

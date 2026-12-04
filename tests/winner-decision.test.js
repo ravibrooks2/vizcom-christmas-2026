@@ -18,9 +18,10 @@ function decisionState(number = '21', saved = {}) {
 }
 const commit = (state, choice) => dispatch(state, 'COMMIT_DECISION', { choice })
 
-test('opening combines the game and rules before the gallery, Grand Prize reveal and ready transition', () => {
-  assert.deepEqual(slides.slice(0, 7).map(({ id }) => id), [
-    'title', 'fast-seven-title', 'prize-gallery', 'john-prizes-intro', 'mystery-grand-prize', 'lets-begin', 'amazon',
+test('opening visits all four AI artworks between the celebration and Rocky before welcome and game rules', () => {
+  assert.deepEqual(slides.slice(0, 12).map(({ id }) => id), [
+    'christmas-celebration', 'first-ai-dj', 'first-ai-john', 'first-ai-kim', 'first-ai-matt',
+    'rocky-video', 'title', 'fast-seven-title', 'prize-gallery', 'mystery-grand-prize', 'lets-begin', 'amazon',
   ])
   for (const { id } of prizes) {
     const index = slides.findIndex((slide) => slide.id === id)
@@ -33,13 +34,15 @@ test('opening combines the game and rules before the gallery, Grand Prize reveal
 test('opening navigates forward and back without altering saved winners and decisions', () => {
   let state = createDrawState(confirmedSavedDraw({ 'delonghi-coffee': '21' }))
   const saved = JSON.stringify({ winners: state.winners, finale: state.finale })
-  for (const id of ['fast-seven-title', 'prize-gallery', 'john-prizes-intro', 'mystery-grand-prize', 'lets-begin', 'amazon']) {
+  for (const id of ['first-ai-dj', 'first-ai-john', 'first-ai-kim', 'first-ai-matt', 'rocky-video', 'title', 'fast-seven-title', 'prize-gallery', 'mystery-grand-prize', 'lets-begin', 'amazon']) {
+    while (currentSlide(state).type === 'gallery' && state.beat < currentSlide(state).lastBeat) state = dispatch(state, 'NEXT')
     if (currentSlide(state).type === 'offer' && state.beat === 0) state = dispatch(state, 'NEXT')
     state = dispatch(state, 'NEXT')
     assert.equal(currentSlide(state).id, id)
     assert.equal(state.dialog, null)
   }
-  for (const id of ['lets-begin', 'mystery-grand-prize', 'john-prizes-intro', 'prize-gallery', 'fast-seven-title', 'title']) {
+  for (const id of ['lets-begin', 'mystery-grand-prize', 'prize-gallery', 'fast-seven-title', 'title', 'rocky-video', 'first-ai-matt', 'first-ai-kim', 'first-ai-john', 'first-ai-dj', 'christmas-celebration']) {
+    while (currentSlide(state).type === 'gallery' && state.beat > 0) state = dispatch(state, 'BACK')
     if (currentSlide(state).type === 'offer' && state.beat > 0) state = dispatch(state, 'BACK')
     state = dispatch(state, 'BACK')
     assert.equal(currentSlide(state).id, id)
@@ -137,21 +140,19 @@ test('holding freezes the clock and blocks choices until resumed', () => {
   assert.equal(decision(tick(dispatch(held, 'RESUME'), 500, token)).remainingMs, 25000)
 })
 
-test('Back pauses a decision, preserves time and invalidates old callbacks when revisited', () => {
+test('Back to the original winner continues the same decision countdown', () => {
   const state = tick(decisionState(), 7000)
   const token = state.decisionRounds.amazon.token
   const previous = dispatch(state, 'BACK')
   assert.equal(currentSlide(previous).id, 'amazon')
   assert.equal(previous.beat, 3)
   assert.equal(getDrawView(previous).winnerStatus, 'pending')
-  assert.equal(previous.decisionRounds.amazon.running, false)
-  assert.equal(tick(previous, 5000, token), previous)
-  const returned = dispatch(previous, 'NEXT')
-  assert.equal(decision(returned).remainingMs, 23000)
+  assert.equal(previous.decisionRounds.amazon.running, true)
+  const returned = dispatch(tick(previous, 5000, token), 'NEXT')
+  assert.equal(decision(returned).remainingMs, 18000)
   assert.equal(decision(returned).running, true)
-  assert.notEqual(returned.decisionRounds.amazon.token, token)
-  assert.equal(tick(returned, 5000, token), returned)
-  assert.equal(decision(tick(returned, 500)).remainingMs, 22500)
+  assert.equal(returned.decisionRounds.amazon.token, token)
+  assert.equal(decision(tick(returned, 500)).remainingMs, 17500)
 })
 
 test('confirmed decisions persist and remain readonly across reload, Back and old edit actions', () => {
@@ -208,7 +209,7 @@ test('summary locking requires every decision and immediate redraw to be complet
   assert.equal(dispatch(unreviewed, 'LOCK_CHOICES').finale.locked, false)
   const pendingRedraw = dispatch(createDrawState(confirmedSavedDraw(originalWinners, { amazon: '01' })), 'END')
   assert.equal(dispatch(pendingRedraw, 'LOCK_CHOICES').finale.locked, false)
-  const reviewed = dispatch(createDrawState(confirmedSavedDraw(originalWinners, { amazon: '01' }, { replacements: { amazon: '11' } })), 'END')
+  const reviewed = dispatch(createDrawState(confirmedSavedDraw(originalWinners, { amazon: '01' }, { replacements: { amazon: '12' } })), 'END')
   const locked = dispatch(reviewed, 'LOCK_CHOICES')
   assert.equal(locked.finale.locked, true)
   assert.equal(dispatch(locked, 'UNLOCK_CHOICES'), locked)
@@ -227,7 +228,7 @@ test('stale saved decisions do not grant Grand Prize eligibility to changed cont
 
 test('legacy locked draws infer final decisions without discarding original history', () => {
   const legacy = { version: 1, selections: { amazon: '01' }, locked: true,
-    originalWinners, replacements: { amazon: '11' }, grandWinner: '01' }
+    originalWinners, replacements: { amazon: '12' }, grandWinner: '01' }
   const state = createDrawState({ winners: { amazon: '65' }, finale: legacy })
   assert.deepEqual(state.winners, originalWinners)
   assert.deepEqual(state.finale.decisions.amazon, { number: '01', choice: 'enter' })

@@ -1,0 +1,8 @@
+Built-in image_gen; transparent background.
+Reference: C:/Users/RAVI~1.BRO/AppData/Local/Temp/codex-clipboard-aa85707d-b46d-46b7-ad12-b62f002da290.png
+
+Use case: background-extraction.
+Asset type: production-ready transparent PNG cutout for the approved Christmas redraw slide.
+Reference image 1 shows the approved design. Extract and recreate ONLY ONE polished-gold looping clockwise arrow matching the LEFT arrow in this reference. This is a separate reusable cutout, not a slide mockup.
+Subject: one open circular curved gold arrow, strong three-dimensional metallic body and bevelled edges, warm champagne highlights, deeper amber shaded sides. A broad curved band runs clockwise from roughly 5 o'clock, around the bottom/left/top, ending at a prominent arrowhead pointing diagonally right around 2 o'clock. Centre is genuinely transparent. There is an open gap on the right between tail and head. Reconstruct the portion hidden behind the prize card as a coherent complete standalone arrow. Front-facing, nearly orthographic perspective, same shape, gold and lighting as the approved reference. A subtle soft local drop shadow is acceptable, preserve alpha.
+Composition: single square 1024x1024 canvas, arrow fills about 90% with small clear margins. Show the entire arrow and shadow, no cropped edges. No words, no prize card, no other objects, no curtains, no background, no circle plate, no red badge. Actual transparent background with clean antialiased cutout edges.

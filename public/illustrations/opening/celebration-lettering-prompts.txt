@@ -1,0 +1,35 @@
+Generation mode: built-in image_gen with transparent_background=true
+
+Final saved assets:
+C:/my_stuff/Vizcom/christmas-competition-react/public/illustrations/opening/vizcom-wordmark.png
+C:/my_stuff/Vizcom/christmas-competition-react/public/illustrations/opening/celebration-year-2026.png
+C:/my_stuff/Vizcom/christmas-competition-react/public/illustrations/opening/christmas-lettering.png
+C:/my_stuff/Vizcom/christmas-competition-react/public/illustrations/opening/celebration-lettering.png
+
+File: vizcom-wordmark.png
+Use case: logo-brand
+Asset type: a single isolated word image for an HTML presentation heading, to sit over a deep emerald green CSS background.
+Primary request: render ONLY the exact text specified below, as a standalone image with real transparent alpha around the letters.
+Style: sophisticated presentation lettering in warm pale gold, a refined metallic finish with very subtle dimensional highlights, crisp highly legible edges, clean and restrained. No ornaments, no garlands, no sparkles, no decorative flourishes outside the lettering, no background, no border, no card, no scene, no shadows outside the letterforms. The whole image is only one text element. Tight wordmark framing with modest transparent padding around the text. No additional text.
+Exact text (verbatim): "VIZCOM". Elegant clean geometric sans-serif uppercase letters with generous letterspacing. Wide horizontal wordmark. Color warm ivory-gold. Keep all letters the same height and baseline.
+
+File: celebration-year-2026.png
+Use case: logo-brand
+Asset type: a single isolated word image for an HTML presentation heading, to sit over a deep emerald green CSS background.
+Primary request: render ONLY the exact text specified below, as a standalone image with real transparent alpha around the letters.
+Style: sophisticated presentation lettering in warm pale gold, a refined metallic finish with very subtle dimensional highlights, crisp highly legible edges, clean and restrained. No ornaments, no garlands, no sparkles, no decorative flourishes outside the lettering, no background, no border, no card, no scene, no shadows outside the letterforms. The whole image is only one text element. Tight wordmark framing with modest transparent padding around the text. No additional text.
+Exact text (verbatim): "2026". Elegant clean geometric sans-serif numerals, moderately spaced. Wide horizontal numeral wordmark. Color warm ivory-gold. Keep numerals the same height and baseline.
+
+File: christmas-lettering.png
+Use case: logo-brand
+Asset type: a single isolated word image for an HTML presentation heading, to sit over a deep emerald green CSS background.
+Primary request: render ONLY the exact text specified below, as a standalone image with real transparent alpha around the letters.
+Style: sophisticated presentation lettering in warm pale gold, a refined metallic finish with very subtle dimensional highlights, crisp highly legible edges, clean and restrained. No ornaments, no garlands, no sparkles, no decorative flourishes outside the lettering, no background, no border, no card, no scene, no shadows outside the letterforms. The whole image is only one text element. Tight wordmark framing with modest transparent padding around the text. No additional text.
+Exact text (verbatim): "Christmas". Beautiful large flowing italic calligraphy, sophisticated editorial lettering with long graceful curves that belong to the letters, exceptionally legible and balanced. Warm soft gold metallic finish. Wide horizontal single word. Keep the C capital and remaining letters lowercase. No underline or separate swashes.
+
+File: celebration-lettering.png
+Use case: logo-brand
+Asset type: a single isolated word image for an HTML presentation heading, to sit over a deep emerald green CSS background.
+Primary request: render ONLY the exact text specified below, as a standalone image with real transparent alpha around the letters.
+Style: sophisticated presentation lettering in warm pale gold, a refined metallic finish with very subtle dimensional highlights, crisp highly legible edges, clean and restrained. No ornaments, no garlands, no sparkles, no decorative flourishes outside the lettering, no background, no border, no card, no scene, no shadows outside the letterforms. The whole image is only one text element. Tight wordmark framing with modest transparent padding around the text. No additional text.
+Exact text (verbatim): "CELEBRATION". Elegant clean geometric sans-serif uppercase letters with generous tracking. Long wide horizontal single word, warm ivory-gold. Keep all letters the same height and baseline.

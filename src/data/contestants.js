@@ -10,7 +10,6 @@ export const contestants = Object.freeze({
   "08": "Nigel Capenhurst",
   "09": "Mark Wooldridge",
   "10": "Gregory Lathwell",
-  "11": "John Philp",
   "12": "Chrispen Phiri",
   "13": "Gavin Nelligan",
   "14": "Scott Wrightson",
@@ -39,7 +38,6 @@ export const contestants = Object.freeze({
   "37": "Elliot Frith",
   "38": "Kim Corell",
   "39": "Michael Pugliese",
-  "40": "Dave Jones",
   "41": "Daniel Cheeseman",
   "42": "Hayden Gowrea",
   "43": "Fernando Barreiro",
@@ -58,11 +56,8 @@ export const contestants = Object.freeze({
   "56": "Emin Nadarevic",
   "57": "Steven Charushenko",
   "58": "Joshua Schaefer",
-  "59": "Nathan Miller",
   "60": "Greg Mortlock",
   "61": "Jacob Traylen-Witt",
   "62": "Rickie Drayton",
-  "63": "Josh Palmer",
-  "64": "Andy Jefferies",
-  "65": "Bruce Gillon"
+  "63": "Josh Palmer"
 });

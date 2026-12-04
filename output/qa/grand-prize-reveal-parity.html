@@ -20,11 +20,12 @@ function Preview(){
  const [state,dispatch]=useReducer((s,a)=>a.type==='LOAD'?stateFor(a.id):drawReducer(s,a),stateFor('mystery-grand-prize'))
  const slide=slides[state.slideIndex], stageRef=useRef(null), offer=slide.type==='offer'
  useSlideLayout(stageRef,{slideId:slide.id,beat:state.beat,holding:state.holdingMode,dialog:null})
- useFinaleOfferMotion(stageRef,{slide,state,dispatch})
+ useFinaleOfferMotion(stageRef,{slide,state})
  usePrizeBorderMotion(stageRef,{slideId:slide.id,holding:state.holdingMode})
  return React.createElement(React.Fragment,null,
   React.createElement('aside',{style:{position:'fixed',top:8,left:8,zIndex:100,display:'flex',gap:8,opacity:.75}},
-   ...[['mystery-grand-prize','First reveal'],['finale-offer','Second reveal']].map(([id,label])=>React.createElement('button',{key:id,onClick:()=>dispatch({type:'LOAD',id})},label)),
+   React.createElement('button',{onClick:()=>dispatch({type:'LOAD',id:'mystery-grand-prize'})},'Opening reveal'),
+   React.createElement('a',{href:'/output/qa/grand-prize-draw-preview.html',style:{color:'white'}},'Final draw preview'),
    React.createElement('button',{onClick:()=>dispatch({type:'BACK'})},'Back'),
    React.createElement('button',{onClick:()=>dispatch({type:'NEXT'})},'Next'),
    React.createElement('button',{onClick:()=>dispatch({type:'TOGGLE_HOLDING'})},state.holdingMode?'Resume':'Hold')),

@@ -14,7 +14,7 @@ const winners = {
   'john-philp-1': '08',
 }
 const savedDraw = () => createDrawState(confirmedSavedDraw(winners, { amazon: '01' }, {
-  replacements: { amazon: '11' }, locked: true, grandWinner: '01',
+  replacements: { amazon: '12' }, locked: true, grandWinner: '01',
 }))
 
 test('the AI Competition Winner is a single manual award between John and contender confirmation', () => {
@@ -23,8 +23,7 @@ test('the AI Competition Winner is a single manual award between John and conten
   const award = slides[index]
   assert.equal(slides[index - 1].id, 'john-prize-winners')
   assert.equal(slides[index + 1].id, 'finale-choices')
-  assert.equal(slides[index + 2].id, 'this-is-the-big-one')
-  assert.equal(slides[index + 3].id, 'finale-offer')
+  assert.equal(slides[index + 2].id, 'finale-grand')
   assert.equal(award.type, 'ai-award')
   assert.equal(award.lastBeat, 0)
   assert.deepEqual(award.heading, ['AI Competition Winner'])
@@ -39,19 +38,17 @@ test('Next and Back visit the AI award without altering saved prizes, decisions 
   const savedAwards = structuredClone({ winners: john.winners, finale: john.finale })
   const award = dispatch(john, 'NEXT')
   const contenders = dispatch(award, 'NEXT')
-  const anticipation = dispatch(contenders, 'NEXT')
-  const offer = dispatch(anticipation, 'NEXT')
-  const returnedAnticipation = dispatch(offer, 'BACK')
-  const returnedContenders = dispatch(returnedAnticipation, 'BACK')
+  const offer = dispatch(contenders, 'NEXT')
+  const returnedContenders = dispatch(offer, 'BACK')
   const returnedAward = dispatch(returnedContenders, 'BACK')
   const returnedJohn = dispatch(returnedAward, 'BACK')
-  const visited = [award, contenders, anticipation, offer, returnedAnticipation, returnedContenders, returnedAward, returnedJohn]
+  const visited = [award, contenders, offer, returnedContenders, returnedAward, returnedJohn]
   assert.deepEqual(visited.map((state) => currentSlide(state).id), [
-    'ai-competition-winner', 'finale-choices', 'this-is-the-big-one', 'finale-offer',
-    'this-is-the-big-one', 'finale-choices', 'ai-competition-winner', 'john-prize-winners',
+    'ai-competition-winner', 'finale-choices', 'finale-grand',
+    'finale-choices', 'ai-competition-winner', 'john-prize-winners',
   ])
   for (const state of visited) {
-    assert.equal(state.beat, 0)
+    assert.equal(state.beat, currentSlide(state).isGrand ? 3 : 0)
     assert.equal(state.holdingMode, null)
     assert.equal(state.winners, john.winners)
     assert.equal(state.finale, john.finale)
